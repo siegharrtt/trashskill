@@ -78,6 +78,14 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.86em}
 .hero h1{animation-delay:40ms}
 .hero .tagline{animation-delay:80ms}
 .hero .stats{animation-delay:120ms}
+.hero .how{animation-delay:160ms}
+/* cara pakai tiga langkah, pola getting-started direktori skill */
+.how{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:16px 0 0;padding:0;
+  color:var(--muted);font-size:.92rem;font-weight:700}
+.how li{display:flex;align-items:center;gap:8px}
+.how span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:rgba(232,179,60,.16);border:1px solid rgba(232,179,60,.55);
+  color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:.8rem}
 
 /* toolbar kaca melayang */
 .toolbar{position:sticky;top:10px;z-index:10;margin:14px 12px 0;border-radius:22px}
@@ -98,21 +106,47 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.86em}
 @media(hover:hover) and (pointer:fine){.chip:hover{color:var(--ink)}}
 .chip.on{background:linear-gradient(180deg,#f4c95c,var(--accent));border-color:rgba(255,255,255,.55);
   color:var(--accent-ink)}
-.chip:focus-visible,.copy:focus-visible,#reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip:focus-visible,.copy:focus-visible,#reset:focus-visible,.sort:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* tab urutan ala leaderboard: data nyata saja, bintang repo */
+.sorts{display:flex;align-items:center;gap:6px;padding:0 16px 14px;
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--faint)}
+.sort{background:transparent;border:1px solid transparent;color:var(--muted);
+  border-radius:999px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;
+  transition:color 150ms ease,background-color 150ms ease,transform 160ms var(--ease-out)}
+.sort:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.sort:hover{color:var(--ink)}}
+.sort.on{background:rgba(232,179,60,.18);border-color:rgba(232,179,60,.55);color:var(--accent)}
 
 /* grid + kartu kaca */
 main{max-width:1080px;margin:0 auto;padding:20px 20px 40px}
-.result-line{color:var(--muted);font-size:.9rem;margin:0 0 14px;font-family:"IBM Plex Mono",monospace}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.board-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 14px}
+.board-head h2{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:-.02em}
+.result-line{color:var(--muted);font-size:.9rem;margin:0;font-family:"IBM Plex Mono",monospace}
+/* papan peringkat: baris padat satu kolom, bukan kartu grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 /* ganti kategori via chip: fade cepat, ketikan pencarian tetap instan */
 @keyframes grid-in{from{opacity:.4}to{opacity:1}}
 .grid.fading{animation:grid-in 180ms var(--ease-out)}
-@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{min-width:0;position:relative;border-radius:var(--radius);
-  padding:18px 18px 16px 22px;display:flex;flex-direction:column;gap:8px;
-  content-visibility:auto;contain-intrinsic-size:auto 190px;
+  padding:16px 16px 14px 20px;display:grid;gap:8px 14px;
+  grid-template-columns:40px minmax(0,1fr);
+  grid-template-areas:"rank main" "rank metrics" "cmd cmd";
+  content-visibility:auto;contain-intrinsic-size:auto 170px;
   transition:transform .25s ease,border-color .25s ease}
+@media(min-width:820px){
+  .card{grid-template-columns:52px minmax(0,1fr) 150px;
+    grid-template-areas:"rank main metrics" "rank cmd cmd";align-items:start}
+}
+.rank{grid-area:rank;font-family:"IBM Plex Mono",monospace;font-weight:600;
+  font-size:1.35rem;line-height:1.1;color:var(--faint);text-align:center;padding-top:2px}
+.card:nth-child(-n+3) .rank{color:var(--accent)}
+.card-main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:6px}
+.metrics{grid-area:metrics;display:flex;gap:22px}
+.metrics span{display:flex;flex-direction:column}
+.metrics strong{font-family:"IBM Plex Mono",monospace;font-size:.95rem;color:var(--ink);white-space:nowrap}
+.metrics small{color:var(--faint);font-size:.72rem}
+@media(min-width:820px){.metrics{flex-direction:column;gap:10px;text-align:right}
+  .metrics span{align-items:flex-end}}
 /* kilau specular melengkung di sudut atas kartu */
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:
@@ -128,15 +162,16 @@ main{max-width:1080px;margin:0 auto;padding:20px 20px 40px}
 .card h2 a{color:var(--ink);text-decoration:none}
 .card h2 a::after{content:"";position:absolute;inset:0}
 .card h2 a:hover{color:var(--accent)}
-.card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:"IBM Plex Mono",monospace;
   font-size:.76rem;color:var(--faint)}
 .meta .cat{color:var(--cat,#ccc);font-weight:600}
-.cmd{position:relative;z-index:2;display:flex;align-items:center;gap:8px;
+.cmd{grid-area:cmd;position:relative;z-index:2;display:flex;align-items:center;gap:8px;
   background:rgba(6,10,12,.55);border:1px solid rgba(255,255,255,.16);
   border-radius:13px;padding:8px 8px 8px 12px;
   box-shadow:inset 0 2px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
 .cmd code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d8ecd9;font-size:.78rem}
+.cmd .prompt{color:var(--accent);font-weight:600}
 .copy{flex:0 0 auto;background:linear-gradient(180deg,#f4c95c,var(--accent));color:var(--accent-ink);
   border:1px solid rgba(255,255,255,.5);border-radius:10px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px rgba(0,0,0,.28);

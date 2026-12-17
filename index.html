@@ -21,6 +21,11 @@
     <div><strong id="stat-repos">–</strong><small>repo sumber</small></div>
     <div><strong>100%</strong><small>lisensi jelas</small></div>
   </div>
+  <ol class="how" aria-label="Cara memakai TrashSkill">
+    <li><span>1</span>Cari skill-nya</li>
+    <li><span>2</span>Salin perintah install</li>
+    <li><span>3</span>Tempel ke agent kamu</li>
+  </ol>
 </header>
 
 <div class="toolbar">
@@ -29,10 +34,19 @@
     <input id="q" type="search" placeholder="Cari skill, repo, atau kata kunci…" autocomplete="off">
   </label>
   <nav id="cats" class="cats" aria-label="Filter kategori"></nav>
+  <div class="sorts" role="group" aria-label="Urutkan daftar">
+    <span>Urut:</span>
+    <button type="button" class="sort on" data-sort="stars">★ Terbanyak</button>
+    <button type="button" class="sort" data-sort="name">Nama A–Z</button>
+    <button type="button" class="sort" data-sort="category">Kategori</button>
+  </div>
 </div>
 
 <main>
-  <p id="result-line" class="result-line" role="status"></p>
+  <div class="board-head">
+    <h2>Papan peringkat</h2>
+    <p id="result-line" class="result-line" role="status"></p>
+  </div>
   <section id="grid" class="grid" aria-live="polite"></section>
   <div id="empty" class="empty" hidden>
     <p><strong>Tidak ketemu.</strong></p>
@@ -42,7 +56,7 @@
 </main>
 
 <footer>
-  <p>TrashSkill adalah katalog kurasi. Semua skill milik pemilik repo masing-masing, lisensi tercantum di tiap kartu. Perintah install menyalin <code>git clone</code> repo sumbernya.</p>
+  <p>TrashSkill adalah katalog kurasi. Semua skill milik pemilik repo masing-masing, lisensi tercantum di tiap baris. Perintah install menyalin <code>git clone</code> repo sumbernya. Peringkat diurutkan dari bintang GitHub repo sumber, bukan jumlah install. Tetap baca isi skill sebelum memasangnya.</p>
   <p>Dibangun oleh <strong>trashgod</strong> · <a href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener">repo situs ini</a></p>
 </footer>
 

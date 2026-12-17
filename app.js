@@ -2,7 +2,8 @@ const CAT_COLORS = {
   "Video": "#e8b33c", "Desain": "#e07a5f", "Agent": "#7fc97f", "3D": "#6fb7d6",
   "Keamanan": "#d66f8a", "Dokumen": "#b49ae0", "Data": "#5fd0c5", "Lainnya": "#9aa79e"
 };
-let skills = [], activeCat = "Semua", query = "";
+let skills = [], activeCat = "Semua", query = "", activeSort = "stars";
+const repoCounts = {};
 
 const grid = document.getElementById("grid");
 const empty = document.getElementById("empty");
@@ -46,23 +47,33 @@ function render(fadeGrid = false) {
   const list = skills.filter(s =>
     (activeCat === "Semua" || s.category === activeCat) &&
     (!q || (s.name + " " + s.desc + " " + s.repo + " " + s.category).toLowerCase().includes(q))
+  ).sort((a, b) =>
+    activeSort === "name" ? a.name.localeCompare(b.name) :
+    activeSort === "category" ? a.category.localeCompare(b.category) || b.stars - a.stars :
+    b.stars - a.stars || a.name.localeCompare(b.name)
   );
   resultLine.textContent = list.length + " dari " + skills.length + " skill" +
     (activeCat !== "Semua" ? " · kategori " + activeCat : "") +
     (q ? " · pencarian \"" + query.trim() + "\"" : "");
   empty.hidden = list.length > 0;
-  grid.innerHTML = list.map(s => `
+  grid.innerHTML = list.map((s, i) => `
     <article class="card" style="--cat:${CAT_COLORS[s.category] || "#888"}">
-      <h2><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></h2>
-      <p>${esc(s.desc)}</p>
-      <div class="meta">
-        <span class="cat">${esc(s.category)}</span>
-        <span>${esc(s.repo)}</span>
-        <span>${esc(s.license)}</span>
-        <span>★ ${fmtStars(s.stars)}</span>
+      <div class="rank" aria-label="Peringkat ${i + 1}">${i + 1}</div>
+      <div class="card-main">
+        <h2><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></h2>
+        <p>${esc(s.desc)}</p>
+        <div class="meta">
+          <span class="cat">${esc(s.category)}</span>
+          <span>${esc(s.repo)}</span>
+          ${repoCounts[s.repo] > 1 ? `<span>+${repoCounts[s.repo] - 1} skill lain dari repo ini</span>` : ""}
+        </div>
+      </div>
+      <div class="metrics" aria-label="Metrik repo sumber">
+        <span><strong>★ ${fmtStars(s.stars)}</strong><small>bintang repo</small></span>
+        <span><strong>${esc(s.license)}</strong><small>lisensi</small></span>
       </div>
       <div class="cmd">
-        <code title="${esc(s.install)}">${esc(s.install)}</code>
+        <code title="${esc(s.install)}"><span class="prompt">$</span> ${esc(s.install)}</code>
         <button type="button" class="copy" data-cmd="${esc(s.install)}" data-name="${esc(s.name)}">Salin install</button>
       </div>
     </article>`).join("");
@@ -86,6 +97,11 @@ function render(fadeGrid = false) {
   }
 }
 
+document.querySelectorAll(".sort").forEach(b => b.addEventListener("click", () => {
+  activeSort = b.dataset.sort;
+  document.querySelectorAll(".sort").forEach(x => x.classList.toggle("on", x === b));
+  render(true);
+}));
 document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
 document.getElementById("reset").addEventListener("click", () => {
   query = ""; activeCat = "Semua";
@@ -97,6 +113,7 @@ fetch("data/skills.json")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(data => {
     skills = data;
+    skills.forEach(s => repoCounts[s.repo] = (repoCounts[s.repo] || 0) + 1);
     document.getElementById("stat-count").textContent = skills.length;
     document.getElementById("stat-repos").textContent = new Set(skills.map(s => s.repo)).size;
     renderCats(); render();
