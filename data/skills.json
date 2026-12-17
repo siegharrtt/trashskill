@@ -2,7 +2,7 @@
  {
   "name": "3d-designer",
   "desc": "A 3D design guide for agents: modeling, materials, and visual presentation.",
-  "category": "Desain",
+  "category": "3D",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
   "license": "MIT",
@@ -14,7 +14,7 @@
  {
   "name": "3d-web-experiences",
   "desc": "Build interactive 3D experiences on the web.",
-  "category": "Desain",
+  "category": "3D",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
   "license": "MIT",

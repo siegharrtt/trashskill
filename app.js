@@ -70,12 +70,12 @@ const CURATED_PACKS = [
 
 const DOCS_SECTIONS = {
   overview: `
-    <h2>TrashSkill Overview</h2>
+    <h3>TrashSkill Overview</h3>
     <p>TrashSkill is a personal curated directory of <strong>84 skills</strong> from <strong>15 GitHub repositories</strong> hand-picked by trashgod. The interface adopts a fast <code>skills.sh</code>-style navigation structure (dense Leaderboard, Packs, Topics, Creators, Audits, and Docs) while keeping TrashSkill's own dark-amber character.</p>
     <p>Every entry links straight to the original repository, with its license and GitHub star count shown clearly. You can mark skills as <strong>Favorites</strong> to build your own install bundle.</p>
   `,
   install: `
-    <h2>How to Install a Skill</h2>
+    <h3>How to Install a Skill</h3>
     <p>TrashSkill offers two command formats, switchable via the toggle on the home page and inside each skill's detail view:</p>
     <p><strong>1. <code>npx skills</code> mode (concise, skills.sh style)</strong></p>
     <div class="docs-code">$ npx skills add &lt;owner/repo&gt; --skill &lt;skill-name&gt;</div>
@@ -84,16 +84,16 @@ const DOCS_SECTIONS = {
     <p>After cloning, read the <code>SKILL.md</code> file at the path shown in the skill details, then copy that folder into your agent's skill directory (Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline, and more).</p>
   `,
   packs: `
-    <h2>About Packs</h2>
+    <h3>About Packs</h3>
     <p><strong>Packs</strong> bundle complementary skills so you don't have to copy them one by one. Besides the 4 built-in curated packs (<em>Video & Shorts Studio</em>, <em>Frontend & UI Design</em>, <em>Agent Builder & MCP</em>, and <em>Documents & Security</em>), TrashSkill automatically builds <strong>Your Favorites Pack</strong> from every skill you save with the star icon.</p>
   `,
   ranking: `
-    <h2>Ranking & Audits</h2>
+    <h3>Ranking & Audits</h3>
     <p>Unlike large directories that rank by CLI install telemetry, TrashSkill's default ranking is sorted by <strong>source-repo GitHub stars</strong>. That is why several skills from the same repo (such as <code>anthropics/skills</code>) show the same star count.</p>
     <p>The <strong>Audits</strong> page shows verification status transparently: license clarity (MIT, Apache-2.0, AGPL-3.0, Unlicense), repo reputation tier based on stars, and the authentic source link. TrashSkill shows no made-up security scores — always review the scripts and instructions in a repo before installing.</p>
   `,
   faq: `
-    <h2>Frequently Asked Questions (FAQ)</h2>
+    <h3>Frequently Asked Questions (FAQ)</h3>
     <div class="faq-item">
       <strong>Are all skills on TrashSkill free?</strong>
       <p>All source repos are public on GitHub under the license shown on each row (MIT, Apache-2.0, AGPL-3.0, or Unlicense). Make sure to follow each repo's license terms.</p>
@@ -160,6 +160,13 @@ function fmtStars(n) {
   return String(n);
 }
 function skillKey(s) { return `${s.repo}::${s.name}`; }
+function skillCountLabel(n) { return `${n} ${n === 1 ? "skill" : "skills"}`; }
+function skillGithubUrl(s) {
+  const base = String(s.url || `https://github.com/${s.repo}`).replace(/\/$/, "");
+  const path = String(s.path || "").replace(/^\/+|\/+$/g, "");
+  if (!path) return base;
+  return `${base}/tree/main/${path.split("/").map(encodeURIComponent).join("/")}`;
+}
 function getInstallCmd(s, mode) {
   if (mode === "npx") return `npx skills add ${s.repo} --skill ${s.name}`;
   return s.install || `git clone https://github.com/${s.repo}.git`;
@@ -176,7 +183,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2100);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
 }
 
 async function copyText(text, btn, label) {
@@ -192,19 +199,31 @@ async function copyText(text, btn, label) {
   }
   showToast(label || "Command copied");
   if (btn) {
-    const prev = btn.innerHTML;
+    if (!btn.dataset.copyLabel) btn.dataset.copyLabel = btn.innerHTML;
     btn.classList.add("done");
     if (btn.textContent.trim().length > 1) btn.textContent = "Copied ✓";
-    setTimeout(() => {
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
       btn.classList.remove("done");
-      btn.innerHTML = prev;
-    }, 1600);
+      btn.innerHTML = btn.dataset.copyLabel;
+    }, 1800);
   }
 }
 
-// Navigation
-function setView(viewName) {
+// Navigation + hash routing (#skills, #packs, #topics, #creators, #audits, #docs)
+const VIEWS = ["skills", "packs", "topics", "creators", "audits", "docs"];
+function viewFromHash() {
+  const name = window.location.hash.replace(/^#/, "").toLowerCase();
+  return VIEWS.includes(name) ? name : "skills";
+}
+function setView(viewName, options = {}) {
+  if (!VIEWS.includes(viewName)) viewName = "skills";
   state.view = viewName;
+  const targetHash = `#${viewName}`;
+  if (window.location.hash !== targetHash) {
+    if (options.replaceHash) history.replaceState(null, "", targetHash);
+    else if (!options.fromHash) history.pushState(null, "", targetHash);
+  }
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
   document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === viewName));
   document.getElementById("mobile-nav").classList.remove("open");
@@ -217,6 +236,10 @@ function setView(viewName) {
 
 document.querySelectorAll("[data-nav]").forEach(btn => {
   btn.addEventListener("click", () => setView(btn.dataset.nav));
+});
+window.addEventListener("hashchange", () => {
+  const viewName = viewFromHash();
+  setView(viewName, { fromHash: true, replaceHash: window.location.hash !== `#${viewName}` });
 });
 document.getElementById("mobile-menu-btn").addEventListener("click", () => {
   const nav = document.getElementById("mobile-nav");
@@ -255,16 +278,24 @@ function renderMarquee() {
 }
 
 // Counts & Category Chips
+function tabScopedSkills() {
+  if (state.tab === "popular") return SKILLS.filter(s => s.stars >= 1000);
+  if (state.tab === "saved") return SKILLS.filter(s => state.bookmarks.has(skillKey(s)));
+  return SKILLS;
+}
 function renderCategories() {
+  const globalCounts = {};
+  SKILLS.forEach(s => globalCounts[s.category] = (globalCounts[s.category] || 0) + 1);
+  const scoped = tabScopedSkills();
   const counts = {};
-  SKILLS.forEach(s => counts[s.category] = (counts[s.category] || 0) + 1);
-  const cats = ["All", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
+  scoped.forEach(s => counts[s.category] = (counts[s.category] || 0) + 1);
+  const cats = ["All", ...Object.keys(globalCounts).sort((a, b) => globalCounts[b] - globalCounts[a])];
   document.getElementById("category-chips").innerHTML = cats.map(c => {
     const color = CAT_COLORS[c] || "#9aa79e";
     const active = state.category === c ? " active" : "";
     const dot = c === "All" ? "" : `<span class="cat-dot" style="background:${color}"></span>`;
-    const suffix = c === "All" ? "" : ` · ${counts[c]}`;
-    return `<button type="button" class="chip${active}" data-cat="${esc(c)}">${dot}${esc(catLabel(c))}${suffix}</button>`;
+    const count = c === "All" ? scoped.length : (counts[c] || 0);
+    return `<button type="button" class="chip${active}" data-cat="${esc(c)}">${dot}${esc(catLabel(c))} · ${count}</button>`;
   }).join("");
 
   document.querySelectorAll("#category-chips .chip").forEach(b => {
@@ -277,7 +308,7 @@ function renderCategories() {
 
   // Footer topics
   document.getElementById("footer-topics").innerHTML = cats.filter(c => c !== "All").map(c =>
-    `<li><button type="button" data-topic-jump="${esc(c)}">${esc(catLabel(c))} (${counts[c]})</button></li>`
+    `<li><button type="button" data-topic-jump="${esc(c)}">${esc(catLabel(c))} (${globalCounts[c]})</button></li>`
   ).join("");
   document.querySelectorAll("[data-topic-jump]").forEach(b => {
     b.addEventListener("click", () => {
@@ -433,6 +464,7 @@ function toggleBookmark(key) {
     showToast(`${s ? s.name : "Skill"} saved to favorites`);
   }
   saveBookmarks();
+  renderCategories();
   renderSkills();
   if (state.view === "packs") renderPacks();
   if (state.selectedSkill && skillKey(state.selectedSkill) === key) {
@@ -454,8 +486,13 @@ function openSkillModal(key) {
   document.getElementById("modal-stars").textContent = `★ ${fmtStars(s.stars)} (${s.stars.toLocaleString("en-US")})`;
   document.getElementById("modal-license").textContent = s.license;
   document.getElementById("modal-path").textContent = s.path || "-";
-  document.getElementById("modal-github-link").href = s.url;
+  document.getElementById("modal-github-link").href = skillGithubUrl(s);
   document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(key) ? "Remove from Favorites" : "Save to Favorites";
+  const copyBtn = document.getElementById("modal-copy-btn");
+  clearTimeout(copyBtn._copyTimer);
+  copyBtn.classList.remove("done");
+  copyBtn.textContent = "Copy";
+  copyBtn.dataset.copyLabel = "Copy";
   updateModalMode();
   document.getElementById("skill-modal").classList.add("open");
 }
@@ -501,7 +538,7 @@ function renderPacks() {
     <article class="pack-card" style="border-color:var(--border-strong)">
       <div class="pack-top">
         <h3>Your Favorites Pack</h3>
-        <span class="license-pill">${savedSkills.length} skills</span>
+        <span class="license-pill">${skillCountLabel(savedSkills.length)}</span>
       </div>
       <p class="pack-desc">${savedSkills.length ? "An automatic personal bundle of every skill you saved with the star icon." : "No favorite skills yet. Click the ☆ icon in the skills table to build your own pack."}</p>
       <div class="tag-list">
@@ -522,7 +559,7 @@ function renderPacks() {
       <article class="pack-card">
         <div class="pack-top">
           <h3>${esc(p.title)}</h3>
-          <span class="license-pill">${items.length} skills</span>
+          <span class="license-pill">${skillCountLabel(items.length)}</span>
         </div>
         <p class="pack-desc">${esc(p.desc)}</p>
         <div class="tag-list">
@@ -572,6 +609,7 @@ function renderPacks() {
       });
       saveBookmarks();
       updateTabButtons();
+      renderCategories();
       renderPacks();
       showToast(`Skills from "${p.title}" added to Favorites`);
     });
@@ -720,6 +758,7 @@ document.getElementById("sort-select").addEventListener("change", e => {
 document.querySelectorAll(".tab-btn").forEach(b => {
   b.addEventListener("click", () => {
     state.tab = b.dataset.tab;
+    renderCategories();
     renderSkills();
   });
 });
@@ -754,6 +793,7 @@ document.addEventListener("keydown", e => {
 // Init
 renderMarquee();
 renderDocs();
+setView(viewFromHash(), { fromHash: true, replaceHash: true });
 
 fetch("data/skills.json")
   .then(r => {
