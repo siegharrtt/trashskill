@@ -3,64 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrashSkill — Skill pilihan trashgod untuk agent AI</title>
-<meta name="description" content="Katalog skill dan repo GitHub pilihan trashgod. Klik kartu untuk ke repo aslinya, atau salin perintah install-nya.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23e8b33c'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23101312'%3ET%3C/text%3E%3C/svg%3E">
+<title>TrashSkill — Direktori Skill AI Kurasi trashgod</title>
+<meta name="description" content="Katalog skill dan repo GitHub pilihan trashgod dengan antarmuka direktori ala skills.sh: pencarian cepat, Packs, Topics, Creators, Audits, dan Docs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23e8b33c'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23050608'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="hero">
-  <div class="sticker">kurasi trashgod</div>
-  <h1>TRASH<br><span>SKILL</span></h1>
-  <p class="tagline">Skill pilihan dari tumpukan yang sudah kupakai sendiri. Klik kartu buat ke repo aslinya, atau salin perintah install-nya dan tempel ke agent kamu.</p>
-  <div class="stats">
-    <div><strong id="stat-count">–</strong><small>skill terkurasi</small></div>
-    <div><strong id="stat-repos">–</strong><small>repo sumber</small></div>
-    <div><strong>100%</strong><small>lisensi jelas</small></div>
+
+<header class="navbar">
+  <div class="wrap nav-inner">
+    <button type="button" class="brand" data-nav="skills">
+      <span class="brand-mark">T</span>
+      <span class="brand-slash">/</span>
+      <span>TrashSkill</span>
+    </button>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <button type="button" class="nav-btn active" data-nav="skills">Skills</button>
+      <button type="button" class="nav-btn" data-nav="packs">Packs</button>
+      <button type="button" class="nav-btn" data-nav="topics">Topics</button>
+      <button type="button" class="nav-btn" data-nav="creators">Creators</button>
+      <button type="button" class="nav-btn" data-nav="audits">Audits</button>
+      <button type="button" class="nav-btn" data-nav="docs">Docs</button>
+    </nav>
+    <button type="button" class="nav-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
-  <ol class="how" aria-label="Cara memakai TrashSkill">
-    <li><span>1</span>Cari skill-nya</li>
-    <li><span>2</span>Salin perintah install</li>
-    <li><span>3</span>Tempel ke agent kamu</li>
-  </ol>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi mobile">
+    <button type="button" class="nav-btn active" data-nav="skills">Skills</button>
+    <button type="button" class="nav-btn" data-nav="packs">Packs</button>
+    <button type="button" class="nav-btn" data-nav="topics">Topics</button>
+    <button type="button" class="nav-btn" data-nav="creators">Creators</button>
+    <button type="button" class="nav-btn" data-nav="audits">Audits</button>
+    <button type="button" class="nav-btn" data-nav="docs">Docs</button>
+  </nav>
 </header>
 
-<div class="toolbar">
-  <label class="search">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <input id="q" type="search" placeholder="Cari skill, repo, atau kata kunci…" autocomplete="off">
-  </label>
-  <nav id="cats" class="cats" aria-label="Filter kategori"></nav>
-  <div class="sorts" role="group" aria-label="Urutkan daftar">
-    <span>Urut:</span>
-    <button type="button" class="sort on" data-sort="stars">★ Terbanyak</button>
-    <button type="button" class="sort" data-sort="name">Nama A–Z</button>
-    <button type="button" class="sort" data-sort="category">Kategori</button>
-  </div>
-</div>
+<main class="wrap">
+  <!-- VIEW 1: SKILLS LEADERBOARD -->
+  <section id="view-skills" class="view active" aria-label="Direktori Skills">
+    <header class="hero">
+      <div>
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span>kurasi trashgod</div>
+        <h1 class="hero-title">TRASH<br><span class="accent">SKILL</span></h1>
+        <p class="hero-ascii">Direktori Skill Agen AI Terkurasi</p>
+      </div>
+      <div class="hero-right">
+        <p class="hero-desc">Kumpulan skill pilihan dari tumpukan yang sudah dipakai langsung. Telusuri per topik, cek lisensi dan reputasi repo sumbernya, lalu salin perintah install untuk agen AI kamu.</p>
+        <div class="hero-stats">
+          <div class="stat-item"><strong id="stat-skills">84</strong><small>skill terkurasi</small></div>
+          <div class="stat-item"><strong id="stat-repos">15</strong><small>repo sumber</small></div>
+          <div class="stat-item"><strong>100%</strong><small>lisensi jelas</small></div>
+        </div>
+      </div>
+    </header>
 
-<main>
-  <div class="board-head">
-    <h2>Papan peringkat</h2>
-    <p id="result-line" class="result-line" role="status"></p>
-  </div>
-  <section id="grid" class="grid" aria-live="polite"></section>
-  <div id="empty" class="empty" hidden>
-    <p><strong>Tidak ketemu.</strong></p>
-    <p>Coba kata lain, atau kosongkan filter kategorinya.</p>
-    <button id="reset" type="button">Tampilkan semua</button>
-  </div>
+    <div class="ecosystem-strip">
+      <div class="panel-box">
+        <div class="panel-head">
+          <span class="panel-label">Coba langsung</span>
+          <div class="seg-switch" role="group" aria-label="Mode perintah install">
+            <button type="button" class="seg-btn active" data-cli-mode="npx">npx skills</button>
+            <button type="button" class="seg-btn" data-cli-mode="git">git clone</button>
+          </div>
+        </div>
+        <div class="cli-bar">
+          <code class="cli-code" id="hero-cli-code"><span class="cli-prompt">$</span>npx skills add anthropics/skills</code>
+          <button type="button" class="copy-pill" id="hero-cli-copy">Salin</button>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-head">
+          <span class="panel-label">Kompatibel untuk agen</span>
+          <span class="panel-label" id="agent-count-label">15 agen</span>
+        </div>
+        <div class="marquee-wrap" aria-label="Daftar agen AI yang kompatibel">
+          <div class="marquee-track" id="agent-marquee"></div>
+        </div>
+        <p class="agent-note">Salin <code>SKILL.md</code> atau clone repo ke folder skill agen pilihanmu.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">Papan Peringkat Skill</h2>
+      <p class="result-meta" id="result-meta" role="status"></p>
+    </div>
+
+    <div class="controls-bar">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <input id="search-input" type="search" placeholder="Cari skill, repo, atau kata kunci…" autocomplete="off">
+        <span class="kbd">/</span>
+      </label>
+      <select id="sort-select" class="sort-select" aria-label="Urutkan skill">
+        <option value="stars">★ Bintang repo terbanyak</option>
+        <option value="name">Nama A–Z</option>
+        <option value="category">Kategori</option>
+      </select>
+      <div class="view-toggle" role="group" aria-label="Mode tampilan">
+        <button type="button" class="view-btn active" data-layout="table">Tabel</button>
+        <button type="button" class="view-btn" data-layout="card">Kartu</button>
+      </div>
+    </div>
+
+    <div class="tabs-row">
+      <div class="tab-list" role="tablist" aria-label="Filter tab papan peringkat">
+        <button type="button" class="tab-btn active" data-tab="all" role="tab">Semua <span class="tab-count" id="tab-all-count">84</span></button>
+        <button type="button" class="tab-btn" data-tab="popular" role="tab">Repo Populer (≥1k★) <span class="tab-count" id="tab-pop-count">0</span></button>
+        <button type="button" class="tab-btn" data-tab="saved" role="tab">Favorit <span class="tab-count" id="tab-saved-count">0</span></button>
+      </div>
+    </div>
+
+    <div class="chips-row" id="category-chips" aria-label="Filter kategori"></div>
+
+    <div id="skills-container"></div>
+    <div id="skills-empty" class="empty-state" hidden>
+      <p><strong>Skill tidak ditemukan.</strong></p>
+      <p>Coba ubah kata kunci pencarian atau reset filter kategori dan tab.</p>
+      <button type="button" class="btn-primary" id="reset-filters-btn">Tampilkan semua skill</button>
+    </div>
+  </section>
+
+  <!-- VIEW 2: PACKS -->
+  <section id="view-packs" class="view" aria-label="Packs Kurasi">
+    <div class="page-header">
+      <h1>Packs Kurasi</h1>
+      <p>Gabungan skill pilihan per alur kerja supaya kamu bisa langsung menyalin paket perintah install sekaligus, termasuk pack dinamis dari skill yang kamu tandai favorit.</p>
+    </div>
+    <div class="packs-grid" id="packs-grid"></div>
+  </section>
+
+  <!-- VIEW 3: TOPICS -->
+  <section id="view-topics" class="view" aria-label="Topics Kategori">
+    <div class="page-header">
+      <h1>Topics</h1>
+      <p>Jelajahi 84 skill berdasarkan domain kerja. Klik kartu topik untuk langsung membuka daftar skill di papan peringkat dengan filter aktif.</p>
+    </div>
+    <div class="topics-grid" id="topics-grid"></div>
+  </section>
+
+  <!-- VIEW 4: CREATORS -->
+  <section id="view-creators" class="view" aria-label="Creators Repo Sumber">
+    <div class="page-header">
+      <h1>Creators & Repo Sumber</h1>
+      <p>Daftar 15 repositori GitHub sumber yang masuk dalam kurasi TrashSkill, diurutkan dari jumlah bintang repo terbanyak.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Repositori Sumber</th>
+            <th class="num">Skill</th>
+            <th>Lisensi</th>
+            <th class="num">Bintang GitHub</th>
+            <th class="num">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="creators-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VIEW 5: AUDITS -->
+  <section id="view-audits" class="view" aria-label="Audits Keamanan dan Lisensi">
+    <div class="page-header">
+      <h1>Audits & Lisensi</h1>
+      <p>Ringkasan transparansi lisensi dan reputasi repositori sumber untuk setiap skill di TrashSkill.</p>
+    </div>
+    <div class="audit-notice">
+      <span style="font-size:16px;line-height:1.2">⚠</span>
+      <div>
+        <strong>Catatan jujur:</strong> Berbeda dari pemindaian otomatis pihak ketiga (seperti Gen/Socket/Snyk), TrashSkill saat ini memverifikasi <strong>kejelasan lisensi</strong>, <strong>reputasi bintang repo sumber</strong>, dan <strong>kelengkapan tautan asli</strong>. Tetap periksa isi <code>SKILL.md</code> dan skrip di repo sebelum memasangnya.
+      </div>
+    </div>
+    <div class="chips-row" id="audit-filters"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Skill & Repo</th>
+            <th>Lisensi</th>
+            <th>Reputasi Repo</th>
+            <th>Sumber</th>
+          </tr>
+        </thead>
+        <tbody id="audits-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- VIEW 6: DOCS -->
+  <section id="view-docs" class="view" aria-label="Dokumentasi TrashSkill">
+    <div class="page-header">
+      <h1>Dokumentasi</h1>
+      <p>Panduan ringkas cara kerja katalog TrashSkill, perbedaan metode instalasi, dan cara memilih skill yang aman untuk agen AI kamu.</p>
+    </div>
+    <div class="docs-layout">
+      <aside class="docs-sidebar" aria-label="Menu dokumentasi">
+        <button type="button" class="docs-nav-btn active" data-doc="overview">Overview</button>
+        <button type="button" class="docs-nav-btn" data-doc="install">Cara Install</button>
+        <button type="button" class="docs-nav-btn" data-doc="packs">Tentang Packs</button>
+        <button type="button" class="docs-nav-btn" data-doc="ranking">Peringkat & Audit</button>
+        <button type="button" class="docs-nav-btn" data-doc="faq">FAQ</button>
+      </aside>
+      <div class="docs-content" id="docs-content"></div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <p>TrashSkill adalah katalog kurasi. Semua skill milik pemilik repo masing-masing, lisensi tercantum di tiap baris. Perintah install menyalin <code>git clone</code> repo sumbernya. Peringkat diurutkan dari bintang GitHub repo sumber, bukan jumlah install. Tetap baca isi skill sebelum memasangnya.</p>
-  <p>Dibangun oleh <strong>trashgod</strong> · <a href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener">repo situs ini</a></p>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Telusuri</h4>
+        <ul>
+          <li><button type="button" data-nav="skills">Semua skill</button></li>
+          <li><button type="button" data-footer-tab="popular">Repo populer</button></li>
+          <li><button type="button" data-nav="packs">Packs kurasi</button></li>
+          <li><button type="button" data-nav="creators">Creators</button></li>
+          <li><button type="button" data-nav="audits">Audits & lisensi</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Topik</h4>
+        <ul id="footer-topics"></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Agen AI</h4>
+        <ul>
+          <li><button type="button" data-doc-jump="install">Claude Code</button></li>
+          <li><button type="button" data-doc-jump="install">Cursor</button></li>
+          <li><button type="button" data-doc-jump="install">Codex & OpenCode</button></li>
+          <li><button type="button" data-doc-jump="install">Gemini CLI</button></li>
+          <li><button type="button" data-doc-jump="install">Windsurf & Cline</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Dokumentasi</h4>
+        <ul>
+          <li><button type="button" data-doc-jump="overview">Overview</button></li>
+          <li><button type="button" data-doc-jump="install">Cara install</button></li>
+          <li><button type="button" data-doc-jump="packs">Tentang packs</button></li>
+          <li><button type="button" data-doc-jump="ranking">Peringkat & audit</button></li>
+          <li><button type="button" data-doc-jump="faq">FAQ</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Proyek</h4>
+        <ul>
+          <li><a href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener">Repo situs ini</a></li>
+          <li><a href="https://trashskill.vercel.app" target="_blank" rel="noopener">trashskill.vercel.app</a></li>
+          <li><a href="https://www.skills.sh/" target="_blank" rel="noopener">Referensi: skills.sh</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>TrashSkill — katalog kurasi oleh <strong>trashgod</strong>. Semua skill tetap milik pemilik repo masing-masing.</span>
+      <span style="font-family:var(--font-mono)">84 skill · 15 repo · 8 kategori</span>
+    </div>
+  </div>
 </footer>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<!-- Skill Detail Modal -->
+<div class="modal-backdrop" id="skill-modal" role="dialog" aria-modal="true" aria-labelledby="modal-skill-title">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div id="modal-cat-badge" style="margin-bottom:8px"></div>
+        <h2 class="modal-title" id="modal-skill-title"></h2>
+      </div>
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Tutup detail">✕</button>
+    </div>
+    <p class="modal-desc" id="modal-skill-desc"></p>
+    <div class="modal-meta-grid">
+      <div class="meta-box">
+        <small>Repo Sumber</small>
+        <strong id="modal-repo"></strong>
+      </div>
+      <div class="meta-box">
+        <small>Bintang GitHub</small>
+        <strong id="modal-stars"></strong>
+      </div>
+      <div class="meta-box">
+        <small>Lisensi</small>
+        <strong id="modal-license"></strong>
+      </div>
+    </div>
+    <div class="meta-box" style="margin-bottom:14px">
+      <small>Path di Repo</small>
+      <strong id="modal-path"></strong>
+    </div>
+    <div class="modal-install-box">
+      <div class="panel-head" style="margin-bottom:8px">
+        <span class="panel-label">Perintah Install</span>
+        <div class="seg-switch" role="group" aria-label="Pilih mode install">
+          <button type="button" class="seg-btn active" data-modal-mode="npx">npx skills</button>
+          <button type="button" class="seg-btn" data-modal-mode="git">git clone</button>
+        </div>
+      </div>
+      <div class="cli-bar">
+        <code class="cli-code" id="modal-cmd-code"></code>
+        <button type="button" class="copy-pill" id="modal-copy-btn">Salin</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-ghost" id="modal-bookmark-btn">Simpan ke Favorit</button>
+      <a class="btn-primary" id="modal-github-link" href="#" target="_blank" rel="noopener">Buka di GitHub</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="app.js"></script>
 </body>
 </html>
