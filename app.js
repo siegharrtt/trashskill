@@ -32,8 +32,13 @@ function renderCats() {
     `<button type="button" class="chip${c === activeCat ? " on" : ""}" data-cat="${esc(c)}">${esc(c)}${c === "Semua" ? "" : " · " + counts[c]}</button>`
   ).join("");
   document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
-    activeCat = b.dataset.cat; renderCats(); render();
+    activeCat = b.dataset.cat; updateCats(); render();
   }));
+}
+
+function updateCats() {
+  document.querySelectorAll(".chip").forEach(b =>
+    b.classList.toggle("on", b.dataset.cat === activeCat));
 }
 
 function render() {
@@ -80,7 +85,7 @@ document.getElementById("q").addEventListener("input", e => { query = e.target.v
 document.getElementById("reset").addEventListener("click", () => {
   query = ""; activeCat = "Semua";
   document.getElementById("q").value = "";
-  renderCats(); render();
+  updateCats(); render();
 });
 
 fetch("data/skills.json")
