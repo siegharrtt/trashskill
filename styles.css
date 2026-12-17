@@ -1,74 +1,59 @@
+/* TrashSkill — arah visual: label sortir gudang.
+   Kertas terang matte, tinta hitam, stempel mustard/koral, bayangan keras.
+   Terinspirasi pola direktori berperingkat, identitas sendiri:
+   bukan tampilan polos skills.sh, bukan liquid glass sebelumnya.
+   Tanpa backdrop-filter: performa HP tidak mundur. */
 :root{
-  --bg:#0a0f14;
-  --ink:#f2f0e6; --muted:#bcc8be; --faint:#93a499;
-  --accent:#e8b33c; --accent-ink:#191305;
-  --glass-edge:rgba(255,255,255,.22);
-  --radius:20px;
+  --paper:#f4f0e4;
+  --paper-2:#fffdf4;
+  --ink:#161a17;
+  --muted:#454f47;
+  --faint:#5c665e;
+  --accent:#e8b33c;
+  --accent-ink:#191305;
+  --coral:#b03d22;
+  --teal:#147a6e;
+  --line:#161a17;
+  --radius:14px;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:Archivo,system-ui,sans-serif;line-height:1.5;min-height:100vh}
-/* aurora di belakang kaca: warna-warna kategori skill */
-body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(42vmax 42vmax at 12% 6%,rgba(232,179,60,.34),transparent 62%),
-    radial-gradient(38vmax 38vmax at 88% 14%,rgba(95,208,197,.28),transparent 62%),
-    radial-gradient(44vmax 44vmax at 78% 82%,rgba(224,122,95,.26),transparent 62%),
-    radial-gradient(36vmax 36vmax at 8% 88%,rgba(180,154,224,.24),transparent 62%),
-    linear-gradient(160deg,#0d141b,#0a0f14 55%,#0c1210);
-  animation:aurora 36s ease-in-out infinite alternate}
-@keyframes aurora{from{transform:translate3d(-1.5%,-1%,0) scale(1)}
-  to{transform:translate3d(1.5%,1.5%,0) scale(1.06)}}
-/* layar sentuh: aurora statis agar blur kaca tidak dihitung ulang terus */
-@media(hover:none){body::before{animation:none}}
-a{color:var(--accent)}
+body{margin:0;color:var(--ink);min-height:100vh;
+  font-family:Archivo,system-ui,sans-serif;line-height:1.5;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(rgba(22,26,23,.13) 1px,transparent 1.4px),
+    linear-gradient(180deg,#f7f2e2,var(--paper) 340px);
+  background-size:22px 22px,100% 100%}
+/* strip barcode di tepi atas, tanda label sortir */
+body::before{content:"";display:block;height:12px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 7px,var(--ink) 7px 8px,transparent 8px 14px,var(--ink) 14px 19px,transparent 19px 24px)}
+a{color:var(--coral)}
 code{font-family:"IBM Plex Mono",monospace;font-size:.86em}
+::selection{background:var(--accent);color:var(--accent-ink)}
 
-/* resep kaca cair bersama */
-.hero .stats,.toolbar,.card,.chip,.search input,.empty,.toast{
-  border:1px solid var(--glass-edge);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),
-             inset 0 -1px 0 rgba(255,255,255,.07),
-             0 14px 34px rgba(0,0,0,.34)}
-@supports((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .hero .stats,.card,.empty{
-    background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 42%,rgba(255,255,255,.02) 78%);
-    -webkit-backdrop-filter:blur(12px) saturate(165%);
-    backdrop-filter:blur(12px) saturate(165%)}
-  .toolbar{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
-    -webkit-backdrop-filter:blur(16px) saturate(175%);
-    backdrop-filter:blur(16px) saturate(175%)}
-  .chip,.search input{background:rgba(255,255,255,.08);
-    -webkit-backdrop-filter:blur(10px) saturate(150%);
-    backdrop-filter:blur(10px) saturate(150%)}
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .hero .stats,.card,.empty,.toolbar{background:rgba(20,27,30,.94)}
-  .chip,.search input{background:rgba(255,255,255,.1)}
-}
-
-/* hero: satu ide tipografi dominan, tawaran jelas dalam tiga detik */
-.hero{max-width:1080px;margin:0 auto;padding:44px 20px 6px;position:relative}
-.sticker{display:inline-block;background:rgba(232,179,60,.88);color:var(--accent-ink);
+/* hero: judul stempel besar, satu ide tipografi dominan */
+.hero{max-width:1080px;margin:0 auto;padding:38px 20px 4px;position:relative}
+.sticker{display:inline-block;background:var(--coral);color:#fff8ec;
   font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;
-  padding:6px 14px;border-radius:999px;transform:rotate(-2deg);
-  border:1px solid rgba(255,255,255,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px rgba(0,0,0,.3)}
-.hero h1{font-size:clamp(3.6rem,16.5vw,7.5rem);font-weight:900;letter-spacing:-.03em;
-  margin:18px 0 16px;line-height:.86;text-shadow:0 2px 30px rgba(0,0,0,.45)}
-.hero h1 span{background:linear-gradient(100deg,#f4c95c,#e8b33c 45%,#e07a5f);
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1::after{content:"";display:block;width:76px;height:6px;border-radius:999px;
-  margin-top:20px;background:linear-gradient(90deg,var(--accent),#e07a5f)}
-.tagline{color:#d3ddd2;max-width:38ch;margin:0 0 22px;font-size:1.08rem;line-height:1.55}
+  letter-spacing:.04em;padding:7px 14px;border:2px solid var(--ink);
+  border-radius:4px;transform:rotate(-2deg);
+  box-shadow:3px 3px 0 var(--ink)}
+.hero h1{font-size:clamp(3.4rem,15.5vw,7rem);font-weight:900;letter-spacing:-.03em;
+  margin:20px 0 14px;line-height:.94;text-transform:uppercase}
+.hero h1 span{color:transparent;-webkit-text-stroke:2.5px var(--ink);
+  background:linear-gradient(0deg,transparent 6%,rgba(232,179,60,.8) 6%,rgba(232,179,60,.8) 44%,transparent 44%)}
+.tagline{color:var(--muted);max-width:40ch;margin:0 0 22px;font-size:1.08rem;line-height:1.55;font-weight:500}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  border-radius:var(--radius);padding:18px 6px}
-.stats>div{padding:0 14px;border-left:1px solid rgba(255,255,255,.16)}
+  background:var(--paper-2);border:2px solid var(--ink);border-radius:var(--radius);
+  box-shadow:5px 5px 0 var(--ink);padding:16px 4px}
+.stats>div{padding:0 14px;border-left:2px dashed rgba(22,26,23,.35)}
 .stats>div:first-child{border-left:0}
-.stats strong{display:block;font-size:1.85rem;font-weight:900;color:var(--accent);line-height:1.05}
-.stats small{display:block;margin-top:3px;color:var(--muted);font-size:.76rem;line-height:1.35}
+.stats strong{display:block;font-size:1.85rem;font-weight:900;line-height:1.05}
+.stats>div:nth-child(2) strong{color:var(--coral)}
+.stats>div:nth-child(3) strong{color:var(--teal)}
+.stats small{display:block;margin-top:3px;color:var(--muted);font-size:.76rem;line-height:1.35;font-weight:700}
 /* hero masuk bertahap sekali saat muat, tidak memblokir interaksi */
 @keyframes hero-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hero-in-sticker{from{opacity:0;transform:translateY(8px) rotate(-2deg)}
@@ -79,125 +64,131 @@ code{font-family:"IBM Plex Mono",monospace;font-size:.86em}
 .hero .tagline{animation-delay:80ms}
 .hero .stats{animation-delay:120ms}
 .hero .how{animation-delay:160ms}
-/* cara pakai tiga langkah, pola getting-started direktori skill */
-.how{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:16px 0 0;padding:0;
+/* cara pakai tiga langkah */
+.how{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:18px 0 0;padding:0;
   color:var(--muted);font-size:.92rem;font-weight:700}
 .how li{display:flex;align-items:center;gap:8px}
-.how span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
-  background:rgba(232,179,60,.16);border:1px solid rgba(232,179,60,.55);
-  color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:.8rem}
+.how span{display:grid;place-items:center;width:25px;height:25px;border-radius:6px;
+  background:var(--accent);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
+  color:var(--accent-ink);font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600}
 
-/* toolbar kaca melayang */
-.toolbar{position:sticky;top:10px;z-index:10;margin:14px 12px 0;border-radius:22px}
+/* toolbar label menempel, solid tanpa blur */
+.toolbar{position:sticky;top:10px;z-index:10;margin:16px 12px 0;
+  background:var(--paper-2);border:2px solid var(--ink);border-radius:18px;
+  box-shadow:5px 5px 0 var(--ink)}
 @media(min-width:1120px){.toolbar{max-width:1056px;margin-left:auto;margin-right:auto}}
 .search{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;color:var(--muted)}
-.search input{flex:1;min-width:0;border-radius:14px;color:var(--ink);
-  padding:12px 14px;font-size:1rem;font-family:inherit;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 2px 10px rgba(0,0,0,.25)}
+.search input{flex:1;min-width:0;background:#fff;border:2px solid var(--ink);
+  border-radius:12px;color:var(--ink);padding:12px 14px;min-height:48px;
+  font-size:1rem;font-family:inherit;font-weight:500}
 .search input::placeholder{color:var(--faint)}
-.search input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 14px;scrollbar-width:none}
+.search input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 12px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;color:var(--muted);border-radius:999px;padding:7px 14px;
+.chip{flex:0 0 auto;background:#fff;color:var(--muted);border:2px solid var(--ink);
+  border-radius:999px;padding:8px 15px;min-height:40px;
   font-family:inherit;font-weight:700;font-size:.86rem;cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.22);
   transition:color 150ms ease,background-color 150ms ease,transform 160ms var(--ease-out)}
 .chip:active{transform:scale(.97)}
-@media(hover:hover) and (pointer:fine){.chip:hover{color:var(--ink)}}
-.chip.on{background:linear-gradient(180deg,#f4c95c,var(--accent));border-color:rgba(255,255,255,.55);
-  color:var(--accent-ink)}
-.chip:focus-visible,.copy:focus-visible,#reset:focus-visible,.sort:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* tab urutan ala leaderboard: data nyata saja, bintang repo */
-.sorts{display:flex;align-items:center;gap:6px;padding:0 16px 14px;
-  font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--faint)}
-.sort{background:transparent;border:1px solid transparent;color:var(--muted);
-  border-radius:999px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;
+@media(hover:hover) and (pointer:fine){.chip:hover{color:var(--ink);background:#fdf3d7}}
+.chip.on{background:var(--ink);color:var(--accent)}
+.chip:focus-visible,.copy:focus-visible,#reset:focus-visible,.sort:focus-visible,
+.card h2 a:focus-visible,footer a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.sorts{display:flex;align-items:center;gap:6px;padding:0 16px 14px;overflow-x:auto;scrollbar-width:none;
+  font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--faint);font-weight:600}
+.sort{background:transparent;border:2px solid transparent;color:var(--muted);
+  border-radius:999px;padding:7px 11px;min-height:38px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;
   transition:color 150ms ease,background-color 150ms ease,transform 160ms var(--ease-out)}
 .sort:active{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.sort:hover{color:var(--ink)}}
-.sort.on{background:rgba(232,179,60,.18);border-color:rgba(232,179,60,.55);color:var(--accent)}
+.sort.on{background:var(--accent);border-color:var(--ink);color:var(--accent-ink)}
 
-/* grid + kartu kaca */
-main{max-width:1080px;margin:0 auto;padding:20px 20px 40px}
-.board-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 14px}
-.board-head h2{margin:0;font-size:1.5rem;font-weight:900;letter-spacing:-.02em}
-.result-line{color:var(--muted);font-size:.9rem;margin:0;font-family:"IBM Plex Mono",monospace}
-/* papan peringkat: baris padat satu kolom, bukan kartu grid */
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-/* ganti kategori via chip: fade cepat, ketikan pencarian tetap instan */
+/* papan peringkat: baris label padat satu kolom */
+main{max-width:1080px;margin:0 auto;padding:24px 20px 40px}
+.board-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 16px}
+.board-head h2{margin:0;font-size:1.55rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.board-head h2::after{content:"";display:block;width:56px;height:5px;margin-top:6px;
+  background:var(--coral);border-radius:2px}
+.result-line{color:var(--muted);font-size:.9rem;margin:0;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 @keyframes grid-in{from{opacity:.4}to{opacity:1}}
 .grid.fading{animation:grid-in 180ms var(--ease-out)}
-.card{min-width:0;position:relative;border-radius:var(--radius);
-  padding:16px 16px 14px 20px;display:grid;gap:8px 14px;
-  grid-template-columns:40px minmax(0,1fr);
+.card{min-width:0;position:relative;background:var(--paper-2);
+  border:2px solid var(--ink);border-radius:var(--radius);
+  box-shadow:4px 4px 0 rgba(22,26,23,.9);
+  padding:16px 16px 14px;display:grid;gap:10px 14px;
+  grid-template-columns:46px minmax(0,1fr);
   grid-template-areas:"rank main" "rank metrics" "cmd cmd";
-  content-visibility:auto;contain-intrinsic-size:auto 170px;
-  transition:transform .25s ease,border-color .25s ease}
+  content-visibility:auto;contain-intrinsic-size:auto 175px;
+  transition:transform 200ms var(--ease-out),box-shadow 200ms var(--ease-out)}
 @media(min-width:820px){
-  .card{grid-template-columns:52px minmax(0,1fr) 150px;
+  .card{grid-template-columns:56px minmax(0,1fr) 150px;
     grid-template-areas:"rank main metrics" "rank cmd cmd";align-items:start}
 }
-.rank{grid-area:rank;font-family:"IBM Plex Mono",monospace;font-weight:600;
-  font-size:1.35rem;line-height:1.1;color:var(--faint);text-align:center;padding-top:2px}
-.card:nth-child(-n+3) .rank{color:var(--accent)}
-.card-main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:6px}
-.metrics{grid-area:metrics;display:flex;gap:22px}
-.metrics span{display:flex;flex-direction:column}
-.metrics strong{font-family:"IBM Plex Mono",monospace;font-size:.95rem;color:var(--ink);white-space:nowrap}
-.metrics small{color:var(--faint);font-size:.72rem}
-@media(min-width:820px){.metrics{flex-direction:column;gap:10px;text-align:right}
-  .metrics span{align-items:flex-end}}
-/* kilau specular melengkung di sudut atas kartu */
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:
-    radial-gradient(120% 60% at 12% -12%,rgba(255,255,255,.2),transparent 46%),
-    radial-gradient(90% 50% at 92% 112%,rgba(255,255,255,.1),transparent 50%)}
-.card::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;
-  border-radius:4px;background:var(--cat,#888);
-  box-shadow:0 0 14px var(--cat,#888)}
+/* garis kategori di tepi kiri label */
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+  border-radius:var(--radius) 0 0 var(--radius);background:var(--cat,#888)}
 @media(hover:hover) and (pointer:fine){
-  .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+  .card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 rgba(22,26,23,.9)}
 }
-.card h2{margin:0;font-size:1.08rem;font-weight:700;word-break:break-word}
+.rank{grid-area:rank;align-self:start;display:grid;place-items:center;
+  min-width:42px;height:42px;padding:0 4px;border:2px solid var(--ink);border-radius:10px;
+  background:#fff;font-family:"IBM Plex Mono",monospace;font-weight:600;
+  font-size:1.15rem;line-height:1;color:var(--muted);transform:rotate(-2deg)}
+.card:nth-child(-n+3) .rank{background:var(--accent);color:var(--accent-ink);
+  box-shadow:3px 3px 0 var(--ink)}
+.card-main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:6px}
+.card h2{margin:0;font-size:1.1rem;font-weight:900;letter-spacing:-.01em;word-break:break-word}
 .card h2 a{color:var(--ink);text-decoration:none}
 .card h2 a::after{content:"";position:absolute;inset:0}
-.card h2 a:hover{color:var(--accent)}
-.card p{margin:0;color:var(--muted);font-size:.93rem}
+@media(hover:hover) and (pointer:fine){.card h2 a:hover{color:var(--coral)}}
+.card p{margin:0;color:var(--muted);font-size:.93rem;font-weight:500}
 .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:"IBM Plex Mono",monospace;
-  font-size:.76rem;color:var(--faint)}
-.meta .cat{color:var(--cat,#ccc);font-weight:600}
+  font-size:.76rem;color:var(--faint);font-weight:600}
+.meta .cat{color:var(--cat,#444);font-weight:600}
+.metrics{grid-area:metrics;display:flex;gap:22px}
+.metrics span{display:flex;flex-direction:column}
+.metrics strong{font-family:"IBM Plex Mono",monospace;font-size:1rem;color:var(--ink);white-space:nowrap}
+.metrics small{color:var(--faint);font-size:.72rem;font-weight:700}
+@media(min-width:820px){.metrics{flex-direction:column;gap:10px;text-align:right}
+  .metrics span{align-items:flex-end}}
+/* baris perintah: label terminal tinta */
 .cmd{grid-area:cmd;position:relative;z-index:2;display:flex;align-items:center;gap:8px;
-  background:rgba(6,10,12,.55);border:1px solid rgba(255,255,255,.16);
-  border-radius:13px;padding:8px 8px 8px 12px;
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
-.cmd code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d8ecd9;font-size:.78rem}
+  background:var(--ink);border:2px solid var(--ink);border-radius:12px;
+  padding:7px 7px 7px 13px}
+.cmd code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#f7f2e2;font-size:.78rem}
 .cmd .prompt{color:var(--accent);font-weight:600}
-.copy{flex:0 0 auto;background:linear-gradient(180deg,#f4c95c,var(--accent));color:var(--accent-ink);
-  border:1px solid rgba(255,255,255,.5);border-radius:10px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 16px rgba(0,0,0,.28);
-  font-family:inherit;font-weight:700;font-size:.82rem;padding:8px 12px;cursor:pointer;
+.copy{flex:0 0 auto;background:var(--accent);color:var(--accent-ink);
+  border:2px solid var(--ink);border-radius:9px;min-height:44px;
+  font-family:inherit;font-weight:900;font-size:.84rem;padding:9px 13px;cursor:pointer;
   transition:transform 160ms var(--ease-out),background-color 160ms ease}
 .copy:active{transform:scale(.97)}
-.copy.done{background:linear-gradient(180deg,#9fdc9f,#7fc97f)}
+.copy.done{background:#7fc97f}
 
-.empty{text-align:center;color:var(--muted);padding:48px 20px;border-radius:var(--radius);
+.empty{text-align:center;color:var(--muted);background:var(--paper-2);
+  border:2px dashed var(--ink);border-radius:var(--radius);
+  padding:48px 20px;font-weight:500;
   transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
 @starting-style{.empty{opacity:0;transform:scale(.97)}}
-.empty strong{color:var(--ink)}
-#reset{background:linear-gradient(180deg,#f4c95c,var(--accent));color:var(--accent-ink);
-  border:1px solid rgba(255,255,255,.5);border-radius:12px;
-  font-family:inherit;font-weight:700;padding:10px 18px;cursor:pointer;margin-top:8px;
+.empty strong{color:var(--ink);font-size:1.15rem}
+#reset{background:var(--accent);color:var(--accent-ink);
+  border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);
+  font-family:inherit;font-weight:900;padding:11px 19px;min-height:46px;cursor:pointer;margin-top:8px;
   transition:transform 160ms var(--ease-out)}
 #reset:active{transform:scale(.97)}
 
-footer{max-width:1080px;margin:0 auto;padding:8px 20px 44px;color:var(--muted);font-size:.9rem}
+footer{max-width:1080px;margin:0 auto;padding:8px 20px 48px;color:var(--muted);
+  font-size:.9rem;font-weight:500;border-top:2px dashed rgba(22,26,23,.4)}
+footer strong{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:22px;opacity:0;transform:translate(-50%,16px) scale(.97);z-index:20;
-  background:rgba(232,179,60,.94);color:var(--accent-ink);font-weight:700;padding:11px 18px;
-  border-radius:999px;transition:transform 320ms var(--ease-out),opacity 200ms ease-out;
+  background:var(--ink);color:#f7f2e2;font-weight:700;padding:12px 19px;
+  border:2px solid var(--ink);border-radius:999px;box-shadow:4px 4px 0 rgba(22,26,23,.45);
+  transition:transform 320ms var(--ease-out),opacity 200ms ease-out;
   pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto}
-  body::before,.hero>*,.grid.fading{animation:none}
+  .hero>*,.grid.fading{animation:none}
   .card:hover{transform:none}
 }

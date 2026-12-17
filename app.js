@@ -1,6 +1,6 @@
 const CAT_COLORS = {
-  "Video": "#e8b33c", "Desain": "#e07a5f", "Agent": "#7fc97f", "3D": "#6fb7d6",
-  "Keamanan": "#d66f8a", "Dokumen": "#b49ae0", "Data": "#5fd0c5", "Lainnya": "#9aa79e"
+  "Video": "#8a6108", "Desain": "#b03d22", "Agent": "#2e7d32", "3D": "#1d6f96",
+  "Keamanan": "#b03060", "Dokumen": "#6a4bb0", "Data": "#0f766e", "Lainnya": "#5c665e"
 };
 let skills = [], activeCat = "Semua", query = "", activeSort = "stars";
 const repoCounts = {};
