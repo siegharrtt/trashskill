@@ -1,7 +1,7 @@
 [
  {
   "name": "3d-designer",
-  "desc": "Panduan desain 3D untuk agent: modeling, material, dan presentasi visual.",
+  "desc": "A 3D design guide for agents: modeling, materials, and visual presentation.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -13,7 +13,7 @@
  },
  {
   "name": "3d-web-experiences",
-  "desc": "Membangun pengalaman 3D interaktif di web.",
+  "desc": "Build interactive 3D experiences on the web.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -25,7 +25,7 @@
  },
  {
   "name": "abstract-writing",
-  "desc": "Menulis abstrak akademik yang padat dan jelas.",
+  "desc": "Write dense, clear academic abstracts.",
   "category": "Lainnya",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -37,7 +37,7 @@
  },
  {
   "name": "academy-guide",
-  "desc": "Panduan memakai Claude Academy dan materi belajarnya.",
+  "desc": "A guide to using Claude Academy and its learning materials.",
   "category": "Dokumen",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -49,7 +49,7 @@
  },
  {
   "name": "accessibility-design-checker",
-  "desc": "Memeriksa aksesibilitas desain: kontras, fokus, dan keterbacaan.",
+  "desc": "Check design accessibility: contrast, focus, and readability.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -61,7 +61,7 @@
  },
  {
   "name": "active-learning",
-  "desc": "Teknik belajar aktif untuk memahami materi lebih dalam.",
+  "desc": "Active learning techniques for understanding material more deeply.",
   "category": "Lainnya",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -73,7 +73,7 @@
  },
  {
   "name": "aeo-geo",
-  "desc": "Optimasi konten agar ditemukan mesin jawaban AI (AEO/GEO).",
+  "desc": "Optimize content so AI answer engines can find it (AEO/GEO).",
   "category": "Lainnya",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -85,7 +85,7 @@
  },
  {
   "name": "agent-evaluation",
-  "desc": "Mengevaluasi kualitas dan keandalan agent AI.",
+  "desc": "Evaluate the quality and reliability of AI agents.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -97,7 +97,7 @@
  },
  {
   "name": "agent-management",
-  "desc": "Mengelola agent: tugas, status, dan koordinasi.",
+  "desc": "Manage agents: tasks, status, and coordination.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -109,7 +109,7 @@
  },
  {
   "name": "agent-manager-skill",
-  "desc": "Pola manajer agent yang membagi kerja ke sub-agent.",
+  "desc": "A manager-agent pattern that splits work across sub-agents.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -121,7 +121,7 @@
  },
  {
   "name": "agent-memory-architectures",
-  "desc": "Arsitektur memori jangka panjang untuk agent.",
+  "desc": "Long-term memory architectures for agents.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -133,7 +133,7 @@
  },
  {
   "name": "agent-tool-builder",
-  "desc": "Membangun tool yang bisa dipanggil agent.",
+  "desc": "Build tools that agents can call.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -145,7 +145,7 @@
  },
  {
   "name": "agent-workflows",
-  "desc": "Pola alur kerja multi-langkah untuk agent.",
+  "desc": "Multi-step workflow patterns for agents.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -157,7 +157,7 @@
  },
  {
   "name": "ai-agents-architect",
-  "desc": "Merancang arsitektur sistem agent AI.",
+  "desc": "Design the architecture of AI agent systems.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -169,7 +169,7 @@
  },
  {
   "name": "ai-presenter-video",
-  "desc": "Membuat video presenter AI dari naskah.",
+  "desc": "Create AI presenter videos from a script.",
   "category": "Video",
   "repo": "cclank/lanshu-create-ai-presenter-video",
   "owner": "cclank",
@@ -181,7 +181,7 @@
  },
  {
   "name": "ai-ui-generation",
-  "desc": "Menghasilkan antarmuka pengguna dari deskripsi teks.",
+  "desc": "Generate user interfaces from text descriptions.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -193,7 +193,7 @@
  },
  {
   "name": "algorithmic-art",
-  "desc": "Membuat karya seni generatif dengan kode.",
+  "desc": "Create generative art with code.",
   "category": "Desain",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -205,7 +205,7 @@
  },
  {
   "name": "audio-pro",
-  "desc": "Pengolahan audio profesional: mixing dan mastering dasar.",
+  "desc": "Professional audio processing: basic mixing and mastering.",
   "category": "Video",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -217,7 +217,7 @@
  },
  {
   "name": "bang-motion",
-  "desc": "Motion graphic web sinematik, bukan gaya presentasi.",
+  "desc": "Cinematic web motion graphics, not presentation style.",
   "category": "Video",
   "repo": "bangtutorial/bang-motion",
   "owner": "bangtutorial",
@@ -229,7 +229,7 @@
  },
  {
   "name": "bebas-render-muse",
-  "desc": "Render video vertikal lokal tanpa blokir wilayah.",
+  "desc": "Render vertical videos locally with no region blocks.",
   "category": "Video",
   "repo": "dropjoin/bebas-render-muse",
   "owner": "dropjoin",
@@ -241,7 +241,7 @@
  },
  {
   "name": "blender-animation",
-  "desc": "Animasi dan retargeting di Blender.",
+  "desc": "Animation and retargeting in Blender.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -253,7 +253,7 @@
  },
  {
   "name": "blender-asset-qa",
-  "desc": "Memeriksa kualitas mesh dan aset 3D.",
+  "desc": "Check the quality of 3D meshes and assets.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -265,7 +265,7 @@
  },
  {
   "name": "blender-camera-framing",
-  "desc": "Pembingkaian kamera untuk adegan 3D.",
+  "desc": "Camera framing for 3D scenes.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -277,7 +277,7 @@
  },
  {
   "name": "blender-core",
-  "desc": "Dasar-dasar mengendalikan Blender lewat agent.",
+  "desc": "The basics of controlling Blender through an agent.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -289,7 +289,7 @@
  },
  {
   "name": "blender-environment-kits",
-  "desc": "Terrain, scatter, dan kit lingkungan modular.",
+  "desc": "Terrain, scatter, and modular environment kits.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -301,7 +301,7 @@
  },
  {
   "name": "blender-export-pipelines",
-  "desc": "Ekspor aset 3D dan verifikasi hasil akhir.",
+  "desc": "Export 3D assets and verify the final result.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -313,7 +313,7 @@
  },
  {
   "name": "blender-game-optimization",
-  "desc": "Optimasi aset 3D untuk game.",
+  "desc": "Optimize 3D assets for games.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -325,7 +325,7 @@
  },
  {
   "name": "blender-geometry-nodes",
-  "desc": "Geometry Nodes untuk modeling prosedural.",
+  "desc": "Geometry Nodes for procedural modeling.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -337,7 +337,7 @@
  },
  {
   "name": "blender-lighting-lookdev",
-  "desc": "Pencahayaan dan look development adegan.",
+  "desc": "Scene lighting and look development.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -349,7 +349,7 @@
  },
  {
   "name": "blender-pipeline-automation",
-  "desc": "Otomasi pekerjaan batch di Blender.",
+  "desc": "Automate batch jobs in Blender.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -361,7 +361,7 @@
  },
  {
   "name": "blender-rendering",
-  "desc": "Render still, frame, dan pratinjau di Blender.",
+  "desc": "Render stills, frames, and previews in Blender.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -373,7 +373,7 @@
  },
  {
   "name": "blender-scene-setup",
-  "desc": "Menyiapkan adegan Blender dan serah-terimanya.",
+  "desc": "Set up Blender scenes and hand them off.",
   "category": "3D",
   "repo": "EL4CTEO/blender-skills",
   "owner": "EL4CTEO",
@@ -385,7 +385,7 @@
  },
  {
   "name": "brand-guidelines",
-  "desc": "Menerapkan panduan identitas merek secara konsisten.",
+  "desc": "Apply brand identity guidelines consistently.",
   "category": "Desain",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -397,7 +397,7 @@
  },
  {
   "name": "bug-bounty-hunter",
-  "desc": "Metodologi berburu bug bounty yang aman dan ter-scope.",
+  "desc": "A safe, in-scope bug bounty hunting methodology.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -409,7 +409,7 @@
  },
  {
   "name": "canvas-design",
-  "desc": "Desain visual di kanvas: poster dan karya grafis.",
+  "desc": "Visual design on canvas: posters and graphic work.",
   "category": "Desain",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -421,7 +421,7 @@
  },
  {
   "name": "captions",
-  "desc": "Caption hijau tersinkron suara, aman untuk Shorts.",
+  "desc": "Voice-synced green-screen captions, safe for Shorts.",
   "category": "Video",
   "repo": "fahniazz/claude-shorts-skills",
   "owner": "fahniazz",
@@ -433,7 +433,7 @@
  },
  {
   "name": "cartoon-3d-short",
-  "desc": "Video pendek cerita kartun 3D dengan Three.js dan Remotion.",
+  "desc": "Short 3D cartoon story videos with Three.js and Remotion.",
   "category": "Video",
   "repo": "fahniazz/claude-shorts-skills",
   "owner": "fahniazz",
@@ -445,7 +445,7 @@
  },
  {
   "name": "chartjs-dashboards",
-  "desc": "Dashboard data interaktif memakai Chart.js.",
+  "desc": "Interactive data dashboards using Chart.js.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -457,7 +457,7 @@
  },
  {
   "name": "claude-api",
-  "desc": "Membangun aplikasi dengan Claude API.",
+  "desc": "Build applications with the Claude API.",
   "category": "Agent",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -469,7 +469,7 @@
  },
  {
   "name": "d3-visualizations",
-  "desc": "Visualisasi data kustom dengan D3.js.",
+  "desc": "Custom data visualizations with D3.js.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -481,7 +481,7 @@
  },
  {
   "name": "discernment-nudge",
-  "desc": "Pengingat untuk berpikir kritis sebelum bertindak.",
+  "desc": "A reminder to think critically before acting.",
   "category": "Agent",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -493,7 +493,7 @@
  },
  {
   "name": "doc-coauthoring",
-  "desc": "Menulis dokumen bersama agent secara terstruktur.",
+  "desc": "Co-author documents with an agent in a structured way.",
   "category": "Dokumen",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -505,7 +505,7 @@
  },
  {
   "name": "docx",
-  "desc": "Membuat dan mengedit dokumen Word (.docx).",
+  "desc": "Create and edit Word documents (.docx).",
   "category": "Dokumen",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -517,7 +517,7 @@
  },
  {
   "name": "ffmpeg-pro",
-  "desc": "Mengolah video dan audio dengan FFmpeg tingkat lanjut.",
+  "desc": "Advanced video and audio processing with FFmpeg.",
   "category": "Video",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -529,7 +529,7 @@
  },
  {
   "name": "frontend-design",
-  "desc": "Arah desain frontend yang khas, bukan template pasaran.",
+  "desc": "Distinctive frontend design direction, not generic templates.",
   "category": "Desain",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -541,7 +541,7 @@
  },
  {
   "name": "frontend-testing",
-  "desc": "Pengujian frontend: unit, integrasi, dan visual.",
+  "desc": "Frontend testing: unit, integration, and visual.",
   "category": "Lainnya",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -553,7 +553,7 @@
  },
  {
   "name": "github-pro",
-  "desc": "Alur kerja GitHub tingkat lanjut untuk agent.",
+  "desc": "Advanced GitHub workflows for agents.",
   "category": "Lainnya",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -565,7 +565,7 @@
  },
  {
   "name": "google-analytics",
-  "desc": "Analisis trafik web dengan Google Analytics.",
+  "desc": "Analyze web traffic with Google Analytics.",
   "category": "Lainnya",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -577,7 +577,7 @@
  },
  {
   "name": "hotclip",
-  "desc": "Memotong video panjang jadi klip vertikal viral, 100% lokal.",
+  "desc": "Cut long videos into viral vertical clips, 100% locally.",
   "category": "Video",
   "repo": "xixihhhh/hotclip",
   "owner": "xixihhhh",
@@ -589,7 +589,7 @@
  },
  {
   "name": "huashu-motion",
-  "desc": "Mesin motion graphics HTML+GSAP untuk video penjelasan.",
+  "desc": "An HTML+GSAP motion graphics engine for explainer videos.",
   "category": "Video",
   "repo": "alchaincyf/huashu-motion",
   "owner": "alchaincyf",
@@ -601,7 +601,7 @@
  },
  {
   "name": "internal-comms",
-  "desc": "Menulis komunikasi internal perusahaan.",
+  "desc": "Write internal company communications.",
   "category": "Dokumen",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -613,7 +613,7 @@
  },
  {
   "name": "mcp-builder",
-  "desc": "Membangun server MCP (Model Context Protocol).",
+  "desc": "Build MCP (Model Context Protocol) servers.",
   "category": "Agent",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -625,7 +625,7 @@
  },
  {
   "name": "minecraft-shorts",
-  "desc": "Membuat Shorts bergaya Minecraft.",
+  "desc": "Create Minecraft-style Shorts.",
   "category": "Video",
   "repo": "fahniazz/claude-shorts-skills",
   "owner": "fahniazz",
@@ -637,7 +637,7 @@
  },
  {
   "name": "minecraft-story",
-  "desc": "Cerita Minecraft dengan storyboard terlebih dahulu.",
+  "desc": "Minecraft stories with a storyboard first.",
   "category": "Video",
   "repo": "fahniazz/claude-shorts-skills",
   "owner": "fahniazz",
@@ -649,7 +649,7 @@
  },
  {
   "name": "motion-design",
-  "desc": "Prinsip gerak dari LottieFiles untuk animasi yang hidup.",
+  "desc": "Motion principles from LottieFiles for lively animation.",
   "category": "Video",
   "repo": "LottieFiles/motion-design-skill",
   "owner": "LottieFiles",
@@ -661,7 +661,7 @@
  },
  {
   "name": "motion-designer",
-  "desc": "Prinsip motion design untuk animasi antarmuka dan video.",
+  "desc": "Motion design principles for interface and video animation.",
   "category": "Video",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -673,7 +673,7 @@
  },
  {
   "name": "nvidia-ontology-management",
-  "desc": "Mengelola ontologi otomatis dari NVIDIA.",
+  "desc": "Manage NVIDIA's automated ontologies.",
   "category": "Data",
   "repo": "NVIDIA/auto-ontology",
   "owner": "NVIDIA",
@@ -685,7 +685,7 @@
  },
  {
   "name": "nvidia-ontology-query",
-  "desc": "Menanyakan data ontologi dengan bahasa alami.",
+  "desc": "Query ontology data in natural language.",
   "category": "Data",
   "repo": "NVIDIA/auto-ontology",
   "owner": "NVIDIA",
@@ -697,7 +697,7 @@
  },
  {
   "name": "nvidia-ontology-setup",
-  "desc": "Menyiapkan sistem ontologi otomatis NVIDIA.",
+  "desc": "Set up NVIDIA's automated ontology system.",
   "category": "Data",
   "repo": "NVIDIA/auto-ontology",
   "owner": "NVIDIA",
@@ -709,7 +709,7 @@
  },
  {
   "name": "osint-investigator",
-  "desc": "Investigasi sumber terbuka (OSINT) secara terstruktur.",
+  "desc": "Structured open-source intelligence (OSINT) investigation.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -721,7 +721,7 @@
  },
  {
   "name": "owasp-security",
-  "desc": "Praktik keamanan aplikasi web berbasis OWASP.",
+  "desc": "OWASP-based web application security practices.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -733,7 +733,7 @@
  },
  {
   "name": "pdf",
-  "desc": "Membaca, membuat, dan mengolah file PDF.",
+  "desc": "Read, create, and process PDF files.",
   "category": "Dokumen",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -745,7 +745,7 @@
  },
  {
   "name": "penetration-tester",
-  "desc": "Panduan penetration testing yang bertanggung jawab.",
+  "desc": "A responsible penetration testing guide.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -757,7 +757,7 @@
  },
  {
   "name": "pptx",
-  "desc": "Membuat dan mengedit presentasi PowerPoint.",
+  "desc": "Create and edit PowerPoint presentations.",
   "category": "Dokumen",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -769,7 +769,7 @@
  },
  {
   "name": "prompt-injection-defense",
-  "desc": "Pertahanan terhadap prompt injection pada aplikasi AI.",
+  "desc": "Defend AI applications against prompt injection.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -781,7 +781,7 @@
  },
  {
   "name": "red-teaming-llms",
-  "desc": "Red teaming untuk menguji keamanan model bahasa.",
+  "desc": "Red-teaming to test language model security.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -793,7 +793,7 @@
  },
  {
   "name": "reel-skills",
-  "desc": "Puluhan gaya reel siap pakai untuk video pendek.",
+  "desc": "Dozens of ready-to-use reel styles for short videos.",
   "category": "Video",
   "repo": "satyaxbt/reel-skills",
   "owner": "satyaxbt",
@@ -805,7 +805,7 @@
  },
  {
   "name": "rembg",
-  "desc": "Menghapus latar belakang gambar secara otomatis.",
+  "desc": "Remove image backgrounds automatically.",
   "category": "Desain",
   "repo": "danielgatis/rembg",
   "owner": "danielgatis",
@@ -817,7 +817,7 @@
  },
  {
   "name": "reverse-engineer",
-  "desc": "Reverse engineering perangkat lunak dan format file.",
+  "desc": "Reverse engineer software and file formats.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -829,7 +829,7 @@
  },
  {
   "name": "skill-creator",
-  "desc": "Membuat skill baru untuk agent dari nol.",
+  "desc": "Create new agent skills from scratch.",
   "category": "Agent",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -841,7 +841,7 @@
  },
  {
   "name": "skill-curator",
-  "desc": "Mengkurasi dan merawat koleksi skill agent.",
+  "desc": "Curate and maintain an agent skill collection.",
   "category": "Agent",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -853,7 +853,7 @@
  },
  {
   "name": "slack-gif-creator",
-  "desc": "Membuat GIF animasi untuk Slack.",
+  "desc": "Create animated GIFs for Slack.",
   "category": "Desain",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -865,7 +865,7 @@
  },
  {
   "name": "storyboard-artist",
-  "desc": "Menyusun storyboard adegan demi adegan untuk video.",
+  "desc": "Build storyboards scene by scene for video.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -877,7 +877,7 @@
  },
  {
   "name": "subtitle-pro",
-  "desc": "Membuat dan menyelaraskan subtitle video.",
+  "desc": "Create and sync video subtitles.",
   "category": "Video",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -889,7 +889,7 @@
  },
  {
   "name": "theme-factory",
-  "desc": "Membuat tema visual siap pakai untuk berbagai artefak.",
+  "desc": "Create ready-to-use visual themes for all kinds of artifacts.",
   "category": "Desain",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -901,7 +901,7 @@
  },
  {
   "name": "thumbnail-maker",
-  "desc": "Membuat thumbnail yang menarik klik untuk video.",
+  "desc": "Create click-worthy video thumbnails.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -913,7 +913,7 @@
  },
  {
   "name": "ui-ux-designer",
-  "desc": "Prinsip dan praktik desain UI/UX untuk produk digital.",
+  "desc": "UI/UX design principles and practices for digital products.",
   "category": "Desain",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -925,7 +925,7 @@
  },
  {
   "name": "video-marketer",
-  "desc": "Strategi pemasaran memakai video pendek.",
+  "desc": "Marketing strategy using short videos.",
   "category": "Video",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -937,7 +937,7 @@
  },
  {
   "name": "web-artifacts-builder",
-  "desc": "Membangun artefak web interaktif.",
+  "desc": "Build interactive web artifacts.",
   "category": "Agent",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -949,7 +949,7 @@
  },
  {
   "name": "web3-pro",
-  "desc": "Pengembangan dan keamanan aplikasi Web3.",
+  "desc": "Web3 application development and security.",
   "category": "Keamanan",
   "repo": "aicodedecode/awesome-muse-skills",
   "owner": "aicodedecode",
@@ -961,7 +961,7 @@
  },
  {
   "name": "webapp-testing",
-  "desc": "Menguji aplikasi web secara otomatis.",
+  "desc": "Test web applications automatically.",
   "category": "Agent",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -973,7 +973,7 @@
  },
  {
   "name": "xlsx",
-  "desc": "Membuat dan mengolah spreadsheet Excel.",
+  "desc": "Create and process Excel spreadsheets.",
   "category": "Dokumen",
   "repo": "anthropics/skills",
   "owner": "anthropics",
@@ -985,7 +985,7 @@
  },
  {
   "name": "youtube-shorts-generator",
-  "desc": "Menghasilkan YouTube Shorts otomatis dengan AI.",
+  "desc": "Generate YouTube Shorts automatically with AI.",
   "category": "Video",
   "repo": "Anil-matcha/AI-Youtube-Shorts-Generator",
   "owner": "Anil-matcha",
@@ -997,7 +997,7 @@
  },
  {
   "name": "yt-dlp",
-  "desc": "Mengunduh video dan audio dari berbagai situs.",
+  "desc": "Download video and audio from all kinds of sites.",
   "category": "Video",
   "repo": "yt-dlp/yt-dlp",
   "owner": "yt-dlp",
