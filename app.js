@@ -32,7 +32,7 @@ function renderCats() {
     `<button type="button" class="chip${c === activeCat ? " on" : ""}" data-cat="${esc(c)}">${esc(c)}${c === "Semua" ? "" : " · " + counts[c]}</button>`
   ).join("");
   document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
-    activeCat = b.dataset.cat; updateCats(); render();
+    activeCat = b.dataset.cat; updateCats(); render(true);
   }));
 }
 
@@ -41,7 +41,7 @@ function updateCats() {
     b.classList.toggle("on", b.dataset.cat === activeCat));
 }
 
-function render() {
+function render(fadeGrid = false) {
   const q = query.trim().toLowerCase();
   const list = skills.filter(s =>
     (activeCat === "Semua" || s.category === activeCat) &&
@@ -79,6 +79,11 @@ function render() {
     showToast("Perintah install " + b.dataset.name + " tersalin");
     setTimeout(() => { b.textContent = old; b.classList.remove("done"); }, 2000);
   }));
+  if (fadeGrid && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    grid.classList.remove("fading");
+    void grid.offsetWidth;
+    grid.classList.add("fading");
+  }
 }
 
 document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
