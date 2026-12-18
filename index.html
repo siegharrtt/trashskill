@@ -44,6 +44,7 @@
   <!-- VIEW 0: HOME (Clean URL "/", Stealth Terminal Editorial Intro) -->
   <section id="view-home" class="view active" aria-label="Home">
     <header class="ed-hero">
+      <div class="ed-hero-main">
       <div class="eyebrow-pill"><span class="eyebrow-dot"></span>curated by trashgod</div>
       <h1 class="ed-h1">Curated skills, workflows &amp; tools for <em>AI Agents</em> &amp; <em>Builders</em>.</h1>
       <p class="ed-lead">I'm <strong>trashgod</strong>. TrashSkill is my personal directory of agent skills pulled from real GitHub repositories I've actually tested, with clear licenses, source transparency, and copy-ready commands.</p>
@@ -63,6 +64,35 @@
         <code><span class="cli-prompt">$</span>npx skills add anthropics/skills</code>
         <button type="button" class="copy-pill" id="home-cli-copy">Copy</button>
       </div>
+      </div>
+      <aside class="top3-card" aria-label="Top 3 snapshot">
+        <h2>Top 3 Snapshot</h2>
+        <div class="top3-row">
+          <span class="top3-rank">01</span>
+          <div class="top3-main">
+            <a class="top3-name" href="#skills">yt-dlp</a>
+            <div class="top3-meta">yt-dlp/yt-dlp · Unlicense</div>
+          </div>
+          <span class="top3-stars">★ 216k</span>
+        </div>
+        <div class="top3-row">
+          <span class="top3-rank">02</span>
+          <div class="top3-main">
+            <a class="top3-name" href="#skills">academy-guide</a>
+            <div class="top3-meta">anthropics/skills · Apache-2.0</div>
+          </div>
+          <span class="top3-stars">★ 209k</span>
+        </div>
+        <div class="top3-row">
+          <span class="top3-rank">03</span>
+          <div class="top3-main">
+            <a class="top3-name" href="#skills">algorithmic-art</a>
+            <div class="top3-meta">anthropics/skills · Apache-2.0</div>
+          </div>
+          <span class="top3-stars">★ 209k</span>
+        </div>
+        <div class="top3-foot"><a href="#skills">View all 84 skills →</a></div>
+      </aside>
     </header>
 
     <section class="ed-stats-grid" aria-label="TrashSkill numbers">
@@ -219,7 +249,7 @@
       <p>A transparent summary of the license and source-repo reputation for every skill on TrashSkill.</p>
     </div>
     <div class="audit-notice">
-      <span style="font-size:16px;line-height:1.2">⚠</span>
+      <span class="audit-warn-icon" style="font-size:16px;line-height:1.2" aria-hidden="true">⚠</span>
       <div>
         <strong>Honest note:</strong> Unlike third-party automated scanners (such as Gen/Socket/Snyk), TrashSkill currently verifies <strong>license clarity</strong>, <strong>source-repo star reputation</strong>, and <strong>authentic source links</strong>. Always review the <code>SKILL.md</code> and any scripts in the repo before installing.
       </div>

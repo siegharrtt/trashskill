@@ -3,11 +3,11 @@ let SKILLS = [];
 const CAT_COLORS = {
   "Video": "#e8b33c",
   "Desain": "#e07a5f",
-  "Agent": "#7fc97f",
+  "Agent": "#7c9cff",
   "3D": "#6fb7d6",
   "Keamanan": "#d66f8a",
   "Dokumen": "#b49ae0",
-  "Data": "#5fd0c5",
+  "Data": "#38bdf8",
   "Lainnya": "#9aa79e"
 };
 
@@ -550,9 +550,9 @@ function renderPacks() {
   const grid = document.getElementById("packs-grid");
 
   const customCard = `
-    <article class="pack-card" style="border-color:var(--border-strong)">
+    <article class="pack-card favorites-pack" style="--pack-accent:var(--accent)">
       <div class="pack-top">
-        <h3>Your Favorites Pack</h3>
+        <h3><span class="pack-dot"></span>Your Favorites Pack</h3>
         <span class="license-pill">${skillCountLabel(savedSkills.length)}</span>
       </div>
       <p class="pack-desc">${savedSkills.length ? "An automatic personal bundle of every skill you saved with the star icon." : "No favorite skills yet. Click the ☆ icon in the skills table to build your own pack."}</p>
@@ -562,18 +562,20 @@ function renderPacks() {
       </div>
       <div class="pack-actions">
         ${savedSkills.length
-          ? `<button type="button" class="btn-primary" id="copy-saved-pack">Copy all commands</button>
+          ? `<button type="button" class="btn-primary" id="copy-saved-pack">Copy pack</button>
              <button type="button" class="btn-ghost" id="view-saved-tab">View on Leaderboard</button>`
           : `<button type="button" class="btn-ghost" data-nav-inline="skills">Pick skills first</button>`}
       </div>
     </article>`;
 
-  const curatedCards = allPacks.map(p => {
+  const packAccents = ["#e8b33c", "#e07a5f", "#7c9cff", "#d66f8a"];
+  const curatedCards = allPacks.map((p, pi) => {
     const items = p.skills.map(n => SKILLS.find(s => s.name === n)).filter(Boolean);
+    const accent = packAccents[pi % packAccents.length];
     return `
-      <article class="pack-card">
+      <article class="pack-card" style="--pack-accent:${accent}">
         <div class="pack-top">
-          <h3>${esc(p.title)}</h3>
+          <h3><span class="pack-dot"></span>${esc(p.title)}</h3>
           <span class="license-pill">${skillCountLabel(items.length)}</span>
         </div>
         <p class="pack-desc">${esc(p.desc)}</p>
@@ -581,7 +583,7 @@ function renderPacks() {
           ${items.map(s => `<span class="mini-tag">${esc(s.name)}</span>`).join("")}
         </div>
         <div class="pack-actions">
-          <button type="button" class="btn-primary" data-copy-pack="${esc(p.id)}">Copy pack (${state.cliMode})</button>
+          <button type="button" class="${pi === 0 ? "btn-primary" : "btn-ghost"}" data-copy-pack="${esc(p.id)}">Copy pack</button>
           <button type="button" class="btn-ghost" data-bookmark-pack="${esc(p.id)}">Save all to Favorites</button>
         </div>
       </article>`;
@@ -698,8 +700,11 @@ function renderCreators() {
 // Audits View
 function renderAudits() {
   const filters = ["All", "MIT", "Apache-2.0", "AGPL-3.0", "Unlicense", "Repos ≥10k★"];
+  const filterCount = f => f === "All" ? SKILLS.length
+    : f === "Repos ≥10k★" ? SKILLS.filter(s => s.stars >= 10000).length
+    : SKILLS.filter(s => s.license === f).length;
   document.getElementById("audit-filters").innerHTML = filters.map(f =>
-    `<button type="button" class="chip${state.auditFilter === f ? " active" : ""}" data-audit-f="${esc(f)}">${esc(f)}</button>`
+    `<button type="button" class="chip${state.auditFilter === f ? " active" : ""}" data-audit-f="${esc(f)}">${esc(f)} · ${filterCount(f)}</button>`
   ).join("");
   document.querySelectorAll("[data-audit-f]").forEach(b => {
     b.addEventListener("click", () => {
@@ -725,7 +730,7 @@ function renderAudits() {
         </td>
         <td><span class="license-pill${s.license === "AGPL-3.0" ? " copyleft" : ""}">${esc(s.license)}</span></td>
         <td><span class="status-badge ${tier.cls}">${tier.label}</span></td>
-        <td><a href="${esc(s.url)}" target="_blank" rel="noopener" class="status-badge status-ok">Valid link ↗</a></td>
+        <td><a href="${esc(s.url)}" target="_blank" rel="noopener" class="valid-link">Valid link ↗</a></td>
       </tr>`;
   }).join("");
   document.querySelectorAll("[data-audit-open]").forEach(b => {
