@@ -426,6 +426,7 @@ function renderSkills() {
                 <div>
                   <span style="font-family:var(--font-mono);font-size:11px;color:${idx < 3 ? "var(--amber)" : "var(--muted)"}">#${idx + 1}</span>
                   <h3><button type="button" class="skill-title-btn" data-open-key="${esc(key)}">${esc(s.name)}</button></h3>
+                  <div class="skill-card-repo">${esc(s.repo)}</div>
                 </div>
                 <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${saved ? "★" : "☆"}</button>
               </div>
