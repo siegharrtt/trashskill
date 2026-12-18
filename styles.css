@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
     --bg: #050608;
     --bg-elev: #0a0c10;
     --surface: #0f1218;
@@ -1382,7 +1383,7 @@ body::before {
 
 .license-pill.copyleft { border-color: rgba(255, 107, 87, 0.5); color: #ff806d; background: rgba(255, 107, 87, 0.10); }
 
-/* === DEDICATED HOME (#view-home) — Stealth Terminal Editorial === */
+/* === DEDICATED HOME (#view-home) - Stealth Terminal Editorial === */
 .ed-hero {
   max-width: 740px;
   padding: 12px 0 30px;

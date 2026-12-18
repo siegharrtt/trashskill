@@ -90,7 +90,7 @@ const DOCS_SECTIONS = {
   ranking: `
     <h3>Ranking & Audits</h3>
     <p>Unlike large directories that rank by CLI install telemetry, TrashSkill's default ranking is sorted by <strong>source-repo GitHub stars</strong>. That is why several skills from the same repo (such as <code>anthropics/skills</code>) show the same star count.</p>
-    <p>The <strong>Audits</strong> page shows verification status transparently: license clarity (MIT, Apache-2.0, AGPL-3.0, Unlicense), repo reputation tier based on stars, and the authentic source link. TrashSkill shows no made-up security scores — always review the scripts and instructions in a repo before installing.</p>
+    <p>The <strong>Audits</strong> page shows verification status transparently: license clarity (MIT, Apache-2.0, AGPL-3.0, Unlicense), repo reputation tier based on stars, and the authentic source link. TrashSkill shows no made-up security scores. always review the scripts and instructions in a repo before installing.</p>
   `,
   faq: `
     <h3>Frequently Asked Questions (FAQ)</h3>
