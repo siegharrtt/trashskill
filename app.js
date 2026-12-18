@@ -71,13 +71,13 @@ const CURATED_PACKS = [
 const DOCS_SECTIONS = {
   overview: `
     <h3>TrashSkill Overview</h3>
-    <p>TrashSkill is a personal curated directory of <strong>84 skills</strong> from <strong>15 GitHub repositories</strong> hand-picked by trashgod. The interface adopts a fast <code>skills.sh</code>-style navigation structure (dense Leaderboard, Packs, Topics, Creators, Audits, and Docs) while keeping TrashSkill's own dark-amber character.</p>
+    <p>TrashSkill is a personal curated directory of <strong>84 skills</strong> from <strong>15 GitHub repositories</strong> hand-picked by trashgod. The interface uses a fast navigation structure (dense Leaderboard, Packs, Topics, Creators, Audits, and Docs) with TrashSkill's own stealth terminal character.</p>
     <p>Every entry links straight to the original repository, with its license and GitHub star count shown clearly. You can mark skills as <strong>Favorites</strong> to build your own install bundle.</p>
   `,
   install: `
     <h3>How to Install a Skill</h3>
     <p>TrashSkill offers two command formats, switchable via the toggle on the home page and inside each skill's detail view:</p>
-    <p><strong>1. <code>npx skills</code> mode (concise, skills.sh style)</strong></p>
+    <p><strong>1. <code>npx skills</code> mode (concise)</strong></p>
     <div class="docs-code">$ npx skills add &lt;owner/repo&gt; --skill &lt;skill-name&gt;</div>
     <p><strong>2. <code>git clone</code> mode (manual, from the source repo)</strong></p>
     <div class="docs-code">$ git clone https://github.com/&lt;owner/repo&gt;.git</div>
