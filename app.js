@@ -111,7 +111,7 @@ const DOCS_SECTIONS = {
 
 // State
 const state = {
-  view: "skills",
+  view: "home",
   tab: "all",
   category: "All",
   query: "",
@@ -211,18 +211,27 @@ async function copyText(text, btn, label) {
 }
 
 // Navigation + hash routing (#skills, #packs, #topics, #creators, #audits, #docs)
-const VIEWS = ["skills", "packs", "topics", "creators", "audits", "docs"];
+const VIEWS = ["home", "skills", "packs", "topics", "creators", "audits", "docs"];
 function viewFromHash() {
   const name = window.location.hash.replace(/^#/, "").toLowerCase();
+  if (!name) return "home";
   return VIEWS.includes(name) ? name : "skills";
 }
 function setView(viewName, options = {}) {
   if (!VIEWS.includes(viewName)) viewName = "skills";
   state.view = viewName;
-  const targetHash = `#${viewName}`;
-  if (window.location.hash !== targetHash) {
-    if (options.replaceHash) history.replaceState(null, "", targetHash);
-    else if (!options.fromHash) history.pushState(null, "", targetHash);
+  if (viewName === "home") {
+    const cleanUrl = window.location.pathname + window.location.search;
+    if (window.location.hash) {
+      if (options.replaceHash) history.replaceState(null, "", cleanUrl);
+      else if (!options.fromHash) history.pushState(null, "", cleanUrl);
+    }
+  } else {
+    const targetHash = `#${viewName}`;
+    if (window.location.hash !== targetHash) {
+      if (options.replaceHash) history.replaceState(null, "", targetHash);
+      else if (!options.fromHash) history.pushState(null, "", targetHash);
+    }
   }
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
   document.querySelectorAll("[data-nav]").forEach(b => {
@@ -831,7 +840,9 @@ fetch("data/skills.json")
     SKILLS = Array.isArray(data) ? data : [];
     buildRepoMap();
     document.getElementById("stat-skills").textContent = SKILLS.length;
+    const hs = document.getElementById("home-stat-skills"); if (hs) hs.textContent = SKILLS.length;
     document.getElementById("stat-repos").textContent = REPOS.length;
+    const hr = document.getElementById("home-stat-repos"); if (hr) hr.textContent = REPOS.length;
     renderCategories();
     renderTopics();
     renderCreators();
@@ -843,3 +854,21 @@ fetch("data/skills.json")
     document.getElementById("skills-empty").hidden = false;
     document.getElementById("skills-empty").innerHTML = "<p><strong>Failed to load data/skills.json.</strong></p><p>Make sure the data/skills.json file exists and the site is served over HTTP.</p>";
   });
+
+// Home view controls
+document.querySelectorAll("[data-go-skills]").forEach(btn => {
+  btn.addEventListener("click", () => setView("skills"));
+});
+const homeAboutBtn = document.getElementById("home-about-btn");
+if (homeAboutBtn) {
+  homeAboutBtn.addEventListener("click", () => {
+    const el = document.getElementById("home-about-section");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  });
+}
+const homeCliCopy = document.getElementById("home-cli-copy");
+if (homeCliCopy) {
+  homeCliCopy.addEventListener("click", () => {
+    copyText("npx skills add anthropics/skills", homeCliCopy, "CLI command copied");
+  });
+}

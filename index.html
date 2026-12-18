@@ -15,13 +15,13 @@
 
 <header class="navbar">
   <div class="wrap nav-inner">
-    <button type="button" class="brand" data-nav="skills">
+    <button type="button" class="brand" data-nav="home" aria-label="TrashSkill Home">
       <span class="brand-mark">T</span>
       <span class="brand-slash">/</span>
       <span>TrashSkill</span>
     </button>
     <nav class="nav-links" aria-label="Main navigation">
-      <button type="button" class="nav-btn active" data-nav="skills">Skills</button>
+      <button type="button" class="nav-btn" data-nav="skills">Skills</button>
       <button type="button" class="nav-btn" data-nav="packs">Packs</button>
       <button type="button" class="nav-btn" data-nav="topics">Topics</button>
       <button type="button" class="nav-btn" data-nav="creators">Creators</button>
@@ -31,7 +31,7 @@
     <button type="button" class="nav-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <button type="button" class="nav-btn active" data-nav="skills">Skills</button>
+    <button type="button" class="nav-btn" data-nav="skills">Skills</button>
     <button type="button" class="nav-btn" data-nav="packs">Packs</button>
     <button type="button" class="nav-btn" data-nav="topics">Topics</button>
     <button type="button" class="nav-btn" data-nav="creators">Creators</button>
@@ -41,23 +41,67 @@
 </header>
 
 <main class="wrap">
-  <!-- VIEW 1: SKILLS LEADERBOARD -->
-  <section id="view-skills" class="view active" aria-label="Skills directory">
-    <header class="hero">
-      <div>
-        <div class="eyebrow-pill"><span class="eyebrow-dot"></span>curated by trashgod</div>
-        <h1 class="hero-title">TRASH<br><span class="accent">SKILL</span></h1>
-        <p class="hero-ascii">Curated AI Agent Skill Directory</p>
+  <!-- VIEW 0: HOME (Clean URL "/", Stealth Terminal Editorial Intro) -->
+  <section id="view-home" class="view active" aria-label="Home">
+    <header class="ed-hero">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>curated by trashgod</div>
+      <h1 class="ed-h1">Curated skills, workflows &amp; tools for <em>AI Agents</em> &amp; <em>Builders</em>.</h1>
+      <p class="ed-lead">I'm <strong>trashgod</strong>. TrashSkill is my personal directory of agent skills pulled from real GitHub repositories I've actually tested—with clear licenses, source transparency, and copy-ready commands.</p>
+      <div class="scope-row">
+        <span class="scope-pill">Video &amp; Shorts</span>
+        <span class="scope-pill">3D &amp; Blender</span>
+        <span class="scope-pill">Design &amp; UI</span>
+        <span class="scope-pill">AI Agents</span>
+        <span class="scope-pill">Security</span>
+        <span class="scope-pill highlight">Open Source · Free</span>
       </div>
-      <div class="hero-right">
-        <p class="hero-desc">Hand-picked skills from a stack that has actually been used. Browse by topic, check the license and reputation of each source repo, then copy the install command for your AI agent.</p>
-        <div class="hero-stats">
-          <div class="stat-item"><strong id="stat-skills">84</strong><small>curated skills</small></div>
-          <div class="stat-item"><strong id="stat-repos">15</strong><small>source repos</small></div>
-          <div class="stat-item"><strong>100%</strong><small>clear licenses</small></div>
-        </div>
+      <div class="ed-cta-row">
+        <button type="button" class="btn-primary ed-btn" data-go-skills="true">Explore 84 skills →</button>
+        <button type="button" class="btn-ghost ed-btn" id="home-about-btn">About the creator</button>
+      </div>
+      <div class="ed-cli-mini">
+        <code><span class="cli-prompt">$</span>npx skills add anthropics/skills</code>
+        <button type="button" class="copy-pill" id="home-cli-copy">Copy</button>
       </div>
     </header>
+
+    <section class="ed-stats-grid" aria-label="TrashSkill numbers">
+      <div class="ed-stat-cell"><small>Curated Skills</small><strong id="home-stat-skills">84</strong></div>
+      <div class="ed-stat-cell"><small>Source Repos</small><strong id="home-stat-repos">15</strong></div>
+      <div class="ed-stat-cell"><small>Clear Licenses</small><strong>100%</strong></div>
+      <div class="ed-stat-cell"><small>Categories</small><strong>8</strong></div>
+    </section>
+
+    <section class="ed-info-grid" id="home-about-section">
+      <article class="ed-info-card">
+        <span class="ed-kicker">What is this site?</span>
+        <h2>One clean shelf instead of 15 open GitHub tabs.</h2>
+        <p>Finding reliable <code>SKILL.md</code> files takes too much digging. TrashSkill organizes tested skills by topic, verifies repository licenses honestly, and lets you bundle favorites into a single copy-ready pack for Claude Code, Cursor, Codex, or Gemini CLI.</p>
+      </article>
+      <article class="ed-info-card">
+        <span class="ed-kicker">Built &amp; curated by</span>
+        <div class="ed-creator-head">
+          <div class="ed-avatar">TG</div>
+          <div>
+            <h2>trashgod</h2>
+            <div class="ed-creator-role">Builder · Curator · Web3 &amp; AI</div>
+          </div>
+        </div>
+        <p>Collecting the exact agent workflows, motion-graphics tools, and security checklists I use across my own projects—shared publicly with credit to every original repo owner.</p>
+        <div class="ed-creator-links">
+          <a class="ext-link" href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="ext-link" href="https://x.com/trashgodddd" target="_blank" rel="noopener">@trashgodddd ↗</a>
+        </div>
+      </article>
+    </section>
+  </section>
+
+  <!-- VIEW 1: SKILLS LEADERBOARD -->
+  <section id="view-skills" class="view" aria-label="Skills directory">
+    <div class="page-header dir-compact-head">
+      <h2>Skills Directory</h2>
+      <p>Search, filter by topic, and copy install commands for <strong id="stat-skills">84</strong> curated skills across <strong id="stat-repos">15</strong> repositories.</p>
+    </div>
 
     <div class="ecosystem-strip">
       <div class="panel-box">
