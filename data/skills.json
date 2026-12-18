@@ -1187,7 +1187,8 @@
     "path": "skills/find-skills",
     "url": "https://github.com/vercel-labs/skills",
     "install": "git clone https://github.com/vercel-labs/skills.git",
-    "install_npx": "npx skills add vercel-labs/skills --skill find-skills"
+    "install_npx": "npx skills add vercel-labs/skills --skill find-skills",
+    "featured": true
   },
   {
     "name": "agent-browser",
@@ -1215,7 +1216,8 @@
     "path": "skills/hyperframes",
     "url": "https://github.com/heygen-com/hyperframes",
     "install": "git clone https://github.com/heygen-com/hyperframes.git",
-    "install_npx": "npx skills add heygen-com/hyperframes --skill hyperframes"
+    "install_npx": "npx skills add heygen-com/hyperframes --skill hyperframes",
+    "featured": true
   },
   {
     "name": "hyperframes-cli",
@@ -1243,7 +1245,8 @@
     "path": "skills/productivity/grill-me",
     "url": "https://github.com/mattpocock/skills",
     "install": "git clone https://github.com/mattpocock/skills.git",
-    "install_npx": "npx skills add mattpocock/skills --skill grill-me"
+    "install_npx": "npx skills add mattpocock/skills --skill grill-me",
+    "featured": true
   },
   {
     "name": "animate",

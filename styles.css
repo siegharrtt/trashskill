@@ -1815,3 +1815,18 @@ body::before {
   .type-legend { gap: 8px; }
   .type-legend-item { padding: 11px; }
 }
+
+/* Dynamic Trashgod's Picks */
+.top3-name {
+  padding: 0;
+  text-align: left;
+  color: var(--text);
+}
+.top3-type { margin-top: 6px; }
+.top3-foot button {
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+.top3-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }

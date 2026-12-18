@@ -170,6 +170,9 @@ function buildRepoMap() {
 function esc(str) {
   return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
+function sortByStars(list) {
+  return [...list].sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+}
 function fmtStars(n) {
   if (n >= 1000) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k";
   return String(n);
@@ -310,6 +313,33 @@ document.getElementById("hero-cli-copy").addEventListener("click", e => {
   copyText(cmd, e.currentTarget, "CLI command copied");
 });
 
+function renderHomePicks() {
+  const container = document.getElementById("home-picks-list");
+  if (!container) return;
+  let picks = sortByStars(SKILLS.filter(s => s.featured)).slice(0, 3);
+  if (!picks.length) {
+    const seenRepos = new Set();
+    picks = sortByStars(SKILLS).filter(s => {
+      if (seenRepos.has(s.repo)) return false;
+      seenRepos.add(s.repo);
+      return true;
+    }).slice(0, 3);
+  }
+  container.innerHTML = picks.map((s, idx) => `
+    <div class="top3-row">
+      <span class="top3-rank">${String(idx + 1).padStart(2, "0")}</span>
+      <div class="top3-main">
+        <button type="button" class="top3-name" data-home-pick="${esc(skillKey(s))}">${esc(s.name)}</button>
+        <div class="top3-meta">${esc(s.repo)} · ${esc(s.license)}</div>
+        <div class="top3-type">${typeBadge(s)}</div>
+      </div>
+      <span class="top3-stars">★ ${fmtStars(s.stars)}</span>
+    </div>`).join("");
+  container.querySelectorAll("[data-home-pick]").forEach(b => {
+    b.addEventListener("click", () => openSkillModal(b.dataset.homePick));
+  });
+}
+
 function renderMarquee() {
   const doubled = [...AGENTS, ...AGENTS];
   document.getElementById("agent-marquee").innerHTML = doubled.map(name =>
@@ -371,7 +401,7 @@ function updateTabButtons() {
 
 function getFilteredSkills(options = {}) {
   const q = state.query.trim().toLowerCase();
-  return SKILLS.filter(s => {
+  const filtered = SKILLS.filter(s => {
     if (state.tab === "popular" && s.stars < 1000) return false;
     if (state.tab === "saved" && !state.bookmarks.has(skillKey(s))) return false;
     if (state.category !== "All" && s.category !== state.category) return false;
@@ -381,11 +411,10 @@ function getFilteredSkills(options = {}) {
       if (!hay.includes(q)) return false;
     }
     return true;
-  }).sort((a, b) => {
-    if (state.sort === "name") return a.name.localeCompare(b.name);
-    if (state.sort === "category") return catLabel(a.category).localeCompare(catLabel(b.category)) || b.stars - a.stars || a.name.localeCompare(b.name);
-    return b.stars - a.stars || a.name.localeCompare(b.name);
   });
+  if (state.sort === "name") return filtered.sort((a, b) => a.name.localeCompare(b.name));
+  if (state.sort === "category") return sortByStars(filtered).sort((a, b) => catLabel(a.category).localeCompare(catLabel(b.category)));
+  return sortByStars(filtered);
 }
 
 function renderTypeFilters() {
@@ -776,9 +805,10 @@ function renderAudits() {
     if (state.auditFilter === "All") return true;
     if (state.auditFilter === "Repos ≥10k★") return s.stars >= 10000;
     return s.license === state.auditFilter;
-  }).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+  });
+  const sortedRows = sortByStars(rows);
 
-  document.getElementById("audits-tbody").innerHTML = rows.map((s, i) => {
+  document.getElementById("audits-tbody").innerHTML = sortedRows.map((s, i) => {
     const tier = repoTier(s.stars);
     return `
       <tr>
@@ -918,6 +948,7 @@ fetch("data/skills.json")
       const el = document.getElementById(`home-type-${type}`);
       if (el) el.textContent = SKILLS.filter(s => s.type === type).length;
     });
+    renderHomePicks();
     renderCategories();
     renderTopics();
     renderCreators();
@@ -934,6 +965,15 @@ fetch("data/skills.json")
 document.querySelectorAll("[data-go-skills]").forEach(btn => {
   btn.addEventListener("click", () => setView("skills"));
 });
+const homePicksLeaderboardBtn = document.getElementById("home-picks-leaderboard");
+if (homePicksLeaderboardBtn) {
+  homePicksLeaderboardBtn.addEventListener("click", () => {
+    state.sort = "stars";
+    document.getElementById("sort-select").value = "stars";
+    setView("skills");
+    renderSkills();
+  });
+}
 const homeAboutBtn = document.getElementById("home-about-btn");
 if (homeAboutBtn) {
   homeAboutBtn.addEventListener("click", () => {
