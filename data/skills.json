@@ -3,1104 +3,1288 @@
     "name": "3d-designer",
     "desc": "A 3D design guide for agents: modeling, materials, and visual presentation.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/3d-designer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill 3d-designer"
   },
   {
     "name": "3d-web-experiences",
     "desc": "Build interactive 3D experiences on the web.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/3d-web-experiences",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill 3d-web-experiences"
   },
   {
     "name": "abstract-writing",
     "desc": "Write dense, clear academic abstracts.",
     "category": "Lainnya",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/abstract-writing",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill abstract-writing"
   },
   {
     "name": "academy-guide",
     "desc": "A guide to using Claude Academy and its learning materials.",
     "category": "Dokumen",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/academy-guide",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill academy-guide"
   },
   {
     "name": "accessibility-design-checker",
     "desc": "Check design accessibility: contrast, focus, and readability.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/accessibility-design-checker",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill accessibility-design-checker"
   },
   {
     "name": "active-learning",
     "desc": "Active learning techniques for understanding material more deeply.",
     "category": "Lainnya",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/active-learning",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill active-learning"
   },
   {
     "name": "aeo-geo",
     "desc": "Optimize content so AI answer engines can find it (AEO/GEO).",
     "category": "Lainnya",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/aeo-geo",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill aeo-geo"
   },
   {
     "name": "agent-evaluation",
     "desc": "Evaluate the quality and reliability of AI agents.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/agent-evaluation",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-evaluation"
   },
   {
     "name": "agent-management",
     "desc": "Manage agents: tasks, status, and coordination.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/agent-management",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-management"
   },
   {
     "name": "agent-manager-skill",
     "desc": "A manager-agent pattern that splits work across sub-agents.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/agent-manager-skill",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-manager-skill"
   },
   {
     "name": "agent-memory-architectures",
     "desc": "Long-term memory architectures for agents.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/agent-memory-architectures",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-memory-architectures"
   },
   {
     "name": "agent-tool-builder",
     "desc": "Build tools that agents can call.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/agent-tool-builder",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-tool-builder"
   },
   {
     "name": "agent-workflows",
     "desc": "Multi-step workflow patterns for agents.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/agent-workflows",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-workflows"
   },
   {
     "name": "ai-agents-architect",
     "desc": "Design the architecture of AI agent systems.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/ai-agents-architect",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ai-agents-architect"
   },
   {
     "name": "ai-presenter-video",
     "desc": "Create AI presenter videos from a script.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "cclank/lanshu-create-ai-presenter-video",
     "owner": "cclank",
     "license": "MIT",
     "stars": 3135,
     "path": "",
     "url": "https://github.com/cclank/lanshu-create-ai-presenter-video",
-    "install": "git clone https://github.com/cclank/lanshu-create-ai-presenter-video.git"
+    "install": "git clone https://github.com/cclank/lanshu-create-ai-presenter-video.git",
+    "install_npx": "npx skills add cclank/lanshu-create-ai-presenter-video --skill lanshu-create-ai-presenter-video"
   },
   {
     "name": "ai-ui-generation",
     "desc": "Generate user interfaces from text descriptions.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/ai-ui-generation",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ai-ui-generation"
   },
   {
     "name": "algorithmic-art",
     "desc": "Create generative art with code.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/algorithmic-art",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill algorithmic-art"
   },
   {
     "name": "audio-pro",
     "desc": "Professional audio processing: basic mixing and mastering.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/audio-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill audio-pro"
   },
   {
     "name": "bang-motion",
     "desc": "Cinematic web motion graphics, not presentation style.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "bangtutorial/bang-motion",
     "owner": "bangtutorial",
     "license": "MIT",
     "stars": 3820,
     "path": "",
     "url": "https://github.com/bangtutorial/bang-motion",
-    "install": "git clone https://github.com/bangtutorial/bang-motion.git"
+    "install": "git clone https://github.com/bangtutorial/bang-motion.git",
+    "install_npx": "npx skills add bangtutorial/bang-motion --skill bang-motion"
   },
   {
     "name": "bebas-render-muse",
     "desc": "Render vertical videos locally with no region blocks.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "dropjoin/bebas-render-muse",
     "owner": "dropjoin",
     "license": "MIT",
     "stars": 4,
     "path": "",
     "url": "https://github.com/dropjoin/bebas-render-muse",
-    "install": "git clone https://github.com/dropjoin/bebas-render-muse.git"
+    "install": "git clone https://github.com/dropjoin/bebas-render-muse.git",
+    "install_npx": "npx skills add dropjoin/bebas-render-muse --skill bebas-render-muse"
   },
   {
     "name": "blender-animation",
     "desc": "Animation and retargeting in Blender.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-animation",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-animation"
   },
   {
     "name": "blender-asset-qa",
     "desc": "Check the quality of 3D meshes and assets.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-asset-qa",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-asset-qa"
   },
   {
     "name": "blender-camera-framing",
     "desc": "Camera framing for 3D scenes.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-camera-framing",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-camera-framing"
   },
   {
     "name": "blender-core",
     "desc": "The basics of controlling Blender through an agent.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-core",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-core"
   },
   {
     "name": "blender-environment-kits",
     "desc": "Terrain, scatter, and modular environment kits.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-environment-kits",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-environment-kits"
   },
   {
     "name": "blender-export-pipelines",
     "desc": "Export 3D assets and verify the final result.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-export-pipelines",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-export-pipelines"
   },
   {
     "name": "blender-game-optimization",
     "desc": "Optimize 3D assets for games.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-game-optimization",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-game-optimization"
   },
   {
     "name": "blender-geometry-nodes",
     "desc": "Geometry Nodes for procedural modeling.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-geometry-nodes",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-geometry-nodes"
   },
   {
     "name": "blender-lighting-lookdev",
     "desc": "Scene lighting and look development.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-lighting-lookdev",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-lighting-lookdev"
   },
   {
     "name": "blender-pipeline-automation",
     "desc": "Automate batch jobs in Blender.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-pipeline-automation",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-pipeline-automation"
   },
   {
     "name": "blender-rendering",
     "desc": "Render stills, frames, and previews in Blender.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-rendering",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-rendering"
   },
   {
     "name": "blender-scene-setup",
     "desc": "Set up Blender scenes and hand them off.",
     "category": "3D",
+    "type": "agent-skill",
     "repo": "EL4CTEO/blender-skills",
     "owner": "EL4CTEO",
     "license": "MIT",
     "stars": 6628,
     "path": "skills/blender-scene-setup",
     "url": "https://github.com/EL4CTEO/blender-skills",
-    "install": "git clone https://github.com/EL4CTEO/blender-skills.git"
+    "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-scene-setup"
   },
   {
     "name": "brand-guidelines",
     "desc": "Apply brand identity guidelines consistently.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/brand-guidelines",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill brand-guidelines"
   },
   {
     "name": "bug-bounty-hunter",
     "desc": "A safe, in-scope bug bounty hunting methodology.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/bug-bounty-hunter",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill bug-bounty-hunter"
   },
   {
     "name": "canvas-design",
     "desc": "Visual design on canvas: posters and graphic work.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/canvas-design",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill canvas-design"
   },
   {
     "name": "captions",
     "desc": "Voice-synced green-screen captions, safe for Shorts.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "fahniazz/claude-shorts-skills",
     "owner": "fahniazz",
     "license": "MIT",
     "stars": 835,
     "path": "skills/captions",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
-    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git"
+    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill captions"
   },
   {
     "name": "cartoon-3d-short",
     "desc": "Short 3D cartoon story videos with Three.js and Remotion.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "fahniazz/claude-shorts-skills",
     "owner": "fahniazz",
     "license": "MIT",
     "stars": 835,
     "path": "skills/cartoon-3d-short",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
-    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git"
+    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill cartoon-3d-short"
   },
   {
     "name": "chartjs-dashboards",
     "desc": "Interactive data dashboards using Chart.js.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/chartjs-dashboards",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill chartjs-dashboards"
   },
   {
     "name": "claude-api",
     "desc": "Build applications with the Claude API.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/claude-api",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill claude-api"
   },
   {
     "name": "d3-visualizations",
     "desc": "Custom data visualizations with D3.js.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/d3-visualizations",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill d3-visualizations"
   },
   {
     "name": "discernment-nudge",
     "desc": "A reminder to think critically before acting.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/discernment-nudge",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill discernment-nudge"
   },
   {
     "name": "doc-coauthoring",
     "desc": "Co-author documents with an agent in a structured way.",
     "category": "Dokumen",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/doc-coauthoring",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill doc-coauthoring"
   },
   {
     "name": "docx",
     "desc": "Create and edit Word documents (.docx).",
     "category": "Dokumen",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/docx",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill docx"
   },
   {
     "name": "ffmpeg-pro",
     "desc": "Advanced video and audio processing with FFmpeg.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/ffmpeg-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ffmpeg-pro"
   },
   {
     "name": "frontend-design",
     "desc": "Distinctive frontend design direction, not generic templates.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/frontend-design",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill frontend-design"
   },
   {
     "name": "frontend-testing",
     "desc": "Frontend testing: unit, integration, and visual.",
     "category": "Lainnya",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/frontend-testing",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill frontend-testing"
   },
   {
     "name": "github-pro",
     "desc": "Advanced GitHub workflows for agents.",
     "category": "Lainnya",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/github-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill github-pro"
   },
   {
     "name": "google-analytics",
     "desc": "Analyze web traffic with Google Analytics.",
     "category": "Lainnya",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/google-analytics",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill google-analytics"
   },
   {
     "name": "hotclip",
     "desc": "Cut long videos into viral vertical clips, 100% locally.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "xixihhhh/hotclip",
     "owner": "xixihhhh",
     "license": "AGPL-3.0",
     "stars": 586,
-    "path": "",
+    "path": "skills/hotclip",
     "url": "https://github.com/xixihhhh/hotclip",
-    "install": "git clone https://github.com/xixihhhh/hotclip.git"
+    "install": "git clone https://github.com/xixihhhh/hotclip.git",
+    "install_npx": "npx skills add xixihhhh/hotclip --skill hotclip"
   },
   {
     "name": "huashu-motion",
     "desc": "An HTML+GSAP motion graphics engine for explainer videos.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "alchaincyf/huashu-motion",
     "owner": "alchaincyf",
     "license": "MIT",
     "stars": 3758,
     "path": "skills/huashu-motion",
     "url": "https://github.com/alchaincyf/huashu-motion",
-    "install": "git clone https://github.com/alchaincyf/huashu-motion.git"
+    "install": "git clone https://github.com/alchaincyf/huashu-motion.git",
+    "install_npx": "npx skills add alchaincyf/huashu-motion --skill huashu-motion"
   },
   {
     "name": "internal-comms",
     "desc": "Write internal company communications.",
     "category": "Dokumen",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/internal-comms",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill internal-comms"
   },
   {
     "name": "mcp-builder",
     "desc": "Build MCP (Model Context Protocol) servers.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/mcp-builder",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill mcp-builder"
   },
   {
     "name": "minecraft-shorts",
     "desc": "Create Minecraft-style Shorts.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "fahniazz/claude-shorts-skills",
     "owner": "fahniazz",
     "license": "MIT",
     "stars": 835,
     "path": "skills/minecraft-shorts",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
-    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git"
+    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill minecraft-shorts"
   },
   {
     "name": "minecraft-story",
     "desc": "Minecraft stories with a storyboard first.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "fahniazz/claude-shorts-skills",
     "owner": "fahniazz",
     "license": "MIT",
     "stars": 835,
     "path": "skills/minecraft-story",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
-    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git"
+    "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill minecraft-story"
   },
   {
     "name": "motion-design",
     "desc": "Motion principles from LottieFiles for lively animation.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "LottieFiles/motion-design-skill",
     "owner": "LottieFiles",
     "license": "MIT",
     "stars": 4668,
-    "path": "",
+    "path": "skills/motion-design",
     "url": "https://github.com/LottieFiles/motion-design-skill",
-    "install": "git clone https://github.com/LottieFiles/motion-design-skill.git"
+    "install": "git clone https://github.com/LottieFiles/motion-design-skill.git",
+    "install_npx": "npx skills add LottieFiles/motion-design-skill --skill motion-design"
   },
   {
     "name": "motion-designer",
     "desc": "Motion design principles for interface and video animation.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/motion-designer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill motion-designer"
   },
   {
     "name": "nvidia-ontology-management",
     "desc": "Manage NVIDIA's automated ontologies.",
     "category": "Data",
+    "type": "agent-skill",
     "repo": "NVIDIA/auto-ontology",
     "owner": "NVIDIA",
     "license": "Apache-2.0",
     "stars": 20428,
     "path": "skills/nvidia-ontology-management",
     "url": "https://github.com/NVIDIA/auto-ontology",
-    "install": "git clone https://github.com/NVIDIA/auto-ontology.git"
+    "install": "git clone https://github.com/NVIDIA/auto-ontology.git",
+    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-management"
   },
   {
     "name": "nvidia-ontology-query",
     "desc": "Query ontology data in natural language.",
     "category": "Data",
+    "type": "agent-skill",
     "repo": "NVIDIA/auto-ontology",
     "owner": "NVIDIA",
     "license": "Apache-2.0",
     "stars": 20428,
     "path": "skills/nvidia-ontology-query",
     "url": "https://github.com/NVIDIA/auto-ontology",
-    "install": "git clone https://github.com/NVIDIA/auto-ontology.git"
+    "install": "git clone https://github.com/NVIDIA/auto-ontology.git",
+    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-query"
   },
   {
     "name": "nvidia-ontology-setup",
     "desc": "Set up NVIDIA's automated ontology system.",
     "category": "Data",
+    "type": "agent-skill",
     "repo": "NVIDIA/auto-ontology",
     "owner": "NVIDIA",
     "license": "Apache-2.0",
     "stars": 20428,
     "path": "skills/nvidia-ontology-setup",
     "url": "https://github.com/NVIDIA/auto-ontology",
-    "install": "git clone https://github.com/NVIDIA/auto-ontology.git"
+    "install": "git clone https://github.com/NVIDIA/auto-ontology.git",
+    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-setup"
   },
   {
     "name": "osint-investigator",
     "desc": "Structured open-source intelligence (OSINT) investigation.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/osint-investigator",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill osint-investigator"
   },
   {
     "name": "owasp-security",
     "desc": "OWASP-based web application security practices.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/owasp-security",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill owasp-security"
   },
   {
     "name": "pdf",
     "desc": "Read, create, and process PDF files.",
     "category": "Dokumen",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/pdf",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill pdf"
   },
   {
     "name": "penetration-tester",
     "desc": "A responsible penetration testing guide.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/penetration-tester",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill penetration-tester"
   },
   {
     "name": "pptx",
     "desc": "Create and edit PowerPoint presentations.",
     "category": "Dokumen",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/pptx",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill pptx"
   },
   {
     "name": "prompt-injection-defense",
     "desc": "Defend AI applications against prompt injection.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/prompt-injection-defense",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill prompt-injection-defense"
   },
   {
     "name": "red-teaming-llms",
     "desc": "Red-teaming to test language model security.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/red-teaming-llms",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill red-teaming-llms"
   },
   {
     "name": "reel-skills",
     "desc": "Dozens of ready-to-use reel styles for short videos.",
     "category": "Video",
+    "type": "skill-collection",
     "repo": "satyaxbt/reel-skills",
     "owner": "satyaxbt",
     "license": "MIT",
     "stars": 85,
     "path": "",
     "url": "https://github.com/satyaxbt/reel-skills",
-    "install": "git clone https://github.com/satyaxbt/reel-skills.git"
+    "install": "git clone https://github.com/satyaxbt/reel-skills.git",
+    "install_npx": "npx skills add satyaxbt/reel-skills"
   },
   {
     "name": "rembg",
     "desc": "Remove image backgrounds automatically.",
     "category": "Desain",
+    "type": "cli-tool",
     "repo": "danielgatis/rembg",
     "owner": "danielgatis",
     "license": "MIT",
     "stars": 26238,
     "path": "",
     "url": "https://github.com/danielgatis/rembg",
-    "install": "git clone https://github.com/danielgatis/rembg.git"
+    "install": "pip install rembg",
+    "install_npx": null
   },
   {
     "name": "reverse-engineer",
     "desc": "Reverse engineer software and file formats.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/reverse-engineer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill reverse-engineer"
   },
   {
     "name": "skill-creator",
     "desc": "Create new agent skills from scratch.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/skill-creator",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill skill-creator"
   },
   {
     "name": "skill-curator",
     "desc": "Curate and maintain an agent skill collection.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/skill-curator",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill skill-curator"
   },
   {
     "name": "slack-gif-creator",
     "desc": "Create animated GIFs for Slack.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/slack-gif-creator",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill slack-gif-creator"
   },
   {
     "name": "storyboard-artist",
     "desc": "Build storyboards scene by scene for video.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/storyboard-artist",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill storyboard-artist"
   },
   {
     "name": "subtitle-pro",
     "desc": "Create and sync video subtitles.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/subtitle-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill subtitle-pro"
   },
   {
     "name": "theme-factory",
     "desc": "Create ready-to-use visual themes for all kinds of artifacts.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/theme-factory",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill theme-factory"
   },
   {
     "name": "thumbnail-maker",
     "desc": "Create click-worthy video thumbnails.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/thumbnail-maker",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill thumbnail-maker"
   },
   {
     "name": "ui-ux-designer",
     "desc": "UI/UX design principles and practices for digital products.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/ui-ux-designer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ui-ux-designer"
   },
   {
     "name": "video-marketer",
     "desc": "Marketing strategy using short videos.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/video-marketer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill video-marketer"
   },
   {
     "name": "web-artifacts-builder",
     "desc": "Build interactive web artifacts.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/web-artifacts-builder",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill web-artifacts-builder"
   },
   {
     "name": "web3-pro",
     "desc": "Web3 application development and security.",
     "category": "Keamanan",
+    "type": "agent-skill",
     "repo": "aicodedecode/awesome-muse-skills",
     "owner": "aicodedecode",
     "license": "MIT",
     "stars": 502,
     "path": "skills/web3-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
-    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git"
+    "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill web3-pro"
   },
   {
     "name": "webapp-testing",
     "desc": "Test web applications automatically.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/webapp-testing",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill webapp-testing"
   },
   {
     "name": "xlsx",
     "desc": "Create and process Excel spreadsheets.",
     "category": "Dokumen",
+    "type": "agent-skill",
     "repo": "anthropics/skills",
     "owner": "anthropics",
     "license": "Apache-2.0",
     "stars": 209006,
     "path": "skills/xlsx",
     "url": "https://github.com/anthropics/skills",
-    "install": "git clone https://github.com/anthropics/skills.git"
+    "install": "git clone https://github.com/anthropics/skills.git",
+    "install_npx": "npx skills add anthropics/skills --skill xlsx"
   },
   {
     "name": "youtube-shorts-generator",
     "desc": "Generate YouTube Shorts automatically with AI.",
     "category": "Video",
+    "type": "workflow",
     "repo": "Anil-matcha/AI-Youtube-Shorts-Generator",
     "owner": "Anil-matcha",
     "license": "MIT",
     "stars": 6821,
     "path": "",
     "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator",
-    "install": "git clone https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator.git"
+    "install": "git clone https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator.git",
+    "install_npx": null
   },
   {
     "name": "yt-dlp",
     "desc": "Download video and audio from all kinds of sites.",
     "category": "Video",
+    "type": "cli-tool",
     "repo": "yt-dlp/yt-dlp",
     "owner": "yt-dlp",
     "license": "Unlicense",
     "stars": 216243,
     "path": "",
     "url": "https://github.com/yt-dlp/yt-dlp",
-    "install": "git clone https://github.com/yt-dlp/yt-dlp.git"
+    "install": "pip install yt-dlp",
+    "install_npx": null
   },
   {
     "name": "find-skills",
     "desc": "Finds and installs the right agent skill for a task from the open skills ecosystem.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "vercel-labs/skills",
     "owner": "vercel-labs",
     "license": "MIT",
     "stars": 44166,
     "path": "skills/find-skills",
     "url": "https://github.com/vercel-labs/skills",
-    "install": "git clone https://github.com/vercel-labs/skills.git"
+    "install": "git clone https://github.com/vercel-labs/skills.git",
+    "install_npx": "npx skills add vercel-labs/skills --skill find-skills"
   },
   {
     "name": "agent-browser",
     "desc": "Browser automation CLI that gives an AI agent a real browser to open pages, fill forms, and take screenshots.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "vercel-labs/agent-browser",
     "owner": "vercel-labs",
     "license": "Apache-2.0",
     "stars": 56478,
-    "path": "",
+    "path": "skills/agent-browser",
     "url": "https://github.com/vercel-labs/agent-browser",
-    "install": "git clone https://github.com/vercel-labs/agent-browser.git"
+    "install": "git clone https://github.com/vercel-labs/agent-browser.git",
+    "install_npx": "npx skills add vercel-labs/agent-browser --skill agent-browser"
   },
   {
     "name": "hyperframes",
     "desc": "Builds animated videos from HTML with captions, transitions, and audio-reactive visuals.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "heygen-com/hyperframes",
     "owner": "heygen-com",
     "license": "Apache-2.0",
     "stars": 110031,
     "path": "skills/hyperframes",
     "url": "https://github.com/heygen-com/hyperframes",
-    "install": "git clone https://github.com/heygen-com/hyperframes.git"
+    "install": "git clone https://github.com/heygen-com/hyperframes.git",
+    "install_npx": "npx skills add heygen-com/hyperframes --skill hyperframes"
   },
   {
     "name": "hyperframes-cli",
     "desc": "Command-line side of HyperFrames: set up, check, preview, and render video projects.",
     "category": "Video",
+    "type": "agent-skill",
     "repo": "heygen-com/hyperframes",
     "owner": "heygen-com",
     "license": "Apache-2.0",
     "stars": 110031,
     "path": "skills/hyperframes-cli",
     "url": "https://github.com/heygen-com/hyperframes",
-    "install": "git clone https://github.com/heygen-com/hyperframes.git"
+    "install": "git clone https://github.com/heygen-com/hyperframes.git",
+    "install_npx": "npx skills add heygen-com/hyperframes --skill hyperframes-cli"
   },
   {
     "name": "grill-me",
     "desc": "A relentless interview that stress-tests a plan or design before any code is written.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "mattpocock/skills",
     "owner": "mattpocock",
     "license": "MIT",
     "stars": 351854,
     "path": "skills/productivity/grill-me",
     "url": "https://github.com/mattpocock/skills",
-    "install": "git clone https://github.com/mattpocock/skills.git"
+    "install": "git clone https://github.com/mattpocock/skills.git",
+    "install_npx": "npx skills add mattpocock/skills --skill grill-me"
   },
   {
     "name": "animate",
     "desc": "Builds UI animation implementations with the right easing, duration, and reduced-motion handling.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "emilkowalski/skills",
     "owner": "emilkowalski",
     "license": "MIT",
     "stars": 66584,
     "path": "skills/animate",
     "url": "https://github.com/emilkowalski/skills",
-    "install": "git clone https://github.com/emilkowalski/skills.git"
+    "install": "git clone https://github.com/emilkowalski/skills.git",
+    "install_npx": "npx skills add emilkowalski/skills --skill animate"
   },
   {
     "name": "design-taste-frontend",
     "desc": "Art direction for distinctive frontends: layout, type hierarchy, and anti-template design judgment.",
     "category": "Desain",
+    "type": "agent-skill",
     "repo": "Leonxlnx/taste-skill",
     "owner": "Leonxlnx",
     "license": "MIT",
     "stars": 130927,
     "path": "skills/taste-skill",
     "url": "https://github.com/Leonxlnx/taste-skill",
-    "install": "git clone https://github.com/Leonxlnx/taste-skill.git"
+    "install": "git clone https://github.com/Leonxlnx/taste-skill.git",
+    "install_npx": "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend"
   },
   {
     "name": "vercel-react-best-practices",
     "desc": "React and Next.js performance best practices from Vercel for fast, production-grade frontends.",
     "category": "Agent",
+    "type": "agent-skill",
     "repo": "vercel-labs/agent-skills",
     "owner": "vercel-labs",
     "license": "MIT",
     "stars": 36083,
     "path": "skills/react-best-practices",
     "url": "https://github.com/vercel-labs/agent-skills",
-    "install": "git clone https://github.com/vercel-labs/agent-skills.git"
+    "install": "git clone https://github.com/vercel-labs/agent-skills.git",
+    "install_npx": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices"
   }
 ]

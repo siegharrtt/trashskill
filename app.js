@@ -24,6 +24,18 @@ const CAT_LABELS = {
 };
 function catLabel(c) { return CAT_LABELS[c] || c; }
 
+const TYPE_LABELS = {
+  "agent-skill": "Agent Skill",
+  "cli-tool": "CLI Tool",
+  "workflow": "Workflow",
+  "skill-collection": "Skill Collection"
+};
+function typeLabel(type) { return TYPE_LABELS[type] || "Agent Skill"; }
+function typeBadge(s) {
+  const type = TYPE_LABELS[s.type] ? s.type : "agent-skill";
+  return `<span class="type-badge type-${type}">${esc(typeLabel(type))}</span>`;
+}
+
 const TOPIC_DESCS = {
   "Video": "AI video pipelines, vertical Shorts, motion graphics, subtitles, and audio/ffmpeg processing.",
   "Desain": "Frontend UI/UX, canvas design, data visualization, brand guidelines, and accessibility.",
@@ -71,17 +83,15 @@ const CURATED_PACKS = [
 const DOCS_SECTIONS = {
   overview: `
     <h3>TrashSkill Overview</h3>
-    <p>TrashSkill is a personal curated directory of <strong>92 skills</strong> from <strong>22 GitHub repositories</strong> hand-picked by trashgod. The interface uses a fast navigation structure (dense Leaderboard, Packs, Topics, Creators, Audits, and Docs) with TrashSkill's own stealth terminal character.</p>
-    <p>Every entry links straight to the original repository, with its license and GitHub star count shown clearly. You can mark skills as <strong>Favorites</strong> to build your own install bundle.</p>
+    <p>TrashSkill is a personal curated directory of <strong>92 entries</strong> from <strong>22 GitHub repositories</strong> hand-picked by trashgod. The interface uses a fast navigation structure (dense Leaderboard, Packs, Topics, Creators, Audits, and Docs) with TrashSkill's own stealth terminal character.</p>
+    <p>Entries are labeled by type: <strong>Agent Skill</strong> for verified SKILL.md skills, <strong>CLI Tool</strong> for standalone command-line tools, <strong>Workflow</strong> for runnable workflow repos, and <strong>Skill Collection</strong> for bundles containing many SKILL.md files. Every entry links straight to the original repository, with its license and GitHub star count shown clearly.</p>
   `,
   install: `
-    <h3>How to Install a Skill</h3>
-    <p>TrashSkill offers two command formats, switchable via the toggle on the home page and inside each skill's detail view:</p>
-    <p><strong>1. <code>npx skills</code> mode (concise)</strong></p>
-    <div class="docs-code">$ npx skills add &lt;owner/repo&gt; --skill &lt;skill-name&gt;</div>
-    <p><strong>2. <code>git clone</code> mode (manual, from the source repo)</strong></p>
-    <div class="docs-code">$ git clone https://github.com/&lt;owner/repo&gt;.git</div>
-    <p>After cloning, read the <code>SKILL.md</code> file at the path shown in the skill details, then copy that folder into your agent's skill directory (Claude Code, Cursor, Codex, Gemini CLI, Windsurf, Cline, and more).</p>
+    <h3>How to Install an Entry</h3>
+    <p>Only verified <strong>Agent Skill</strong> and <strong>Skill Collection</strong> entries use <code>npx skills add</code>. Their exact command is stored per entry after checking the real SKILL.md frontmatter name.</p>
+    <div class="docs-code">$ npx skills add &lt;owner/repo&gt; --skill &lt;verified-skill-name&gt;</div>
+    <p><strong>CLI Tool</strong> and <strong>Workflow</strong> entries never get a fake npx command. They use their native verified command instead, such as <code>pip install yt-dlp</code>, <code>pip install rembg</code>, or a direct <code>git clone</code> for a workflow repo.</p>
+    <p>The global mode toggle changes verified skill entries between npx and git clone. It does not change CLI tools or workflows. After cloning a skill repo, read the <code>SKILL.md</code> file at the path shown in the details, then copy that folder into your agent's skill directory.</p>
   `,
   packs: `
     <h3>About Packs</h3>
@@ -103,8 +113,12 @@ const DOCS_SECTIONS = {
       <p>Your favorites list is stored locally in your browser using <code>localStorage</code>, so no login or extra account is needed.</p>
     </div>
     <div class="faq-item">
-      <strong>Why are there both <code>npx skills</code> and <code>git clone</code> commands?</strong>
-      <p>For flexibility: some repos support direct installation via the <code>npx skills</code> CLI, while others are easier to grab with a manual <code>git clone</code>.</p>
+      <strong>Why do some entries not use <code>npx skills add</code>?</strong>
+      <p>Because not every curated repo is an agent skill. Agent Skill and Skill Collection entries have verified SKILL.md files. CLI Tool entries such as yt-dlp and rembg install with pip, and Workflow entries are cloned and run directly.</p>
+    </div>
+    <div class="faq-item">
+      <strong>What do the four type badges mean?</strong>
+      <p>Agent Skill is one verified SKILL.md skill. CLI Tool is a standalone command-line program. Workflow is a runnable repo or pipeline. Skill Collection is a bundle containing many SKILL.md files.</p>
     </div>
   `
 };
@@ -114,6 +128,7 @@ const state = {
   view: "home",
   tab: "all",
   category: "All",
+  type: "All",
   query: "",
   sort: "stars",
   layout: (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 680px)").matches) ? "card" : "table",
@@ -168,8 +183,19 @@ function skillGithubUrl(s) {
   return `${base}/tree/main/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 function getInstallCmd(s, mode) {
-  if (mode === "npx") return `npx skills add ${s.repo} --skill ${s.name}`;
+  if (s.type === "cli-tool" || s.type === "workflow") return s.install;
+  if (mode === "npx" && s.install_npx) return s.install_npx;
   return s.install || `git clone https://github.com/${s.repo}.git`;
+}
+function installMethodLabel(s, mode) {
+  const cmd = getInstallCmd(s, mode);
+  if (cmd.startsWith("npx skills add")) return "npx";
+  if (cmd.startsWith("pip install")) return "pip";
+  if (cmd.startsWith("git clone")) return "git clone";
+  return "command";
+}
+function copyInstallLabel(s, mode) {
+  return `Copy ${installMethodLabel(s, mode)}`;
 }
 function repoTier(stars) {
   if (stars >= 10000) return { label: "Popular ≥10k★", cls: "status-ok" };
@@ -343,14 +369,15 @@ function updateTabButtons() {
   document.getElementById("tab-saved-count").textContent = state.bookmarks.size;
 }
 
-function getFilteredSkills() {
+function getFilteredSkills(options = {}) {
   const q = state.query.trim().toLowerCase();
   return SKILLS.filter(s => {
     if (state.tab === "popular" && s.stars < 1000) return false;
     if (state.tab === "saved" && !state.bookmarks.has(skillKey(s))) return false;
     if (state.category !== "All" && s.category !== state.category) return false;
+    if (!options.ignoreType && state.type !== "All" && s.type !== state.type) return false;
     if (q) {
-      const hay = `${s.name} ${s.desc} ${s.repo} ${s.category} ${catLabel(s.category)} ${s.license}`.toLowerCase();
+      const hay = `${s.name} ${s.desc} ${s.repo} ${s.category} ${catLabel(s.category)} ${s.type} ${typeLabel(s.type)} ${s.license}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -361,11 +388,26 @@ function getFilteredSkills() {
   });
 }
 
+function renderTypeFilters() {
+  const scoped = getFilteredSkills({ ignoreType: true });
+  document.querySelectorAll("[data-type-count]").forEach(el => {
+    const type = el.dataset.typeCount;
+    el.textContent = type === "All" ? scoped.length : scoped.filter(s => s.type === type).length;
+  });
+  document.querySelectorAll("[data-type]").forEach(b => {
+    const active = b.dataset.type === state.type;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function renderSkills() {
   updateTabButtons();
+  renderTypeFilters();
   const list = getFilteredSkills();
-  const metaParts = [`${list.length} of ${SKILLS.length} skills`];
+  const metaParts = [`${list.length} of ${SKILLS.length} entries`];
   if (state.category !== "All") metaParts.push(`topic ${catLabel(state.category)}`);
+  if (state.type !== "All") metaParts.push(`type ${typeLabel(state.type)}`);
   if (state.query.trim()) metaParts.push(`"${state.query.trim()}"`);
   metaParts.push(`${state.cliMode} mode`);
   document.getElementById("result-meta").textContent = metaParts.join(" · ");
@@ -406,6 +448,7 @@ function renderSkills() {
                     <div class="skill-sub">
                       <span class="repo-mono">${esc(s.repo)}</span>
                       ${repoMap[s.repo].count > 1 ? `<span>+${repoMap[s.repo].count - 1} more in this repo</span>` : ""}
+                      ${typeBadge(s)}
                     </div>
                     <div class="skill-desc-line" title="${esc(s.desc)}">${esc(s.desc)}</div>
                   </td>
@@ -413,7 +456,7 @@ function renderSkills() {
                   <td><span class="license-pill${copyleft}">${esc(s.license)}</span></td>
                   <td class="num"><span class="mono-val">★ ${fmtStars(s.stars)}</span></td>
                   <td class="actions-cell">
-                    <button type="button" class="icon-btn" title="Copy ${state.cliMode} command" aria-label="Copy install command for ${esc(s.name)}" data-copy-key="${esc(key)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                    <button type="button" class="icon-btn" title="${copyInstallLabel(s, state.cliMode)} command" aria-label="${copyInstallLabel(s, state.cliMode)} command for ${esc(s.name)}" data-copy-key="${esc(key)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                     <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" title="${saved ? "Remove from favorites" : "Save to favorites"}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${saved ? "★" : "☆"}</button>
                   </td>
                 </tr>`;
@@ -442,12 +485,13 @@ function renderSkills() {
               <p>${esc(s.desc)}</p>
               <div class="skill-card-meta">
                 <span class="cat-pill"><span class="cat-dot" style="background:${color}"></span>${esc(catLabel(s.category))}</span>
+                ${typeBadge(s)}
                 <span class="license-pill">${esc(s.license)}</span>
                 <span class="mono-val" style="margin-left:auto;font-size:12px">★ ${fmtStars(s.stars)}</span>
               </div>
               <div class="skill-card-cmd">
                 <code title="${esc(cmd)}">$ ${esc(cmd)}</code>
-                <button type="button" class="copy-pill" data-copy-key="${esc(key)}">Copy</button>
+                <button type="button" class="copy-pill" data-copy-key="${esc(key)}">${copyInstallLabel(s, state.cliMode)}</button>
               </div>
             </article>`;
         }).join("")}
@@ -494,7 +538,7 @@ function openSkillModal(key) {
   state.selectedSkill = s;
   state.modalMode = state.cliMode;
   const color = CAT_COLORS[s.category] || "#9aa79e";
-  document.getElementById("modal-cat-badge").innerHTML = `<span class="cat-pill"><span class="cat-dot" style="background:${color}"></span>${esc(catLabel(s.category))}</span>`;
+  document.getElementById("modal-cat-badge").innerHTML = `<span class="cat-pill"><span class="cat-dot" style="background:${color}"></span>${esc(catLabel(s.category))}</span> ${typeBadge(s)}`;
   document.getElementById("modal-skill-title").textContent = s.name;
   document.getElementById("modal-skill-desc").textContent = s.desc;
   document.getElementById("modal-repo").textContent = s.repo;
@@ -506,17 +550,32 @@ function openSkillModal(key) {
   const copyBtn = document.getElementById("modal-copy-btn");
   clearTimeout(copyBtn._copyTimer);
   copyBtn.classList.remove("done");
-  copyBtn.textContent = "Copy";
-  copyBtn.dataset.copyLabel = "Copy";
+  copyBtn.textContent = copyInstallLabel(s, state.modalMode);
+  copyBtn.dataset.copyLabel = copyBtn.textContent;
   updateModalMode();
   document.getElementById("skill-modal").classList.add("open");
 }
 
 function updateModalMode() {
   if (!state.selectedSkill) return;
+  const s = state.selectedSkill;
+  const nativeOnly = s.type === "cli-tool" || s.type === "workflow";
+  const switchEl = document.getElementById("modal-mode-switch");
+  const noteEl = document.getElementById("modal-install-note");
+  if (switchEl) switchEl.hidden = nativeOnly;
+  if (noteEl) {
+    noteEl.hidden = !nativeOnly;
+    noteEl.textContent = nativeOnly
+      ? `This is a standalone ${typeLabel(s.type).toLowerCase()} repo, not an installable SKILL.md entry. Use its native ${installMethodLabel(s, state.modalMode)} command.`
+      : "";
+  }
   document.querySelectorAll("[data-modal-mode]").forEach(b => b.classList.toggle("active", b.dataset.modalMode === state.modalMode));
-  const cmd = getInstallCmd(state.selectedSkill, state.modalMode);
+  const cmd = getInstallCmd(s, state.modalMode);
+  document.getElementById("modal-install-label").textContent = `Install Command · ${typeLabel(s.type)} · ${installMethodLabel(s, state.modalMode)}`;
   document.getElementById("modal-cmd-code").innerHTML = `<span class="cli-prompt">$</span>${esc(cmd)}`;
+  const copyBtn = document.getElementById("modal-copy-btn");
+  copyBtn.textContent = copyInstallLabel(s, state.modalMode);
+  copyBtn.dataset.copyLabel = copyBtn.textContent;
 }
 
 function closeSkillModal() {
@@ -808,9 +867,16 @@ document.querySelectorAll("[data-layout]").forEach(b => {
     renderSkills();
   });
 });
+document.querySelectorAll("[data-type]").forEach(b => {
+  b.addEventListener("click", () => {
+    state.type = b.dataset.type;
+    renderSkills();
+  });
+});
 document.getElementById("reset-filters-btn").addEventListener("click", () => {
   state.query = "";
   state.category = "All";
+  state.type = "All";
   state.tab = "all";
   document.getElementById("search-input").value = "";
   syncSearchChrome();
@@ -848,6 +914,10 @@ fetch("data/skills.json")
     const hs = document.getElementById("home-stat-skills"); if (hs) hs.textContent = SKILLS.length;
     document.getElementById("stat-repos").textContent = REPOS.length;
     const hr = document.getElementById("home-stat-repos"); if (hr) hr.textContent = REPOS.length;
+    Object.keys(TYPE_LABELS).forEach(type => {
+      const el = document.getElementById(`home-type-${type}`);
+      if (el) el.textContent = SKILLS.filter(s => s.type === type).length;
+    });
     renderCategories();
     renderTopics();
     renderCreators();

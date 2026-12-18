@@ -47,7 +47,7 @@
       <div class="ed-hero-main">
       <div class="eyebrow-pill"><span class="eyebrow-dot"></span>curated by trashgod</div>
       <h1 class="ed-h1">Curated skills, workflows &amp; tools for <em>AI Agents</em> &amp; <em>Builders</em>.</h1>
-      <p class="ed-lead">I'm <strong>trashgod</strong>. TrashSkill is my personal directory of agent skills pulled from real GitHub repositories I've actually tested, with clear licenses, source transparency, and copy-ready commands.</p>
+      <p class="ed-lead">I'm <strong>trashgod</strong>. TrashSkill is my personal directory of agent skills, CLI tools, workflows, and skill collections pulled from real GitHub repositories I've actually tested, with clear licenses, source transparency, and copy-ready commands.</p>
       <div class="scope-row">
         <span class="scope-pill">Video &amp; Shorts</span>
         <span class="scope-pill">3D &amp; Blender</span>
@@ -96,10 +96,17 @@
     </header>
 
     <section class="ed-stats-grid" aria-label="TrashSkill numbers">
-      <div class="ed-stat-cell"><small>Curated Skills</small><strong id="home-stat-skills">92</strong></div>
+      <div class="ed-stat-cell"><small>Curated Entries</small><strong id="home-stat-skills">92</strong></div>
       <div class="ed-stat-cell"><small>Source Repos</small><strong id="home-stat-repos">22</strong></div>
       <div class="ed-stat-cell"><small>Clear Licenses</small><strong>100%</strong></div>
       <div class="ed-stat-cell"><small>Categories</small><strong>8</strong></div>
+    </section>
+
+    <section class="type-legend" aria-label="Catalog entry types">
+      <div class="type-legend-item"><span class="type-badge type-agent-skill">Agent Skill</span><strong id="home-type-agent-skill">88</strong><p>Verified SKILL.md entries installed with npx skills add or git clone.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-cli-tool">CLI Tool</span><strong id="home-type-cli-tool">2</strong><p>Standalone command-line tools installed with their native command, such as pip.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-workflow">Workflow</span><strong id="home-type-workflow">1</strong><p>Runnable workflow repos cloned and run directly, not installed as skills.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-skill-collection">Skill Collection</span><strong id="home-type-skill-collection">1</strong><p>Bundles containing many SKILL.md files, opened as a collection.</p></div>
     </section>
 
     <section class="ed-info-grid" id="home-about-section">
@@ -130,7 +137,7 @@
   <section id="view-skills" class="view" aria-label="Skills directory">
     <div class="page-header dir-compact-head">
       <h2>Skills Directory</h2>
-      <p>Search, filter by topic, and copy install commands for <strong id="stat-skills">84</strong> curated skills across <strong id="stat-repos">15</strong> repositories.</p>
+      <p>Search, filter by topic and type, and copy verified install commands for <strong id="stat-skills">92</strong> curated entries across <strong id="stat-repos">22</strong> repositories. Only verified SKILL.md entries use npx skills add.</p>
     </div>
 
     <div class="ecosystem-strip">
@@ -185,7 +192,7 @@
 
     <div class="tabs-row">
       <div class="tab-list" role="tablist" aria-label="Leaderboard tab filter">
-        <button type="button" class="tab-btn active" data-tab="all" role="tab">All <span class="tab-count" id="tab-all-count">84</span></button>
+        <button type="button" class="tab-btn active" data-tab="all" role="tab">All <span class="tab-count" id="tab-all-count">92</span></button>
         <button type="button" class="tab-btn" data-tab="popular" role="tab">Popular Repos (≥1k★) <span class="tab-count" id="tab-pop-count">0</span></button>
         <button type="button" class="tab-btn" data-tab="saved" role="tab">Favorites <span class="tab-count" id="tab-saved-count">0</span></button>
       </div>
@@ -193,10 +200,21 @@
 
     <div class="chips-row" id="category-chips" aria-label="Category filter"></div>
 
+    <div class="type-filter-row">
+      <span class="type-filter-label">Type</span>
+      <div class="chips-row type-chips" id="type-chips" aria-label="Type filter">
+        <button type="button" class="chip active" data-type="All">All types · <span data-type-count="All">92</span></button>
+        <button type="button" class="chip" data-type="agent-skill">Agent Skill · <span data-type-count="agent-skill">88</span></button>
+        <button type="button" class="chip" data-type="cli-tool">CLI Tool · <span data-type-count="cli-tool">2</span></button>
+        <button type="button" class="chip" data-type="workflow">Workflow · <span data-type-count="workflow">1</span></button>
+        <button type="button" class="chip" data-type="skill-collection">Skill Collection · <span data-type-count="skill-collection">1</span></button>
+      </div>
+    </div>
+
     <div id="skills-container"></div>
     <div id="skills-empty" class="empty-state" hidden>
-      <p><strong>No skills found.</strong></p>
-      <p>Try a different search keyword, or reset the category and tab filters.</p>
+      <p><strong>No entries found.</strong></p>
+      <p>Try a different search keyword, or reset the category, type, and tab filters.</p>
       <button type="button" class="btn-primary" id="reset-filters-btn">Show all skills</button>
     </div>
   </section>
@@ -214,7 +232,7 @@
   <section id="view-topics" class="view" aria-label="Topic Categories">
     <div class="page-header">
       <h2>Topics</h2>
-      <p>Explore all 92 skills by work domain. Click a topic card to open the leaderboard with that filter already applied.</p>
+      <p>Explore all 92 entries by work domain. Click a topic card to open the leaderboard with that filter already applied.</p>
     </div>
     <div class="topics-grid" id="topics-grid"></div>
   </section>
@@ -337,7 +355,7 @@
     </div>
     <div class="footer-bottom">
       <span>TrashSkill is a catalog curated by <strong>trashgod</strong>. All skills remain the property of their respective repo owners.</span>
-      <span style="font-family:var(--font-mono)">92 skills · 22 repos · 8 categories</span>
+      <span style="font-family:var(--font-mono)">92 entries · 22 repos · 8 categories</span>
     </div>
   </div>
 </footer>
@@ -373,12 +391,13 @@
     </div>
     <div class="modal-install-box">
       <div class="panel-head" style="margin-bottom:8px">
-        <span class="panel-label">Install Command</span>
-        <div class="seg-switch" role="group" aria-label="Choose install mode">
+        <span class="panel-label" id="modal-install-label">Install Command</span>
+        <div class="seg-switch" id="modal-mode-switch" role="group" aria-label="Choose install mode">
           <button type="button" class="seg-btn active" data-modal-mode="npx">npx skills</button>
           <button type="button" class="seg-btn" data-modal-mode="git">git clone</button>
         </div>
       </div>
+      <p class="modal-install-note" id="modal-install-note" hidden></p>
       <div class="cli-bar">
         <code class="cli-code" id="modal-cmd-code"></code>
         <button type="button" class="copy-pill" id="modal-copy-btn">Copy</button>
