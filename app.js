@@ -225,7 +225,12 @@ function setView(viewName, options = {}) {
     else if (!options.fromHash) history.pushState(null, "", targetHash);
   }
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
-  document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === viewName));
+  document.querySelectorAll("[data-nav]").forEach(b => {
+    const isActive = b.dataset.nav === viewName;
+    b.classList.toggle("active", isActive);
+    if (isActive && b.classList.contains("nav-btn")) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   document.getElementById("mobile-nav").classList.remove("open");
   document.getElementById("mobile-menu-btn").setAttribute("aria-expanded", "false");
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -747,10 +752,29 @@ document.querySelectorAll("[data-footer-tab]").forEach(b => {
 });
 
 // Controls wiring
+function syncSearchChrome() {
+  const hasText = state.query.length > 0;
+  const clearBtn = document.getElementById("search-clear-btn");
+  const kbd = document.getElementById("search-kbd");
+  if (clearBtn) clearBtn.hidden = !hasText;
+  if (kbd) kbd.hidden = hasText;
+}
 document.getElementById("search-input").addEventListener("input", e => {
   state.query = e.target.value;
+  syncSearchChrome();
   renderSkills();
 });
+const searchClearBtn = document.getElementById("search-clear-btn");
+if (searchClearBtn) {
+  searchClearBtn.addEventListener("click", () => {
+    state.query = "";
+    const inp = document.getElementById("search-input");
+    inp.value = "";
+    syncSearchChrome();
+    renderSkills();
+    inp.focus();
+  });
+}
 document.getElementById("sort-select").addEventListener("change", e => {
   state.sort = e.target.value;
   renderSkills();
@@ -774,6 +798,7 @@ document.getElementById("reset-filters-btn").addEventListener("click", () => {
   state.category = "All";
   state.tab = "all";
   document.getElementById("search-input").value = "";
+  syncSearchChrome();
   renderCategories();
   renderSkills();
 });

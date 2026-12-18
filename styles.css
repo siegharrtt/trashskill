@@ -169,7 +169,7 @@
     border: 1px solid var(--border-strong);
     background: var(--surface);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--amber);
     margin-bottom: 14px;
   }
@@ -196,7 +196,7 @@
   .hero-ascii {
     margin: 14px 0 0;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.14em;
     color: var(--muted);
     text-transform: uppercase;
@@ -257,7 +257,7 @@
   }
   .panel-label {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -273,7 +273,7 @@
     padding: 3px 8px;
     border-radius: 4px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
     transition: background 0.15s, color 0.15s;
   }
@@ -308,7 +308,7 @@
     background: var(--surface);
     color: var(--text);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     transition: border-color 0.15s, background 0.15s, color 0.15s;
   }
   .copy-pill:hover { border-color: var(--amber); color: var(--amber); }
@@ -342,7 +342,7 @@
     border: 1px solid var(--border);
     background: var(--surface);
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-soft);
     white-space: nowrap;
   }
@@ -354,7 +354,7 @@
   }
   .agent-note {
     margin: 8px 0 0;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
   }
 
@@ -413,7 +413,7 @@
   .search-box input::placeholder { color: var(--muted); }
   .kbd {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     padding: 2px 6px;
     border-radius: 4px;
     border: 1px solid var(--border-strong);
@@ -478,7 +478,7 @@
   }
   .tab-count {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
     margin-left: 4px;
   }
@@ -532,7 +532,7 @@
     text-align: left;
     padding: 10px 14px;
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -578,7 +578,7 @@
   }
   .repo-mono {
     font-family: var(--font-mono);
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-soft);
   }
   .skill-desc-line {
@@ -598,7 +598,7 @@
     border-radius: 6px;
     background: var(--surface);
     border: 1px solid var(--border);
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-soft);
     white-space: nowrap;
   }
@@ -610,7 +610,7 @@
   }
   .license-pill {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     padding: 2px 7px;
     border-radius: 5px;
     border: 1px solid var(--border-strong);
@@ -705,7 +705,7 @@
   }
   .skill-card-cmd code {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     color: var(--text-soft);
     white-space: nowrap;
     overflow: hidden;
@@ -775,7 +775,7 @@
   }
   .mini-tag {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 12px;
     padding: 3px 7px;
     border-radius: 5px;
     border: 1px solid var(--border);
@@ -829,7 +829,7 @@
     align-items: center;
     gap: 5px;
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 600;
     padding: 3px 7px;
     border-radius: 5px;
@@ -994,7 +994,7 @@
   }
   .meta-box small {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
     margin-bottom: 3px;
   }
@@ -1035,7 +1035,7 @@
   .footer-col h4 {
     margin: 0 0 12px;
     font-family: var(--font-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1109,3 +1109,34 @@
     .view.active { animation: none; }
     .toast { transform: translate(-50%, 0); transition: opacity 0.2s ease-out; }
   }
+
+/* A11y & Search polish */
+#search-input::-webkit-search-cancel-button,
+#search-input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
+.search-clear {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: color 0.15s, border-color 0.15s;
+}
+.search-clear:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.search-clear[hidden] { display: none; }
+
+@media (max-width: 680px) {
+  .icon-btn, .modal-close {
+    width: 40px;
+    height: 40px;
+  }
+}

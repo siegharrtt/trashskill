@@ -95,7 +95,8 @@
       <label class="search-box">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         <input id="search-input" type="search" placeholder="Search skills, repos, or keywords…" autocomplete="off">
-        <span class="kbd">/</span>
+        <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span class="kbd" id="search-kbd">/</span>
       </label>
       <select id="sort-select" class="sort-select" aria-label="Sort skills">
         <option value="stars">★ Most repo stars</option>
