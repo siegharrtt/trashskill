@@ -71,7 +71,7 @@ const CURATED_PACKS = [
 const DOCS_SECTIONS = {
   overview: `
     <h3>TrashSkill Overview</h3>
-    <p>TrashSkill is a personal curated directory of <strong>84 skills</strong> from <strong>15 GitHub repositories</strong> hand-picked by trashgod. The interface uses a fast navigation structure (dense Leaderboard, Packs, Topics, Creators, Audits, and Docs) with TrashSkill's own stealth terminal character.</p>
+    <p>TrashSkill is a personal curated directory of <strong>92 skills</strong> from <strong>22 GitHub repositories</strong> hand-picked by trashgod. The interface uses a fast navigation structure (dense Leaderboard, Packs, Topics, Creators, Audits, and Docs) with TrashSkill's own stealth terminal character.</p>
     <p>Every entry links straight to the original repository, with its license and GitHub star count shown clearly. You can mark skills as <strong>Favorites</strong> to build your own install bundle.</p>
   `,
   install: `
