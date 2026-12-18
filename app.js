@@ -116,7 +116,7 @@ const state = {
   category: "All",
   query: "",
   sort: "stars",
-  layout: "table",
+  layout: (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 680px)").matches) ? "card" : "table",
   cliMode: "npx",
   modalMode: "npx",
   auditFilter: "All",
@@ -816,6 +816,7 @@ document.addEventListener("keydown", e => {
 });
 
 // Init
+document.querySelectorAll("[data-layout]").forEach(x => x.classList.toggle("active", x.dataset.layout === state.layout));
 renderMarquee();
 renderDocs();
 setView(viewFromHash(), { fromHash: true, replaceHash: true });
