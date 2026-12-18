@@ -170,7 +170,7 @@
     <div class="tabs-row">
       <div class="tab-list" role="tablist" aria-label="Leaderboard tab filter">
         <button type="button" class="tab-btn active" data-tab="all" role="tab">All <span class="tab-count" id="tab-all-count">92</span></button>
-        <button type="button" class="tab-btn" data-tab="popular" role="tab">Popular Repos (≥1k★) <span class="tab-count" id="tab-pop-count">0</span></button>
+        <button type="button" class="tab-btn" data-tab="popular" role="tab">From ≥1k★ repos · <span class="tab-count" id="tab-pop-count">0 skills · 0 repos</span></button>
         <button type="button" class="tab-btn" data-tab="saved" role="tab">Favorites <span class="tab-count" id="tab-saved-count">0</span></button>
       </div>
     </div>
@@ -249,7 +249,8 @@
         <strong>Honest note:</strong> Unlike third-party automated scanners (such as Gen/Socket/Snyk), TrashSkill currently verifies <strong>license clarity</strong>, <strong>source-repo star reputation</strong>, and <strong>authentic source links</strong>. Always review the <code>SKILL.md</code> and any scripts in the repo before installing.
       </div>
     </div>
-    <div class="chips-row" id="audit-filters"></div>
+    <div class="chips-row audit-chips" id="audit-filters"></div>
+    <p class="audit-summary" id="audit-summary" role="status"></p>
     <div class="table-wrap">
       <table>
         <thead>

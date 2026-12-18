@@ -1830,3 +1830,32 @@ body::before {
   color: var(--accent);
 }
 .top3-foot button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Skill and repo count clarity */
+.audit-summary {
+  margin: -6px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.audit-chips .chip {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.45;
+}
+@media (max-width: 680px) {
+  .audit-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .tab-list {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .tab-btn {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.45;
+  }
+}

@@ -100,7 +100,7 @@ const DOCS_SECTIONS = {
   ranking: `
     <h3>Ranking & Audits</h3>
     <p>Unlike large directories that rank by CLI install telemetry, TrashSkill's default ranking is sorted by <strong>source-repo GitHub stars</strong>. That is why several skills from the same repo (such as <code>anthropics/skills</code>) show the same star count.</p>
-    <p>The <strong>Audits</strong> page shows verification status transparently: license clarity (MIT, Apache-2.0, AGPL-3.0, Unlicense), repo reputation tier based on stars, and the authentic source link. TrashSkill shows no made-up security scores. always review the scripts and instructions in a repo before installing.</p>
+    <p>The <strong>Audits</strong> page shows verification status transparently: license clarity (MIT, Apache-2.0, AGPL-3.0, Unlicense), source-repo reputation tier based on repo stars, and the authentic source link. Filter counts show skill entries and unique repos separately, because several skills can come from one repo. TrashSkill shows no made-up security scores. Always review the scripts and instructions in a repo before installing.</p>
   `,
   faq: `
     <h3>Frequently Asked Questions (FAQ)</h3>
@@ -179,6 +179,13 @@ function fmtStars(n) {
 }
 function skillKey(s) { return `${s.repo}::${s.name}`; }
 function skillCountLabel(n) { return `${n} ${n === 1 ? "skill" : "skills"}`; }
+function countUniqueRepos(list) {
+  return new Set(list.map(s => s.repo)).size;
+}
+function skillRepoCountLabel(list) {
+  const repos = countUniqueRepos(list);
+  return `${skillCountLabel(list.length)} · ${repos} ${repos === 1 ? "repo" : "repos"}`;
+}
 function skillGithubUrl(s) {
   const base = String(s.url || `https://github.com/${s.repo}`).replace(/\/$/, "");
   const path = String(s.path || "").replace(/^\/+|\/+$/g, "");
@@ -201,9 +208,9 @@ function copyInstallLabel(s, mode) {
   return `Copy ${installMethodLabel(s, mode)}`;
 }
 function repoTier(stars) {
-  if (stars >= 10000) return { label: "Popular ≥10k★", cls: "status-ok" };
-  if (stars >= 1000) return { label: "Mid-sized ≥1k★", cls: "status-mid" };
-  return { label: "Community <1k★", cls: "status-new" };
+  if (stars >= 10000) return { label: "Repo ≥10k★", cls: "status-ok" };
+  if (stars >= 1000) return { label: "Repo 1k-10k★", cls: "status-mid" };
+  return { label: "Repo <1k★", cls: "status-new" };
 }
 
 let toastTimer;
@@ -395,7 +402,7 @@ function renderCategories() {
 function updateTabButtons() {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
   document.getElementById("tab-all-count").textContent = SKILLS.length;
-  document.getElementById("tab-pop-count").textContent = SKILLS.filter(s => s.stars >= 1000).length;
+  document.getElementById("tab-pop-count").textContent = skillRepoCountLabel(SKILLS.filter(s => s.stars >= 1000));
   document.getElementById("tab-saved-count").textContent = state.bookmarks.size;
 }
 
@@ -787,12 +794,17 @@ function renderCreators() {
 
 // Audits View
 function renderAudits() {
-  const filters = ["All", "MIT", "Apache-2.0", "AGPL-3.0", "Unlicense", "Repos ≥10k★"];
-  const filterCount = f => f === "All" ? SKILLS.length
-    : f === "Repos ≥10k★" ? SKILLS.filter(s => s.stars >= 10000).length
-    : SKILLS.filter(s => s.license === f).length;
+  const filters = [
+    { key: "All", label: "All", list: SKILLS },
+    { key: "MIT", label: "MIT", list: SKILLS.filter(s => s.license === "MIT") },
+    { key: "Apache-2.0", label: "Apache-2.0", list: SKILLS.filter(s => s.license === "Apache-2.0") },
+    { key: "AGPL-3.0", label: "AGPL-3.0", list: SKILLS.filter(s => s.license === "AGPL-3.0") },
+    { key: "Unlicense", label: "Unlicense", list: SKILLS.filter(s => s.license === "Unlicense") },
+    { key: "stars-10k", label: "≥10k stars", list: SKILLS.filter(s => s.stars >= 10000) }
+  ];
+  if (!filters.some(f => f.key === state.auditFilter)) state.auditFilter = "All";
   document.getElementById("audit-filters").innerHTML = filters.map(f =>
-    `<button type="button" class="chip${state.auditFilter === f ? " active" : ""}" data-audit-f="${esc(f)}">${esc(f)} · ${filterCount(f)}</button>`
+    `<button type="button" class="chip${state.auditFilter === f.key ? " active" : ""}" data-audit-f="${esc(f.key)}" title="Counts show skill entries and unique source repos">${esc(f.label)} · ${skillRepoCountLabel(f.list)}</button>`
   ).join("");
   document.querySelectorAll("[data-audit-f]").forEach(b => {
     b.addEventListener("click", () => {
@@ -801,12 +813,11 @@ function renderAudits() {
     });
   });
 
-  const rows = SKILLS.filter(s => {
-    if (state.auditFilter === "All") return true;
-    if (state.auditFilter === "Repos ≥10k★") return s.stars >= 10000;
-    return s.license === state.auditFilter;
-  });
+  const activeFilter = filters.find(f => f.key === state.auditFilter) || filters[0];
+  const rows = activeFilter.list;
   const sortedRows = sortByStars(rows);
+  const summary = document.getElementById("audit-summary");
+  if (summary) summary.textContent = `Showing ${skillCountLabel(rows.length)} from ${countUniqueRepos(rows)} unique ${countUniqueRepos(rows) === 1 ? "repo" : "repos"}. Counts separate skill entries from source repos.`;
 
   document.getElementById("audits-tbody").innerHTML = sortedRows.map((s, i) => {
     const tier = repoTier(s.stars);
@@ -942,8 +953,8 @@ fetch("data/skills.json")
     buildRepoMap();
     document.getElementById("stat-skills").textContent = SKILLS.length;
     const hs = document.getElementById("home-stat-skills"); if (hs) hs.textContent = SKILLS.length;
-    document.getElementById("stat-repos").textContent = REPOS.length;
-    const hr = document.getElementById("home-stat-repos"); if (hr) hr.textContent = REPOS.length;
+    document.getElementById("stat-repos").textContent = countUniqueRepos(SKILLS);
+    const hr = document.getElementById("home-stat-repos"); if (hr) hr.textContent = countUniqueRepos(SKILLS);
     Object.keys(TYPE_LABELS).forEach(type => {
       const el = document.getElementById(`home-type-${type}`);
       if (el) el.textContent = SKILLS.filter(s => s.type === type).length;
