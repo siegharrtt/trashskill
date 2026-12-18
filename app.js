@@ -140,6 +140,12 @@ const state = {
   bookmarks: new Set()
 };
 
+let syncHistory = true;
+let modalOpener = null;
+let modalHistorySynced = false;
+let lastHandledHash = null;
+let urlRestorePending = false;
+
 // Load bookmarks safely
 try {
   const saved = JSON.parse(localStorage.getItem("trashskill_bookmarks") || "[]");
@@ -257,27 +263,94 @@ async function copyText(text, btn, label) {
 
 // Navigation + hash routing (#skills, #packs, #topics, #creators, #audits, #docs)
 const VIEWS = ["home", "skills", "packs", "topics", "creators", "audits", "docs"];
+function parseHashState() {
+  const raw = window.location.hash.replace(/^#/, "");
+  const [viewPart, queryPart = ""] = raw.split("?");
+  const view = !viewPart ? "home" : (VIEWS.includes(viewPart.toLowerCase()) ? viewPart.toLowerCase() : "skills");
+  return { view, params: new URLSearchParams(queryPart) };
+}
 function viewFromHash() {
-  const name = window.location.hash.replace(/^#/, "").toLowerCase();
-  if (!name) return "home";
-  return VIEWS.includes(name) ? name : "skills";
+  return parseHashState().view;
+}
+function buildSkillsHash() {
+  const parts = [];
+  const add = (key, value) => parts.push(`${key}=${encodeURIComponent(value)}`);
+  if (state.query.trim()) add("q", state.query.trim());
+  if (state.category !== "All") add("category", state.category);
+  if (state.type !== "All") add("type", state.type);
+  if (state.tab !== "all") add("tab", state.tab);
+  if (state.sort !== "stars") add("sort", state.sort);
+  if (state.selectedSkill) {
+    const s = state.selectedSkill;
+    parts.push(`skill=${s.repo.split("/").map(encodeURIComponent).join("/")}/${encodeURIComponent(s.name)}`);
+  }
+  return `#skills${parts.length ? `?${parts.join("&")}` : ""}`;
+}
+function syncUrlState(mode = "replace") {
+  if (!syncHistory || urlRestorePending) return;
+  let target;
+  if (state.view === "home") target = window.location.pathname + window.location.search;
+  else if (state.view === "skills") target = buildSkillsHash();
+  else target = `#${state.view}`;
+  const current = window.location.pathname + window.location.search + window.location.hash;
+  const targetFull = target.startsWith("#") ? window.location.pathname + window.location.search + target : target;
+  if (current !== targetFull) history[mode === "push" ? "pushState" : "replaceState"](null, "", target);
+  lastHandledHash = window.location.hash;
+}
+function applySkillsParams(params) {
+  state.query = params.get("q") || "";
+  const category = params.get("category") || "All";
+  const categoryByLabel = Object.keys(CAT_LABELS).find(k => CAT_LABELS[k].toLowerCase() === category.toLowerCase());
+  state.category = category === "All" ? "All" : (categoryByLabel || category);
+  const type = params.get("type") || "All";
+  state.type = type === "All" || TYPE_LABELS[type] ? type : "All";
+  const tab = params.get("tab") || "all";
+  state.tab = ["all", "popular", "saved"].includes(tab) ? tab : "all";
+  const sort = params.get("sort") || "stars";
+  state.sort = ["stars", "name", "category"].includes(sort) ? sort : "stars";
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) searchInput.value = state.query;
+  const sortSelect = document.getElementById("sort-select");
+  if (sortSelect) sortSelect.value = state.sort;
+  syncSearchChrome();
+}
+function restoreFromUrl() {
+  const { view, params } = parseHashState();
+  const previousSyncHistory = syncHistory;
+  syncHistory = false;
+  try {
+    if (view === "skills") applySkillsParams(params);
+    setView(view, { fromHash: true });
+    if (view === "skills") {
+      renderCategories();
+      renderSkills();
+      const skillParam = params.get("skill");
+      if (skillParam && SKILLS.length) {
+        const parts = skillParam.split("/");
+        const name = parts.pop();
+        const repo = parts.join("/");
+        const found = SKILLS.find(s => s.repo === repo && s.name === name);
+        if (found) {
+          if (!state.selectedSkill || skillKey(state.selectedSkill) !== skillKey(found)) {
+            modalOpener = document.querySelector(`[data-open-key="${CSS.escape(skillKey(found))}"]`) || modalOpener;
+            openSkillModal(skillKey(found));
+          }
+        } else if (state.selectedSkill) closeSkillModal();
+      } else if (state.selectedSkill) {
+        closeSkillModal();
+      }
+    } else if (state.selectedSkill) {
+      closeSkillModal();
+    }
+  } finally {
+    syncHistory = previousSyncHistory;
+    lastHandledHash = window.location.hash;
+  }
 }
 function setView(viewName, options = {}) {
   if (!VIEWS.includes(viewName)) viewName = "skills";
   state.view = viewName;
-  if (viewName === "home") {
-    const cleanUrl = window.location.pathname + window.location.search;
-    if (window.location.hash) {
-      if (options.replaceHash) history.replaceState(null, "", cleanUrl);
-      else if (!options.fromHash) history.pushState(null, "", cleanUrl);
-    }
-  } else {
-    const targetHash = `#${viewName}`;
-    if (window.location.hash !== targetHash) {
-      if (options.replaceHash) history.replaceState(null, "", targetHash);
-      else if (!options.fromHash) history.pushState(null, "", targetHash);
-    }
-  }
+  if (syncHistory && !options.fromHash) syncUrlState(options.replaceHash ? "replace" : "push");
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
   document.querySelectorAll("[data-nav]").forEach(b => {
     const isActive = b.dataset.nav === viewName;
@@ -296,10 +369,12 @@ function setView(viewName, options = {}) {
 document.querySelectorAll("[data-nav]").forEach(btn => {
   btn.addEventListener("click", () => setView(btn.dataset.nav));
 });
-window.addEventListener("hashchange", () => {
-  const viewName = viewFromHash();
-  setView(viewName, { fromHash: true, replaceHash: window.location.hash !== `#${viewName}` });
-});
+function handleHistoryNavigation() {
+  if (window.location.hash === lastHandledHash && state.view === viewFromHash()) return;
+  restoreFromUrl();
+}
+window.addEventListener("hashchange", handleHistoryNavigation);
+window.addEventListener("popstate", handleHistoryNavigation);
 document.getElementById("mobile-menu-btn").addEventListener("click", () => {
   const nav = document.getElementById("mobile-nav");
   const open = nav.classList.toggle("open");
@@ -468,6 +543,7 @@ function renderSkills() {
   if (resetAllBtn) {
     resetAllBtn.hidden = !(state.query.trim() || state.category !== "All" || state.tab !== "all" || state.type !== "All");
   }
+  if (state.view === "skills") syncUrlState("replace");
 
   const container = document.getElementById("skills-container");
   const emptyEl = document.getElementById("skills-empty");
@@ -589,9 +665,16 @@ function toggleBookmark(key) {
 }
 
 // Modal
+function setBackgroundInert(inert) {
+  document.querySelectorAll("header.navbar, main, footer").forEach(el => { el.inert = inert; });
+}
 function openSkillModal(key) {
   const s = SKILLS.find(x => skillKey(x) === key);
   if (!s) return;
+  const modal = document.getElementById("skill-modal");
+  if (!modal.classList.contains("open")) {
+    if (document.activeElement && document.activeElement !== document.body) modalOpener = document.activeElement;
+  }
   state.selectedSkill = s;
   state.modalMode = state.cliMode;
   const color = CAT_COLORS[s.category] || "#9aa79e";
@@ -614,7 +697,15 @@ function openSkillModal(key) {
   copyBtn.textContent = copyInstallLabel(s, state.modalMode);
   copyBtn.dataset.copyLabel = copyBtn.textContent;
   updateModalMode();
-  document.getElementById("skill-modal").classList.add("open");
+  modal.classList.add("open");
+  setBackgroundInert(true);
+  if (syncHistory && state.view === "skills") {
+    syncUrlState("push");
+    modalHistorySynced = true;
+  } else if (!syncHistory && state.view === "skills") {
+    modalHistorySynced = true;
+  }
+  document.getElementById("modal-close-btn").focus();
 }
 
 function updateModalMode() {
@@ -640,8 +731,15 @@ function updateModalMode() {
 }
 
 function closeSkillModal() {
-  document.getElementById("skill-modal").classList.remove("open");
+  const modal = document.getElementById("skill-modal");
+  if (!modal.classList.contains("open") && !state.selectedSkill) return;
+  modal.classList.remove("open");
   state.selectedSkill = null;
+  setBackgroundInert(false);
+  if (syncHistory && modalHistorySynced && state.view === "skills") syncUrlState("push");
+  modalHistorySynced = false;
+  if (modalOpener && document.contains(modalOpener)) modalOpener.focus();
+  modalOpener = null;
 }
 
 document.querySelectorAll("[data-modal-mode]").forEach(b => {
@@ -663,6 +761,22 @@ document.getElementById("skill-modal").addEventListener("click", e => {
   if (e.target.id === "skill-modal") closeSkillModal();
 });
 
+function packCopyPayload(items) {
+  const eligible = items.filter(s => s.type !== "cli-tool");
+  const excluded = items.length - eligible.length;
+  const cmds = [...new Set(eligible.map(s => getInstallCmd(s, state.cliMode)))];
+  return { cmds, eligible, excluded };
+}
+function copyPackItems(items, btn, label) {
+  const payload = packCopyPayload(items);
+  if (!payload.cmds.length) {
+    showToast("No installable skill commands in this pack. CLI tools are excluded.");
+    return;
+  }
+  const suffix = payload.excluded ? ` CLI tools excluded: ${payload.excluded}.` : "";
+  copyText(payload.cmds.join("\n"), btn, `${label} ${payload.cmds.length} skill commands copied.${suffix}`);
+}
+
 // Packs View
 function renderPacks() {
   const savedSkills = SKILLS.filter(s => state.bookmarks.has(skillKey(s)));
@@ -675,7 +789,7 @@ function renderPacks() {
         <h3><span class="pack-dot"></span>Your Favorites Pack</h3>
         <span class="license-pill">${skillCountLabel(savedSkills.length)}</span>
       </div>
-      <p class="pack-desc">${savedSkills.length ? "An automatic personal bundle of every skill you saved with the star icon." : "No favorite skills yet. Click the ☆ icon in the skills table to build your own pack."}</p>
+      <p class="pack-desc">${savedSkills.length ? "An automatic personal bundle of every skill you saved with the star icon. Standalone CLI tools are excluded from pack copy commands." : "No favorite skills yet. Click the ☆ icon in the skills table to build your own pack."}</p>
       <div class="tag-list">
         ${savedSkills.slice(0, 8).map(s => `<span class="mini-tag">${esc(s.name)}</span>`).join("")}
         ${savedSkills.length > 8 ? `<span class="mini-tag">+${savedSkills.length - 8} more</span>` : ""}
@@ -714,8 +828,7 @@ function renderPacks() {
   const copySavedBtn = document.getElementById("copy-saved-pack");
   if (copySavedBtn) {
     copySavedBtn.addEventListener("click", () => {
-      const cmds = [...new Set(savedSkills.map(s => getInstallCmd(s, state.cliMode)))].join("\n");
-      copyText(cmds, copySavedBtn, `${savedSkills.length} favorite commands copied`);
+      copyPackItems(savedSkills, copySavedBtn, "Favorites pack:");
     });
   }
   const viewSavedBtn = document.getElementById("view-saved-tab");
@@ -733,8 +846,7 @@ function renderPacks() {
     b.addEventListener("click", () => {
       const p = CURATED_PACKS.find(x => x.id === b.dataset.copyPack);
       const items = p.skills.map(n => SKILLS.find(s => s.name === n)).filter(Boolean);
-      const cmds = [...new Set(items.map(s => getInstallCmd(s, state.cliMode)))].join("\n");
-      copyText(cmds, b, `"${p.title}" pack copied`);
+      copyPackItems(items, b, `"${p.title}" pack:`);
     });
   });
   grid.querySelectorAll("[data-bookmark-pack]").forEach(b => {
@@ -940,6 +1052,25 @@ document.getElementById("reset-all-filters-btn").addEventListener("click", () =>
 
 // Keyboard shortcuts (/ for search, Esc to close modal)
 document.addEventListener("keydown", e => {
+  const modal = document.getElementById("skill-modal");
+  if (modal.classList.contains("open") && e.key === "Tab") {
+    const focusable = [...modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter(el => !el.hidden && el.offsetParent !== null);
+    if (!focusable.length) { e.preventDefault(); return; }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!modal.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+    return;
+  }
   if (e.key === "Escape") {
     closeSkillModal();
     return;
@@ -954,7 +1085,13 @@ document.addEventListener("keydown", e => {
 document.querySelectorAll("[data-layout]").forEach(x => x.classList.toggle("active", x.dataset.layout === state.layout));
 renderMarquee();
 renderDocs();
-setView(viewFromHash(), { fromHash: true, replaceHash: true });
+{
+  const initial = parseHashState();
+  urlRestorePending = initial.view === "skills" && initial.params.has("skill");
+  if (initial.view === "skills") applySkillsParams(initial.params);
+  setView(initial.view, { fromHash: true });
+  lastHandledHash = window.location.hash;
+}
 
 fetch("data/skills.json")
   .then(r => {
@@ -977,6 +1114,8 @@ fetch("data/skills.json")
     renderTopics();
     renderCreators();
     renderSkills();
+    urlRestorePending = false;
+    restoreFromUrl();
   })
   .catch(() => {
     document.getElementById("stat-skills").textContent = "0";

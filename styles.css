@@ -1906,3 +1906,62 @@ body::before {
   .modal-footer { align-items: stretch; }
   .modal-actions { justify-content: flex-start; }
 }
+
+/* Modal readability and mobile directory order */
+#modal-cmd-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+@media (max-width: 680px) {
+  #view-skills.active {
+    display: flex;
+    flex-direction: column;
+  }
+  #view-skills .page-header { order: 1; margin-bottom: 12px; }
+  #view-skills .page-header h2 { margin-bottom: 6px; }
+  #view-skills .page-header p { margin-bottom: 0; }
+  #view-skills .section-head { order: 2; margin-bottom: 10px; }
+  #view-skills .controls-bar { order: 3; }
+  #view-skills .tabs-row { order: 4; }
+  #view-skills #category-chips { order: 5; }
+  #view-skills .type-filter-row { order: 6; }
+  #view-skills #skills-container { order: 7; }
+  #view-skills #skills-empty { order: 8; }
+  #view-skills .ecosystem-strip { order: 9; margin-top: 22px; }
+  #view-skills .result-summary {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: 100%;
+  }
+  #view-skills .result-meta {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .modal-actions .modal-action-link,
+  .modal-actions #modal-copy-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .modal-footer #modal-bookmark-btn { width: 100%; }
+}
+@media (max-width: 680px) {
+  #view-skills .tab-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #view-skills .tab-list::-webkit-scrollbar { display: none; }
+  #view-skills .tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
