@@ -11,7 +11,8 @@
     "path": "skills/3d-designer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill 3d-designer"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill 3d-designer",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/3d-designer/SKILL.md"
   },
   {
     "name": "3d-web-experiences",
@@ -25,7 +26,8 @@
     "path": "skills/3d-web-experiences",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill 3d-web-experiences"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill 3d-web-experiences",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/3d-web-experiences/SKILL.md"
   },
   {
     "name": "abstract-writing",
@@ -39,7 +41,8 @@
     "path": "skills/abstract-writing",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill abstract-writing"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill abstract-writing",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/abstract-writing/SKILL.md"
   },
   {
     "name": "academy-guide",
@@ -53,7 +56,8 @@
     "path": "skills/academy-guide",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill academy-guide"
+    "install_npx": "npx skills add anthropics/skills --skill academy-guide",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/academy-guide/SKILL.md"
   },
   {
     "name": "accessibility-design-checker",
@@ -67,7 +71,8 @@
     "path": "skills/accessibility-design-checker",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill accessibility-design-checker"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill accessibility-design-checker",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/accessibility-design-checker/SKILL.md"
   },
   {
     "name": "active-learning",
@@ -81,7 +86,8 @@
     "path": "skills/active-learning",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill active-learning"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill active-learning",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/active-learning/SKILL.md"
   },
   {
     "name": "aeo-geo",
@@ -95,7 +101,8 @@
     "path": "skills/aeo-geo",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill aeo-geo"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill aeo-geo",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/aeo-geo/SKILL.md"
   },
   {
     "name": "agent-evaluation",
@@ -109,7 +116,8 @@
     "path": "skills/agent-evaluation",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-evaluation"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-evaluation",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/agent-evaluation/SKILL.md"
   },
   {
     "name": "agent-management",
@@ -123,7 +131,8 @@
     "path": "skills/agent-management",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-management"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-management",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/agent-management/SKILL.md"
   },
   {
     "name": "agent-manager-skill",
@@ -137,7 +146,8 @@
     "path": "skills/agent-manager-skill",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-manager-skill"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-manager-skill",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/agent-manager-skill/SKILL.md"
   },
   {
     "name": "agent-memory-architectures",
@@ -151,7 +161,8 @@
     "path": "skills/agent-memory-architectures",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-memory-architectures"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-memory-architectures",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/agent-memory-architectures/SKILL.md"
   },
   {
     "name": "agent-tool-builder",
@@ -165,7 +176,8 @@
     "path": "skills/agent-tool-builder",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-tool-builder"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-tool-builder",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/agent-tool-builder/SKILL.md"
   },
   {
     "name": "agent-workflows",
@@ -179,7 +191,8 @@
     "path": "skills/agent-workflows",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-workflows"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill agent-workflows",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/agent-workflows/SKILL.md"
   },
   {
     "name": "ai-agents-architect",
@@ -193,7 +206,8 @@
     "path": "skills/ai-agents-architect",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ai-agents-architect"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ai-agents-architect",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/ai-agents-architect/SKILL.md"
   },
   {
     "name": "ai-presenter-video",
@@ -204,10 +218,11 @@
     "owner": "cclank",
     "license": "MIT",
     "stars": 3135,
-    "path": "",
+    "path": ".",
     "url": "https://github.com/cclank/lanshu-create-ai-presenter-video",
     "install": "git clone https://github.com/cclank/lanshu-create-ai-presenter-video.git",
-    "install_npx": "npx skills add cclank/lanshu-create-ai-presenter-video --skill lanshu-create-ai-presenter-video"
+    "install_npx": "npx skills add cclank/lanshu-create-ai-presenter-video --skill lanshu-create-ai-presenter-video",
+    "skill_md_url": "https://github.com/cclank/lanshu-create-ai-presenter-video/blob/main/SKILL.md"
   },
   {
     "name": "ai-ui-generation",
@@ -221,7 +236,8 @@
     "path": "skills/ai-ui-generation",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ai-ui-generation"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ai-ui-generation",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/ai-ui-generation/SKILL.md"
   },
   {
     "name": "algorithmic-art",
@@ -235,7 +251,8 @@
     "path": "skills/algorithmic-art",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill algorithmic-art"
+    "install_npx": "npx skills add anthropics/skills --skill algorithmic-art",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/algorithmic-art/SKILL.md"
   },
   {
     "name": "audio-pro",
@@ -249,7 +266,8 @@
     "path": "skills/audio-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill audio-pro"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill audio-pro",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/audio-pro/SKILL.md"
   },
   {
     "name": "bang-motion",
@@ -260,10 +278,11 @@
     "owner": "bangtutorial",
     "license": "MIT",
     "stars": 3820,
-    "path": "",
+    "path": ".",
     "url": "https://github.com/bangtutorial/bang-motion",
     "install": "git clone https://github.com/bangtutorial/bang-motion.git",
-    "install_npx": "npx skills add bangtutorial/bang-motion --skill bang-motion"
+    "install_npx": "npx skills add bangtutorial/bang-motion --skill bang-motion",
+    "skill_md_url": "https://github.com/bangtutorial/bang-motion/blob/main/SKILL.md"
   },
   {
     "name": "bebas-render-muse",
@@ -274,10 +293,11 @@
     "owner": "dropjoin",
     "license": "MIT",
     "stars": 4,
-    "path": "",
+    "path": ".",
     "url": "https://github.com/dropjoin/bebas-render-muse",
     "install": "git clone https://github.com/dropjoin/bebas-render-muse.git",
-    "install_npx": "npx skills add dropjoin/bebas-render-muse --skill bebas-render-muse"
+    "install_npx": "npx skills add dropjoin/bebas-render-muse --skill bebas-render-muse",
+    "skill_md_url": "https://github.com/dropjoin/bebas-render-muse/blob/main/SKILL.md"
   },
   {
     "name": "blender-animation",
@@ -291,7 +311,8 @@
     "path": "skills/blender-animation",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-animation"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-animation",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-animation/SKILL.md"
   },
   {
     "name": "blender-asset-qa",
@@ -305,7 +326,8 @@
     "path": "skills/blender-asset-qa",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-asset-qa"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-asset-qa",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-asset-qa/SKILL.md"
   },
   {
     "name": "blender-camera-framing",
@@ -319,7 +341,8 @@
     "path": "skills/blender-camera-framing",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-camera-framing"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-camera-framing",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-camera-framing/SKILL.md"
   },
   {
     "name": "blender-core",
@@ -333,7 +356,8 @@
     "path": "skills/blender-core",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-core"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-core",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-core/SKILL.md"
   },
   {
     "name": "blender-environment-kits",
@@ -347,7 +371,8 @@
     "path": "skills/blender-environment-kits",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-environment-kits"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-environment-kits",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-environment-kits/SKILL.md"
   },
   {
     "name": "blender-export-pipelines",
@@ -361,7 +386,8 @@
     "path": "skills/blender-export-pipelines",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-export-pipelines"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-export-pipelines",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-export-pipelines/SKILL.md"
   },
   {
     "name": "blender-game-optimization",
@@ -375,7 +401,8 @@
     "path": "skills/blender-game-optimization",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-game-optimization"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-game-optimization",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-game-optimization/SKILL.md"
   },
   {
     "name": "blender-geometry-nodes",
@@ -389,7 +416,8 @@
     "path": "skills/blender-geometry-nodes",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-geometry-nodes"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-geometry-nodes",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-geometry-nodes/SKILL.md"
   },
   {
     "name": "blender-lighting-lookdev",
@@ -403,7 +431,8 @@
     "path": "skills/blender-lighting-lookdev",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-lighting-lookdev"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-lighting-lookdev",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-lighting-lookdev/SKILL.md"
   },
   {
     "name": "blender-pipeline-automation",
@@ -417,7 +446,8 @@
     "path": "skills/blender-pipeline-automation",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-pipeline-automation"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-pipeline-automation",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-pipeline-automation/SKILL.md"
   },
   {
     "name": "blender-rendering",
@@ -431,7 +461,8 @@
     "path": "skills/blender-rendering",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-rendering"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-rendering",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-rendering/SKILL.md"
   },
   {
     "name": "blender-scene-setup",
@@ -445,7 +476,8 @@
     "path": "skills/blender-scene-setup",
     "url": "https://github.com/EL4CTEO/blender-skills",
     "install": "git clone https://github.com/EL4CTEO/blender-skills.git",
-    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-scene-setup"
+    "install_npx": "npx skills add EL4CTEO/blender-skills --skill blender-scene-setup",
+    "skill_md_url": "https://github.com/EL4CTEO/blender-skills/blob/main/skills/blender-scene-setup/SKILL.md"
   },
   {
     "name": "brand-guidelines",
@@ -459,7 +491,8 @@
     "path": "skills/brand-guidelines",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill brand-guidelines"
+    "install_npx": "npx skills add anthropics/skills --skill brand-guidelines",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/brand-guidelines/SKILL.md"
   },
   {
     "name": "bug-bounty-hunter",
@@ -473,7 +506,8 @@
     "path": "skills/bug-bounty-hunter",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill bug-bounty-hunter"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill bug-bounty-hunter",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/bug-bounty-hunter/SKILL.md"
   },
   {
     "name": "canvas-design",
@@ -487,7 +521,8 @@
     "path": "skills/canvas-design",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill canvas-design"
+    "install_npx": "npx skills add anthropics/skills --skill canvas-design",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/canvas-design/SKILL.md"
   },
   {
     "name": "captions",
@@ -501,7 +536,8 @@
     "path": "skills/captions",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
     "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
-    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill captions"
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill captions",
+    "skill_md_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/captions/SKILL.md"
   },
   {
     "name": "cartoon-3d-short",
@@ -515,7 +551,8 @@
     "path": "skills/cartoon-3d-short",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
     "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
-    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill cartoon-3d-short"
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill cartoon-3d-short",
+    "skill_md_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/cartoon-3d-short/SKILL.md"
   },
   {
     "name": "chartjs-dashboards",
@@ -529,7 +566,8 @@
     "path": "skills/chartjs-dashboards",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill chartjs-dashboards"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill chartjs-dashboards",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/chartjs-dashboards/SKILL.md"
   },
   {
     "name": "claude-api",
@@ -543,7 +581,8 @@
     "path": "skills/claude-api",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill claude-api"
+    "install_npx": "npx skills add anthropics/skills --skill claude-api",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/SKILL.md"
   },
   {
     "name": "d3-visualizations",
@@ -557,7 +596,8 @@
     "path": "skills/d3-visualizations",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill d3-visualizations"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill d3-visualizations",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/d3-visualizations/SKILL.md"
   },
   {
     "name": "discernment-nudge",
@@ -571,7 +611,8 @@
     "path": "skills/discernment-nudge",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill discernment-nudge"
+    "install_npx": "npx skills add anthropics/skills --skill discernment-nudge",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/discernment-nudge/SKILL.md"
   },
   {
     "name": "doc-coauthoring",
@@ -585,7 +626,8 @@
     "path": "skills/doc-coauthoring",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill doc-coauthoring"
+    "install_npx": "npx skills add anthropics/skills --skill doc-coauthoring",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md"
   },
   {
     "name": "docx",
@@ -599,7 +641,8 @@
     "path": "skills/docx",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill docx"
+    "install_npx": "npx skills add anthropics/skills --skill docx",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/docx/SKILL.md"
   },
   {
     "name": "ffmpeg-pro",
@@ -613,7 +656,8 @@
     "path": "skills/ffmpeg-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ffmpeg-pro"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ffmpeg-pro",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/ffmpeg-pro/SKILL.md"
   },
   {
     "name": "frontend-design",
@@ -627,7 +671,8 @@
     "path": "skills/frontend-design",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill frontend-design"
+    "install_npx": "npx skills add anthropics/skills --skill frontend-design",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
   },
   {
     "name": "frontend-testing",
@@ -641,7 +686,8 @@
     "path": "skills/frontend-testing",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill frontend-testing"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill frontend-testing",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/frontend-testing/SKILL.md"
   },
   {
     "name": "github-pro",
@@ -655,7 +701,8 @@
     "path": "skills/github-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill github-pro"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill github-pro",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/github-pro/SKILL.md"
   },
   {
     "name": "google-analytics",
@@ -669,7 +716,8 @@
     "path": "skills/google-analytics",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill google-analytics"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill google-analytics",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/google-analytics/SKILL.md"
   },
   {
     "name": "hotclip",
@@ -683,7 +731,8 @@
     "path": "skills/hotclip",
     "url": "https://github.com/xixihhhh/hotclip",
     "install": "git clone https://github.com/xixihhhh/hotclip.git",
-    "install_npx": "npx skills add xixihhhh/hotclip --skill hotclip"
+    "install_npx": "npx skills add xixihhhh/hotclip --skill hotclip",
+    "skill_md_url": "https://github.com/xixihhhh/hotclip/blob/main/skills/hotclip/SKILL.md"
   },
   {
     "name": "huashu-motion",
@@ -697,7 +746,8 @@
     "path": "skills/huashu-motion",
     "url": "https://github.com/alchaincyf/huashu-motion",
     "install": "git clone https://github.com/alchaincyf/huashu-motion.git",
-    "install_npx": "npx skills add alchaincyf/huashu-motion --skill huashu-motion"
+    "install_npx": "npx skills add alchaincyf/huashu-motion --skill huashu-motion",
+    "skill_md_url": "https://github.com/alchaincyf/huashu-motion/blob/main/skills/huashu-motion/SKILL.md"
   },
   {
     "name": "internal-comms",
@@ -711,7 +761,8 @@
     "path": "skills/internal-comms",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill internal-comms"
+    "install_npx": "npx skills add anthropics/skills --skill internal-comms",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/internal-comms/SKILL.md"
   },
   {
     "name": "mcp-builder",
@@ -725,7 +776,8 @@
     "path": "skills/mcp-builder",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill mcp-builder"
+    "install_npx": "npx skills add anthropics/skills --skill mcp-builder",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/mcp-builder/SKILL.md"
   },
   {
     "name": "minecraft-shorts",
@@ -739,7 +791,8 @@
     "path": "skills/minecraft-shorts",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
     "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
-    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill minecraft-shorts"
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill minecraft-shorts",
+    "skill_md_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-shorts/SKILL.md"
   },
   {
     "name": "minecraft-story",
@@ -753,7 +806,8 @@
     "path": "skills/minecraft-story",
     "url": "https://github.com/fahniazz/claude-shorts-skills",
     "install": "git clone https://github.com/fahniazz/claude-shorts-skills.git",
-    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill minecraft-story"
+    "install_npx": "npx skills add fahniazz/claude-shorts-skills --skill minecraft-story",
+    "skill_md_url": "https://github.com/fahniazz/claude-shorts-skills/blob/main/skills/minecraft-story/SKILL.md"
   },
   {
     "name": "motion-design",
@@ -767,7 +821,8 @@
     "path": "skills/motion-design",
     "url": "https://github.com/LottieFiles/motion-design-skill",
     "install": "git clone https://github.com/LottieFiles/motion-design-skill.git",
-    "install_npx": "npx skills add LottieFiles/motion-design-skill --skill motion-design"
+    "install_npx": "npx skills add LottieFiles/motion-design-skill --skill motion-design",
+    "skill_md_url": "https://github.com/LottieFiles/motion-design-skill/blob/main/skills/motion-design/SKILL.md"
   },
   {
     "name": "motion-designer",
@@ -781,7 +836,8 @@
     "path": "skills/motion-designer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill motion-designer"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill motion-designer",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/motion-designer/SKILL.md"
   },
   {
     "name": "nvidia-ontology-management",
@@ -795,7 +851,8 @@
     "path": "skills/nvidia-ontology-management",
     "url": "https://github.com/NVIDIA/auto-ontology",
     "install": "git clone https://github.com/NVIDIA/auto-ontology.git",
-    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-management"
+    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-management",
+    "skill_md_url": "https://github.com/NVIDIA/auto-ontology/blob/main/skills/nvidia-ontology-management/SKILL.md"
   },
   {
     "name": "nvidia-ontology-query",
@@ -809,7 +866,8 @@
     "path": "skills/nvidia-ontology-query",
     "url": "https://github.com/NVIDIA/auto-ontology",
     "install": "git clone https://github.com/NVIDIA/auto-ontology.git",
-    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-query"
+    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-query",
+    "skill_md_url": "https://github.com/NVIDIA/auto-ontology/blob/main/skills/nvidia-ontology-query/SKILL.md"
   },
   {
     "name": "nvidia-ontology-setup",
@@ -823,7 +881,8 @@
     "path": "skills/nvidia-ontology-setup",
     "url": "https://github.com/NVIDIA/auto-ontology",
     "install": "git clone https://github.com/NVIDIA/auto-ontology.git",
-    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-setup"
+    "install_npx": "npx skills add NVIDIA/auto-ontology --skill nvidia-ontology-setup",
+    "skill_md_url": "https://github.com/NVIDIA/auto-ontology/blob/main/skills/nvidia-ontology-setup/SKILL.md"
   },
   {
     "name": "osint-investigator",
@@ -837,7 +896,8 @@
     "path": "skills/osint-investigator",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill osint-investigator"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill osint-investigator",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/osint-investigator/SKILL.md"
   },
   {
     "name": "owasp-security",
@@ -851,7 +911,8 @@
     "path": "skills/owasp-security",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill owasp-security"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill owasp-security",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/owasp-security/SKILL.md"
   },
   {
     "name": "pdf",
@@ -865,7 +926,8 @@
     "path": "skills/pdf",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill pdf"
+    "install_npx": "npx skills add anthropics/skills --skill pdf",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md"
   },
   {
     "name": "penetration-tester",
@@ -879,7 +941,8 @@
     "path": "skills/penetration-tester",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill penetration-tester"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill penetration-tester",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/penetration-tester/SKILL.md"
   },
   {
     "name": "pptx",
@@ -893,7 +956,8 @@
     "path": "skills/pptx",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill pptx"
+    "install_npx": "npx skills add anthropics/skills --skill pptx",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md"
   },
   {
     "name": "prompt-injection-defense",
@@ -907,7 +971,8 @@
     "path": "skills/prompt-injection-defense",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill prompt-injection-defense"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill prompt-injection-defense",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/prompt-injection-defense/SKILL.md"
   },
   {
     "name": "red-teaming-llms",
@@ -921,7 +986,8 @@
     "path": "skills/red-teaming-llms",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill red-teaming-llms"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill red-teaming-llms",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/red-teaming-llms/SKILL.md"
   },
   {
     "name": "reel-skills",
@@ -932,10 +998,11 @@
     "owner": "satyaxbt",
     "license": "MIT",
     "stars": 85,
-    "path": "",
+    "path": ".",
     "url": "https://github.com/satyaxbt/reel-skills",
     "install": "git clone https://github.com/satyaxbt/reel-skills.git",
-    "install_npx": "npx skills add satyaxbt/reel-skills"
+    "install_npx": "npx skills add satyaxbt/reel-skills",
+    "skill_md_url": null
   },
   {
     "name": "rembg",
@@ -949,7 +1016,8 @@
     "path": "",
     "url": "https://github.com/danielgatis/rembg",
     "install": "pip install rembg",
-    "install_npx": null
+    "install_npx": null,
+    "skill_md_url": null
   },
   {
     "name": "reverse-engineer",
@@ -963,7 +1031,8 @@
     "path": "skills/reverse-engineer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill reverse-engineer"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill reverse-engineer",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/reverse-engineer/SKILL.md"
   },
   {
     "name": "skill-creator",
@@ -977,7 +1046,8 @@
     "path": "skills/skill-creator",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill skill-creator"
+    "install_npx": "npx skills add anthropics/skills --skill skill-creator",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md"
   },
   {
     "name": "skill-curator",
@@ -991,7 +1061,8 @@
     "path": "skills/skill-curator",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill skill-curator"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill skill-curator",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/skill-curator/SKILL.md"
   },
   {
     "name": "slack-gif-creator",
@@ -1005,7 +1076,8 @@
     "path": "skills/slack-gif-creator",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill slack-gif-creator"
+    "install_npx": "npx skills add anthropics/skills --skill slack-gif-creator",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/slack-gif-creator/SKILL.md"
   },
   {
     "name": "storyboard-artist",
@@ -1019,7 +1091,8 @@
     "path": "skills/storyboard-artist",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill storyboard-artist"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill storyboard-artist",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/storyboard-artist/SKILL.md"
   },
   {
     "name": "subtitle-pro",
@@ -1033,7 +1106,8 @@
     "path": "skills/subtitle-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill subtitle-pro"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill subtitle-pro",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/subtitle-pro/SKILL.md"
   },
   {
     "name": "theme-factory",
@@ -1047,7 +1121,8 @@
     "path": "skills/theme-factory",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill theme-factory"
+    "install_npx": "npx skills add anthropics/skills --skill theme-factory",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/theme-factory/SKILL.md"
   },
   {
     "name": "thumbnail-maker",
@@ -1061,7 +1136,8 @@
     "path": "skills/thumbnail-maker",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill thumbnail-maker"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill thumbnail-maker",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/thumbnail-maker/SKILL.md"
   },
   {
     "name": "ui-ux-designer",
@@ -1075,7 +1151,8 @@
     "path": "skills/ui-ux-designer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ui-ux-designer"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill ui-ux-designer",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/ui-ux-designer/SKILL.md"
   },
   {
     "name": "video-marketer",
@@ -1089,7 +1166,8 @@
     "path": "skills/video-marketer",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill video-marketer"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill video-marketer",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/video-marketer/SKILL.md"
   },
   {
     "name": "web-artifacts-builder",
@@ -1103,7 +1181,8 @@
     "path": "skills/web-artifacts-builder",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill web-artifacts-builder"
+    "install_npx": "npx skills add anthropics/skills --skill web-artifacts-builder",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/web-artifacts-builder/SKILL.md"
   },
   {
     "name": "web3-pro",
@@ -1117,7 +1196,8 @@
     "path": "skills/web3-pro",
     "url": "https://github.com/aicodedecode/awesome-muse-skills",
     "install": "git clone https://github.com/aicodedecode/awesome-muse-skills.git",
-    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill web3-pro"
+    "install_npx": "npx skills add aicodedecode/awesome-muse-skills --skill web3-pro",
+    "skill_md_url": "https://github.com/aicodedecode/awesome-muse-skills/blob/main/skills/web3-pro/SKILL.md"
   },
   {
     "name": "webapp-testing",
@@ -1131,7 +1211,8 @@
     "path": "skills/webapp-testing",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill webapp-testing"
+    "install_npx": "npx skills add anthropics/skills --skill webapp-testing",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md"
   },
   {
     "name": "xlsx",
@@ -1145,21 +1226,23 @@
     "path": "skills/xlsx",
     "url": "https://github.com/anthropics/skills",
     "install": "git clone https://github.com/anthropics/skills.git",
-    "install_npx": "npx skills add anthropics/skills --skill xlsx"
+    "install_npx": "npx skills add anthropics/skills --skill xlsx",
+    "skill_md_url": "https://github.com/anthropics/skills/blob/main/skills/xlsx/SKILL.md"
   },
   {
     "name": "youtube-shorts-generator",
     "desc": "Generate YouTube Shorts automatically with AI.",
     "category": "Video",
-    "type": "workflow",
+    "type": "agent-skill",
     "repo": "Anil-matcha/AI-Youtube-Shorts-Generator",
     "owner": "Anil-matcha",
     "license": "MIT",
     "stars": 6821,
-    "path": "",
+    "path": ".claude/skills/youtube-shorts-generator",
     "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator",
     "install": "git clone https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator.git",
-    "install_npx": null
+    "install_npx": "npx skills add Anil-matcha/AI-Youtube-Shorts-Generator --skill youtube-shorts-generator",
+    "skill_md_url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator/blob/main/.claude/skills/youtube-shorts-generator/SKILL.md"
   },
   {
     "name": "yt-dlp",
@@ -1173,7 +1256,8 @@
     "path": "",
     "url": "https://github.com/yt-dlp/yt-dlp",
     "install": "pip install yt-dlp",
-    "install_npx": null
+    "install_npx": null,
+    "skill_md_url": null
   },
   {
     "name": "find-skills",
@@ -1188,7 +1272,8 @@
     "url": "https://github.com/vercel-labs/skills",
     "install": "git clone https://github.com/vercel-labs/skills.git",
     "install_npx": "npx skills add vercel-labs/skills --skill find-skills",
-    "featured": true
+    "featured": true,
+    "skill_md_url": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md"
   },
   {
     "name": "agent-browser",
@@ -1202,7 +1287,8 @@
     "path": "skills/agent-browser",
     "url": "https://github.com/vercel-labs/agent-browser",
     "install": "git clone https://github.com/vercel-labs/agent-browser.git",
-    "install_npx": "npx skills add vercel-labs/agent-browser --skill agent-browser"
+    "install_npx": "npx skills add vercel-labs/agent-browser --skill agent-browser",
+    "skill_md_url": "https://github.com/vercel-labs/agent-browser/blob/main/skills/agent-browser/SKILL.md"
   },
   {
     "name": "hyperframes",
@@ -1217,7 +1303,8 @@
     "url": "https://github.com/heygen-com/hyperframes",
     "install": "git clone https://github.com/heygen-com/hyperframes.git",
     "install_npx": "npx skills add heygen-com/hyperframes --skill hyperframes",
-    "featured": true
+    "featured": true,
+    "skill_md_url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes/SKILL.md"
   },
   {
     "name": "hyperframes-cli",
@@ -1231,7 +1318,8 @@
     "path": "skills/hyperframes-cli",
     "url": "https://github.com/heygen-com/hyperframes",
     "install": "git clone https://github.com/heygen-com/hyperframes.git",
-    "install_npx": "npx skills add heygen-com/hyperframes --skill hyperframes-cli"
+    "install_npx": "npx skills add heygen-com/hyperframes --skill hyperframes-cli",
+    "skill_md_url": "https://github.com/heygen-com/hyperframes/blob/main/skills/hyperframes-cli/SKILL.md"
   },
   {
     "name": "grill-me",
@@ -1246,7 +1334,8 @@
     "url": "https://github.com/mattpocock/skills",
     "install": "git clone https://github.com/mattpocock/skills.git",
     "install_npx": "npx skills add mattpocock/skills --skill grill-me",
-    "featured": true
+    "featured": true,
+    "skill_md_url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md"
   },
   {
     "name": "animate",
@@ -1260,7 +1349,8 @@
     "path": "skills/animate",
     "url": "https://github.com/emilkowalski/skills",
     "install": "git clone https://github.com/emilkowalski/skills.git",
-    "install_npx": "npx skills add emilkowalski/skills --skill animate"
+    "install_npx": "npx skills add emilkowalski/skills --skill animate",
+    "skill_md_url": "https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md"
   },
   {
     "name": "design-taste-frontend",
@@ -1274,7 +1364,8 @@
     "path": "skills/taste-skill",
     "url": "https://github.com/Leonxlnx/taste-skill",
     "install": "git clone https://github.com/Leonxlnx/taste-skill.git",
-    "install_npx": "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend"
+    "install_npx": "npx skills add Leonxlnx/taste-skill --skill design-taste-frontend",
+    "skill_md_url": "https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md"
   },
   {
     "name": "vercel-react-best-practices",
@@ -1288,6 +1379,7 @@
     "path": "skills/react-best-practices",
     "url": "https://github.com/vercel-labs/agent-skills",
     "install": "git clone https://github.com/vercel-labs/agent-skills.git",
-    "install_npx": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices"
+    "install_npx": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices",
+    "skill_md_url": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md"
   }
 ]

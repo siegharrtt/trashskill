@@ -1885,3 +1885,24 @@ body::before {
 @media (max-width: 680px) {
   .result-summary { justify-content: flex-start; }
 }
+
+/* Modal source actions */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.modal-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.modal-action-link[hidden] { display: none; }
+@media (max-width: 680px) {
+  .modal-footer { align-items: stretch; }
+  .modal-actions { justify-content: flex-start; }
+}

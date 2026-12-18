@@ -90,7 +90,7 @@ const DOCS_SECTIONS = {
     <h3>How to Install an Entry</h3>
     <p>Only verified <strong>Agent Skill</strong> and <strong>Skill Collection</strong> entries use <code>npx skills add</code>. Their exact command is stored per entry after checking the real SKILL.md frontmatter name.</p>
     <div class="docs-code">$ npx skills add &lt;owner/repo&gt; --skill &lt;verified-skill-name&gt;</div>
-    <p><strong>CLI Tool</strong> and <strong>Workflow</strong> entries never get a fake npx command. They use their native verified command instead, such as <code>pip install yt-dlp</code>, <code>pip install rembg</code>, or a direct <code>git clone</code> for a workflow repo.</p>
+    <p><strong>CLI Tool</strong> entries never get a fake npx command. They use their native verified command instead, such as <code>pip install yt-dlp</code> or <code>pip install rembg</code>. A future Workflow entry would likewise use its verified native command.</p>
     <p>The global mode toggle changes verified skill entries between npx and git clone. It does not change CLI tools or workflows. After cloning a skill repo, read the <code>SKILL.md</code> file at the path shown in the details, then copy that folder into your agent's skill directory.</p>
   `,
   packs: `
@@ -114,7 +114,7 @@ const DOCS_SECTIONS = {
     </div>
     <div class="faq-item">
       <strong>Why do some entries not use <code>npx skills add</code>?</strong>
-      <p>Because not every curated repo is an agent skill. Agent Skill and Skill Collection entries have verified SKILL.md files. CLI Tool entries such as yt-dlp and rembg install with pip, and Workflow entries are cloned and run directly.</p>
+      <p>Because not every curated repo is a single agent skill. Agent Skill entries have one verified SKILL.md file, Skill Collection entries bundle many SKILL.md files, and CLI Tool entries such as yt-dlp and rembg install with pip.</p>
     </div>
     <div class="faq-item">
       <strong>What do the four type badges mean?</strong>
@@ -185,6 +185,15 @@ function countUniqueRepos(list) {
 function skillRepoCountLabel(list) {
   const repos = countUniqueRepos(list);
   return `${skillCountLabel(list.length)} · ${repos} ${repos === 1 ? "repo" : "repos"}`;
+}
+function skillMdUrl(s) {
+  return s.skill_md_url || null;
+}
+function modalPathLabel(s) {
+  if (s.type === "cli-tool") return "N/A (CLI tool)";
+  if (s.type === "skill-collection") return "Skill collection (repo root)";
+  if (!s.path || s.path === ".") return "SKILL.md (repo root)";
+  return `${s.path.replace(/\/+$/, "")}/SKILL.md`;
 }
 function skillGithubUrl(s) {
   const base = String(s.url || `https://github.com/${s.repo}`).replace(/\/$/, "");
@@ -592,8 +601,12 @@ function openSkillModal(key) {
   document.getElementById("modal-repo").textContent = s.repo;
   document.getElementById("modal-stars").textContent = `★ ${fmtStars(s.stars)} (${s.stars.toLocaleString("en-US")})`;
   document.getElementById("modal-license").textContent = s.license;
-  document.getElementById("modal-path").textContent = s.path || "-";
-  document.getElementById("modal-github-link").href = skillGithubUrl(s);
+  document.getElementById("modal-path").textContent = modalPathLabel(s);
+  const skillMdLink = document.getElementById("modal-skill-md-link");
+  const mdUrl = skillMdUrl(s);
+  skillMdLink.hidden = !mdUrl;
+  if (mdUrl) skillMdLink.href = mdUrl;
+  document.getElementById("modal-github-link").href = `https://github.com/${s.repo}`;
   document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(key) ? "Remove from Favorites" : "Save to Favorites";
   const copyBtn = document.getElementById("modal-copy-btn");
   clearTimeout(copyBtn._copyTimer);

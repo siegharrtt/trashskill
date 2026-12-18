@@ -80,9 +80,9 @@
     </section>
 
     <section class="type-legend" aria-label="Catalog entry types">
-      <div class="type-legend-item"><span class="type-badge type-agent-skill">Agent Skill</span><strong id="home-type-agent-skill">88</strong><p>Verified SKILL.md entries installed with npx skills add or git clone.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-agent-skill">Agent Skill</span><strong id="home-type-agent-skill">89</strong><p>Verified SKILL.md entries installed with npx skills add or git clone.</p></div>
       <div class="type-legend-item"><span class="type-badge type-cli-tool">CLI Tool</span><strong id="home-type-cli-tool">2</strong><p>Standalone command-line tools installed with their native command, such as pip.</p></div>
-      <div class="type-legend-item"><span class="type-badge type-workflow">Workflow</span><strong id="home-type-workflow">1</strong><p>Runnable workflow repos cloned and run directly, not installed as skills.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-workflow">Workflow</span><strong id="home-type-workflow">0</strong><p>Runnable workflow repos cloned and run directly, not installed as skills.</p></div>
       <div class="type-legend-item"><span class="type-badge type-skill-collection">Skill Collection</span><strong id="home-type-skill-collection">1</strong><p>Bundles containing many SKILL.md files, opened as a collection.</p></div>
     </section>
 
@@ -184,9 +184,9 @@
       <span class="type-filter-label">Type</span>
       <div class="chips-row type-chips" id="type-chips" aria-label="Type filter">
         <button type="button" class="chip active" data-type="All">All types · <span data-type-count="All">92</span></button>
-        <button type="button" class="chip" data-type="agent-skill">Agent Skill · <span data-type-count="agent-skill">88</span></button>
+        <button type="button" class="chip" data-type="agent-skill">Agent Skill · <span data-type-count="agent-skill">89</span></button>
         <button type="button" class="chip" data-type="cli-tool">CLI Tool · <span data-type-count="cli-tool">2</span></button>
-        <button type="button" class="chip" data-type="workflow">Workflow · <span data-type-count="workflow">1</span></button>
+        <button type="button" class="chip" data-type="workflow">Workflow · <span data-type-count="workflow">0</span></button>
         <button type="button" class="chip" data-type="skill-collection">Skill Collection · <span data-type-count="skill-collection">1</span></button>
       </div>
     </div>
@@ -381,12 +381,15 @@
       <p class="modal-install-note" id="modal-install-note" hidden></p>
       <div class="cli-bar">
         <code class="cli-code" id="modal-cmd-code"></code>
-        <button type="button" class="copy-pill" id="modal-copy-btn">Copy</button>
       </div>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn-ghost" id="modal-bookmark-btn">Save to Favorites</button>
-      <a class="btn-primary" id="modal-github-link" href="#" target="_blank" rel="noopener">Open on GitHub</a>
+      <div class="modal-actions">
+        <a class="btn-ghost modal-action-link" id="modal-skill-md-link" href="#" target="_blank" rel="noopener noreferrer">View SKILL.md</a>
+        <a class="btn-ghost modal-action-link" id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer">Open Repository</a>
+        <button type="button" class="btn-primary" id="modal-copy-btn">Copy Install Command</button>
+      </div>
     </div>
   </div>
 </div>
