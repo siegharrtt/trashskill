@@ -1859,3 +1859,29 @@ body::before {
     line-height: 1.45;
   }
 }
+
+/* Inline reset for active directory filters */
+.result-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.reset-all-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(61, 220, 151, 0.55);
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.reset-all-btn:hover { border-color: var(--accent); }
+.reset-all-btn[hidden] { display: none; }
+@media (max-width: 680px) {
+  .result-summary { justify-content: flex-start; }
+}

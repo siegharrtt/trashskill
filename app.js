@@ -360,6 +360,18 @@ function tabScopedSkills() {
   if (state.tab === "saved") return SKILLS.filter(s => state.bookmarks.has(skillKey(s)));
   return SKILLS;
 }
+function resetFilters(overrides = {}) {
+  state.query = "";
+  state.category = "All";
+  state.tab = "all";
+  state.type = "All";
+  Object.assign(state, overrides);
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) searchInput.value = state.query;
+  syncSearchChrome();
+  renderCategories();
+  renderSkills();
+}
 function renderCategories() {
   const globalCounts = {};
   SKILLS.forEach(s => globalCounts[s.category] = (globalCounts[s.category] || 0) + 1);
@@ -389,12 +401,8 @@ function renderCategories() {
   ).join("");
   document.querySelectorAll("[data-topic-jump]").forEach(b => {
     b.addEventListener("click", () => {
-      state.category = b.dataset.topicJump;
-      state.tab = "all";
-      updateTabButtons();
-      renderCategories();
+      resetFilters({ category: b.dataset.topicJump });
       setView("skills");
-      renderSkills();
     });
   });
 }
@@ -447,6 +455,10 @@ function renderSkills() {
   if (state.query.trim()) metaParts.push(`"${state.query.trim()}"`);
   metaParts.push(`${state.cliMode} mode`);
   document.getElementById("result-meta").textContent = metaParts.join(" · ");
+  const resetAllBtn = document.getElementById("reset-all-filters-btn");
+  if (resetAllBtn) {
+    resetAllBtn.hidden = !(state.query.trim() || state.category !== "All" || state.tab !== "all" || state.type !== "All");
+  }
 
   const container = document.getElementById("skills-container");
   const emptyEl = document.getElementById("skills-empty");
@@ -696,14 +708,14 @@ function renderPacks() {
   const viewSavedBtn = document.getElementById("view-saved-tab");
   if (viewSavedBtn) {
     viewSavedBtn.addEventListener("click", () => {
-      state.tab = "saved";
-      state.category = "All";
-      renderCategories();
+      resetFilters({ tab: "saved" });
       setView("skills");
-      renderSkills();
     });
   }
-  grid.querySelectorAll("[data-nav-inline]").forEach(b => b.addEventListener("click", () => setView(b.dataset.navInline)));
+  grid.querySelectorAll("[data-nav-inline]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.navInline === "skills") resetFilters();
+    setView(b.dataset.navInline);
+  }));
   grid.querySelectorAll("[data-copy-pack]").forEach(b => {
     b.addEventListener("click", () => {
       const p = CURATED_PACKS.find(x => x.id === b.dataset.copyPack);
@@ -754,11 +766,8 @@ function renderTopics() {
   }).join("");
   document.querySelectorAll("[data-open-topic]").forEach(b => {
     b.addEventListener("click", () => {
-      state.category = b.dataset.openTopic;
-      state.tab = "all";
-      renderCategories();
+      resetFilters({ category: b.dataset.openTopic });
       setView("skills");
-      renderSkills();
     });
   });
 }
@@ -781,13 +790,8 @@ function renderCreators() {
     </tr>`).join("");
   document.querySelectorAll("[data-filter-repo]").forEach(b => {
     b.addEventListener("click", () => {
-      state.query = b.dataset.filterRepo;
-      state.category = "All";
-      state.tab = "all";
-      document.getElementById("search-input").value = state.query;
-      renderCategories();
+      resetFilters({ query: b.dataset.filterRepo });
       setView("skills");
-      renderSkills();
     });
   });
 }
@@ -858,13 +862,17 @@ document.querySelectorAll("[data-doc-jump]").forEach(b => {
 });
 document.querySelectorAll("[data-footer-tab]").forEach(b => {
   b.addEventListener("click", () => {
-    state.tab = b.dataset.footerTab;
-    state.category = "All";
-    renderCategories();
+    resetFilters({ tab: b.dataset.footerTab });
     setView("skills");
-    renderSkills();
   });
 });
+const footerAllSkillsBtn = document.getElementById("footer-all-skills");
+if (footerAllSkillsBtn) {
+  footerAllSkillsBtn.addEventListener("click", () => {
+    resetFilters();
+    setView("skills");
+  });
+}
 
 // Controls wiring
 function syncSearchChrome() {
@@ -914,16 +922,8 @@ document.querySelectorAll("[data-type]").forEach(b => {
     renderSkills();
   });
 });
-document.getElementById("reset-filters-btn").addEventListener("click", () => {
-  state.query = "";
-  state.category = "All";
-  state.type = "All";
-  state.tab = "all";
-  document.getElementById("search-input").value = "";
-  syncSearchChrome();
-  renderCategories();
-  renderSkills();
-});
+document.getElementById("reset-filters-btn").addEventListener("click", () => resetFilters());
+document.getElementById("reset-all-filters-btn").addEventListener("click", () => resetFilters());
 
 // Keyboard shortcuts (/ for search, Esc to close modal)
 document.addEventListener("keydown", e => {
@@ -974,15 +974,18 @@ fetch("data/skills.json")
 
 // Home view controls
 document.querySelectorAll("[data-go-skills]").forEach(btn => {
-  btn.addEventListener("click", () => setView("skills"));
+  btn.addEventListener("click", () => {
+    resetFilters();
+    setView("skills");
+  });
 });
 const homePicksLeaderboardBtn = document.getElementById("home-picks-leaderboard");
 if (homePicksLeaderboardBtn) {
   homePicksLeaderboardBtn.addEventListener("click", () => {
     state.sort = "stars";
     document.getElementById("sort-select").value = "stars";
+    resetFilters();
     setView("skills");
-    renderSkills();
   });
 }
 const homeAboutBtn = document.getElementById("home-about-btn");
