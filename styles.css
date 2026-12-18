@@ -1264,3 +1264,120 @@ html, body {
 .toast.show {
   opacity: 1;
 }
+
+/* === STEALTH TERMINAL THEME (Space Grotesk + JetBrains Mono + Signal Green) === */
+:root {
+  --bg: #060708;
+  --bg-elev: #0b0d10;
+  --surface: #101419;
+  --surface-hover: #151b22;
+  --border: #1e262f;
+  --border-strong: #2d3845;
+  --text: #eef1f4;
+  --text-soft: #c1c9d2;
+  --muted: #7f8a98;
+  --amber: #3ddc97;
+  --amber-dim: rgba(61, 220, 151, 0.12);
+  --coral: #26b879;
+  --green: #3ddc97;
+  --green-dim: rgba(61, 220, 151, 0.12);
+  --radius: 6px;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body::before {
+  background: radial-gradient(rgba(127, 138, 152, 0.15) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.navbar {
+  background: rgba(6, 7, 8, 0.94);
+  border-bottom-color: var(--border);
+}
+.brand-mark {
+  border-radius: 5px;
+  background: var(--amber);
+  color: #04110b;
+  font-weight: 700;
+}
+.nav-btn {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-radius: 5px;
+}
+.nav-btn.active {
+  color: var(--amber);
+  background: var(--amber-dim);
+  box-shadow: inset 0 0 0 1px rgba(61, 220, 151, 0.35);
+}
+
+.eyebrow-pill {
+  border-radius: 5px;
+  border-color: rgba(61, 220, 151, 0.35);
+  background: var(--amber-dim);
+  color: var(--amber);
+}
+.eyebrow-dot {
+  animation: stealthPulse 1.6s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--amber);
+}
+@keyframes stealthPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.hero-title {
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.hero-title .accent {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--amber);
+}
+.stat-item strong, .rank-cell, .mono-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-box, .table-wrap, .skill-card, .pack-card, .topic-card, .modal {
+  border-radius: 8px;
+}
+.cli-bar, .skill-card-cmd, .copy-pill, .search-box, .sort-select, .view-toggle, .btn-primary, .btn-ghost, .agent-chip, .cat-pill, .license-pill {
+  border-radius: 5px;
+}
+.chip {
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.seg-switch {
+  border-radius: 5px;
+}
+.seg-btn {
+  border-radius: 4px;
+}
+
+#hero-cli-code::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: var(--amber);
+  vertical-align: -2px;
+  margin-left: 6px;
+  animation: stealthPulse 1.1s steps(1) infinite;
+}
+
+.btn-primary, .toast {
+  color: #04110b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-dot, #hero-cli-code::after {
+    animation: none;
+  }
+}
+
+.license-pill.copyleft { border-color: rgba(255, 107, 87, 0.5); color: #ff806d; background: rgba(255, 107, 87, 0.10); }
