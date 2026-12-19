@@ -1423,6 +1423,16 @@ const I18N_PLACEHOLDERS_ID = {
   "Search skills, tools, repositories...":"Cari skill, tool, repository...",
   "Search skills and packs":"Cari skill dan paket","Search skills, tools, repositories…":"Cari skill, tool, repository…"
 };
+
+const I18N_KEYS = {
+  en:{curatedEntries:"Curated Entries",categories:"Categories",whatSite:"What is this site?",builtCurated:"Built & curated by",builderRole:"Builder · Curator · Web3 & AI",navSkills:"Skills",navPacks:"Packs",navTopics:"Topics",navCreators:"Creators",navAudits:"Audits",navDocs:"Docs",footerBrowse:"Browse",footerAgents:"AI Agents",footerProject:"Project",footerSource:"Source Repo",action:"Action",source:"Source",skillRepo:"Skill & Repo",browseEntries:"Browse {n} entries →",agents:"{n} agents",showing:"Showing {skills} skills from {repos} unique repos",footerCounts:"{entries} entries · {repos} repos · {categories} categories",title:"TrashSkill | AI Skill Directory Curated by trashgod"},
+  id:{curatedEntries:"Entri Pilihan",categories:"Kategori",whatSite:"Apa situs ini?",builtCurated:"Dibuat & dikurasi oleh",builderRole:"Builder · Kurator · Web3 & AI",navSkills:"Skill",navPacks:"Paket",navTopics:"Topik",navCreators:"Kreator",navAudits:"Audit",navDocs:"Dokumen",footerBrowse:"Jelajahi",footerAgents:"Agent AI",footerProject:"Proyek",footerSource:"Repo Sumber",action:"Aksi",source:"Sumber",skillRepo:"Skill & Repo",browseEntries:"Jelajahi {n} entri →",agents:"{n} agent",showing:"Menampilkan {skills} skill dari {repos} repo unik",footerCounts:"{entries} entri · {repos} repo · {categories} kategori",title:"TrashSkill | Direktori Skill AI Pilihan trashgod"}
+};
+function t(key, vars = {}) {
+  let text = I18N_KEYS[currentLang]?.[key] || I18N_KEYS.en[key] || key;
+  Object.entries(vars).forEach(([name, value]) => { text = text.replaceAll(`{${name}}`, value); });
+  return text;
+}
 let currentLang = localStorage.getItem("trashskill_lang") === "id" ? "id" : "en";
 let applyingI18n = false;
 function translateNode(root) {
@@ -1484,6 +1494,15 @@ function applyLanguage(lang) {
   localStorage.setItem("trashskill_lang", currentLang);
   document.documentElement.lang = currentLang;
   document.querySelectorAll("[data-lang]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang)));
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    if (!el._enHtml) el._enHtml = el.innerHTML;
+    el.innerHTML = currentLang === "id" ? (el.dataset.i18nHtmlId || el._enHtml) : el._enHtml;
+  });
+  if (typeof SKILLS !== "undefined" && SKILLS.length) {
+    renderHomePicks(); renderSkills(); renderPacks(); renderTopics(); renderCreators(); renderAudits(); renderDocs(); syncSortControl();
+  }
   translateNode(document.body);
 }
 document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));

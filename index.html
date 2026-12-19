@@ -35,12 +35,12 @@
       <span>TrashSkill</span>
     </button>
     <nav class="nav-links" aria-label="Main navigation">
-      <button type="button" class="nav-btn" data-nav="skills">Skills</button>
-      <button type="button" class="nav-btn" data-nav="packs">Packs</button>
-      <button type="button" class="nav-btn" data-nav="topics">Topics</button>
-      <button type="button" class="nav-btn" data-nav="creators">Creators</button>
-      <button type="button" class="nav-btn" data-nav="audits">Audits</button>
-      <button type="button" class="nav-btn" data-nav="docs">Docs</button>
+      <button type="button" class="nav-btn" data-nav="skills" data-i18n="navSkills">Skills</button>
+      <button type="button" class="nav-btn" data-nav="packs" data-i18n="navPacks">Packs</button>
+      <button type="button" class="nav-btn" data-nav="topics" data-i18n="navTopics">Topics</button>
+      <button type="button" class="nav-btn" data-nav="creators" data-i18n="navCreators">Creators</button>
+      <button type="button" class="nav-btn" data-nav="audits" data-i18n="navAudits">Audits</button>
+      <button type="button" class="nav-btn" data-nav="docs" data-i18n="navDocs">Docs</button>
     </nav>
     <div class="nav-utils">
       <div class="lang-toggle" role="group" aria-label="Language">
@@ -52,12 +52,12 @@
     </div>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <button type="button" class="nav-btn" data-nav="skills">Skills</button>
-    <button type="button" class="nav-btn" data-nav="packs">Packs</button>
-    <button type="button" class="nav-btn" data-nav="topics">Topics</button>
-    <button type="button" class="nav-btn" data-nav="creators">Creators</button>
-    <button type="button" class="nav-btn" data-nav="audits">Audits</button>
-    <button type="button" class="nav-btn" data-nav="docs">Docs</button>
+    <button type="button" class="nav-btn" data-nav="skills" data-i18n="navSkills">Skills</button>
+    <button type="button" class="nav-btn" data-nav="packs" data-i18n="navPacks">Packs</button>
+    <button type="button" class="nav-btn" data-nav="topics" data-i18n="navTopics">Topics</button>
+    <button type="button" class="nav-btn" data-nav="creators" data-i18n="navCreators">Creators</button>
+    <button type="button" class="nav-btn" data-nav="audits" data-i18n="navAudits">Audits</button>
+    <button type="button" class="nav-btn" data-nav="docs" data-i18n="navDocs">Docs</button>
   </nav>
 </header>
 
@@ -123,7 +123,7 @@
 
     <section class="ed-info-grid" id="home-about-section">
       <article class="ed-info-card">
-        <span class="ed-kicker">What is this site?</span>
+        <span class="ed-kicker" data-i18n="whatSite">What is this site?</span>
         <h2>One clean shelf instead of <span class="repo-count">22</span> open GitHub tabs.</h2>
         <p>Finding reliable <code>SKILL.md</code> files takes too much digging. TrashSkill organizes tested skills by topic, verifies repository licenses honestly, and lets you bundle favorites into a single copy-ready pack for Claude Code, Cursor, Codex, or Gemini CLI.</p>
       </article>
@@ -273,7 +273,7 @@
   <!-- VIEW 3: TOPICS -->
   <section id="view-topics" class="view" aria-label="Topic Categories">
     <div class="page-header">
-      <h2>Topics</h2>
+      <h2 data-i18n="navTopics">Topics</h2>
       <p>Explore all 92 entries by work domain. Click a topic card to open the leaderboard with that filter already applied.</p>
     </div>
     <div class="topics-grid" id="topics-grid"></div>
@@ -294,7 +294,7 @@
             <th class="num">SKILLS</th>
             <th>License</th>
             <th class="num">GitHub Stars</th>
-            <th class="num">Action</th>
+            <th class="num" data-i18n="action">Action</th>
           </tr>
         </thead>
         <tbody id="creators-tbody"></tbody>
@@ -321,10 +321,10 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>Skill & Repo</th>
+            <th data-i18n="skillRepo">Skill & Repo</th>
             <th>License</th>
             <th>Repo Reputation</th>
-            <th>Source</th>
+            <th data-i18n="source">Source</th>
           </tr>
         </thead>
         <tbody id="audits-tbody"></tbody>
@@ -362,21 +362,21 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>Browse</h4>
+        <h4 data-i18n="footerBrowse">Browse</h4>
         <ul>
           <li><button type="button" id="footer-all-skills">All skills</button></li>
           <li><button type="button" data-footer-tab="popular">Popular repos</button></li>
           <li><button type="button" data-nav="packs">Curated packs</button></li>
-          <li><button type="button" data-nav="creators">Creators</button></li>
+          <li><button type="button" data-nav="creators" data-i18n="navCreators">Creators</button></li>
           <li><button type="button" data-nav="audits">Audits & licenses</button></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Topics</h4>
+        <h4 data-i18n="navTopics">Topics</h4>
         <ul id="footer-topics"></ul>
       </div>
       <div class="footer-col">
-        <h4>AI Agents</h4>
+        <h4 data-i18n="footerAgents">AI Agents</h4>
         <ul>
           <li><button type="button" data-doc-jump="install">Claude Code</button></li>
           <li><button type="button" data-doc-jump="install">Cursor</button></li>
@@ -396,7 +396,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Project</h4>
+        <h4 data-i18n="footerProject">Project</h4>
         <ul>
           <li><a href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener">This site's repo</a></li>
           <li><a href="https://trashskill.vercel.app" target="_blank" rel="noopener">trashskill.vercel.app</a></li>
