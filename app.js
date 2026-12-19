@@ -447,15 +447,15 @@ function renderHomePicks() {
     "find-skills": ["Find the next useful skill without digging blindly.", "Curator note: featured as the discovery entry point for this catalog."]
   };
   const pickIcons = {
-    "grill-me": '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="4" width="24" height="15" rx="3"/><path d="M10 19l-2 7 10-7"/><rect x="24" y="13" width="21" height="13" rx="3"/><path d="M38 26l2 5-9-5"/></svg>',
-    "hyperframes": '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="5" width="42" height="22" rx="3"/><path d="M12 5v22M24 5v22M36 5v22M3 12h42M3 20h42"/></svg>',
-    "find-skills": '<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 8h16l4 5h20v15H4z"/><circle cx="32" cy="19" r="6"/><path d="M37 24l6 6"/></svg>'
+    "grill-me": '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m10 9-2 2 2 2"/><path d="m14 9 2 2-2 2"/></svg>',
+    "hyperframes": '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>',
+    "find-skills": '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
   };
   container.innerHTML = picks.map((s, idx) => {
     const note = pickNotes[s.name] || [s.desc, "Selected for the curated directory."];
     return `
     <article class="pick-card">
-      <div class="pick-art">${pickIcons[s.name] || pickIcons["find-skills"]}<span>${String(idx + 1).padStart(2, "0")}</span></div>
+      <div class="pick-art"><span class="pick-icon-badge">${pickIcons[s.name] || pickIcons["find-skills"]}</span><span>${String(idx + 1).padStart(2, "0")}</span></div>
       <button type="button" class="top3-name" data-home-pick="${esc(skillKey(s))}">${esc(s.name)}</button>
       <p class="pick-benefit">${esc(note[0])}</p>
       <p class="pick-reason">${esc(note[1])}</p>
