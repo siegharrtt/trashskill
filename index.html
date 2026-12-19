@@ -42,8 +42,14 @@
       <button type="button" class="nav-btn" data-nav="audits">Audits</button>
       <button type="button" class="nav-btn" data-nav="docs">Docs</button>
     </nav>
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">Theme</button>
-    <button type="button" class="nav-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    <div class="nav-utils">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"></button>
+      <button type="button" class="nav-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+    </div>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <button type="button" class="nav-btn" data-nav="skills">Skills</button>

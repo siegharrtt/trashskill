@@ -1289,7 +1289,12 @@ function applyTheme(theme) {
   localStorage.setItem("trashskill-theme", theme);
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#fafafa" : "#09090b");
   const btn = document.getElementById("theme-toggle");
-  if (btn) btn.textContent = theme === "light" ? "Dark" : "Light";
+  if (btn) {
+    btn.innerHTML = theme === "light"
+      ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    btn.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+  }
 }
 applyTheme(localStorage.getItem("trashskill-theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
 document.getElementById("theme-toggle").addEventListener("click", () => {
@@ -1358,3 +1363,92 @@ document.addEventListener("keydown", e => {
     document.getElementById("command-palette").hidden ? openPalette() : closePalette();
   }
 });
+
+
+// Bilingual UI chrome. Technical identifiers and install commands stay untouched.
+const I18N_ID = {
+  "Skills":"Skill","Packs":"Paket","Topics":"Topik","Creators":"Kreator","Audits":"Audit","Docs":"Dokumen","Menu":"Menu",
+  "Handpicked by trashgod":"Dipilih langsung oleh trashgod","Find the good stuff.":"Temukan yang bagus.","Skip the trash.":"Lewati yang sampah.",
+  "Handpicked AI skills and CLI tools, with source links and install instructions.":"Skill AI dan tool CLI pilihan, lengkap dengan tautan sumber dan cara install.",
+  "Search":"Cari","Try:":"Coba:","About the creator":"Tentang kreator","entries":"entri","repos":"repo","categories":"kategori",
+  "Trashgod's Picks":"Pilihan Trashgod","View full star leaderboard →":"Lihat leaderboard bintang lengkap →",
+  "Interrogate the plan before code exists.":"Interogasi rencananya sebelum kode dibuat.",
+  "Curator note: featured because planning questions belong before implementation.":"Catatan kurator: pertanyaan perencanaan memang harus datang sebelum implementasi.",
+  "Turn HTML into video with real timing control.":"Ubah HTML jadi video dengan kontrol timing nyata.",
+  "Curator note: strong pick when you want code-driven video timing without a heavy timeline editor.":"Catatan kurator: pilihan kuat saat kamu ingin timing video berbasis kode tanpa editor timeline yang berat.",
+  "Find the next useful skill without digging blindly.":"Temukan skill berguna berikutnya tanpa menggali membabi buta.",
+  "Curator note: featured as the discovery entry point for this catalog.":"Catatan kurator: titik awal penemuan untuk katalog ini.",
+  "Skills Directory":"Direktori Skill","Skill Leaderboard":"Leaderboard Skill","Reset all filters":"Reset semua filter","Filters":"Filter","Reset":"Reset","Apply":"Terapkan",
+  "★ Most repo stars":"★ Bintang repo terbanyak","Name A-Z":"Nama A-Z","Category":"Kategori","Table":"Tabel","Cards":"Kartu",
+  "All":"Semua","Favorites":"Favorit","Install mode":"Mode install","Type":"Tipe","All types":"Semua tipe",
+  "Nothing but trash here.":"Tidak ada yang cocok di sini.","Try a different search keyword, or reset the category, type, and tab filters.":"Coba kata kunci lain, atau reset filter kategori, tipe, dan tab.",
+  "Your stash is empty.":"Simpananmu masih kosong.","Browse skills":"Jelajahi skill","Copy pack":"Salin paket","View on Leaderboard":"Lihat di Leaderboard",
+  "Curated Packs":"Paket Pilihan","Curated packs":"Paket pilihan","About Packs":"Tentang Paket","About packs":"Tentang paket",
+  "Creators & Source Repos":"Kreator & Repo Sumber","Source Repos":"Repo Sumber","GitHub Stars":"Bintang GitHub",
+  "Audits & Licenses":"Audit & Lisensi","Audits & licenses":"Audit & lisensi","License":"Lisensi","Repo Reputation":"Reputasi Repo","Clear Licenses":"Lisensi Jelas",
+  "Documentation":"Dokumentasi","Overview":"Ringkasan","How to Install":"Cara Install","How to install":"Cara install","Ranking & Audits":"Peringkat & Audit","Ranking & audits":"Peringkat & audit","FAQ":"FAQ",
+  "View SKILL.md":"Lihat SKILL.md","Open Repository":"Buka Repository","Save to Favorites":"Simpan ke Favorit","Copy Install Command":"Salin Perintah Install",
+  "Install Command":"Perintah Install","Path in Repo":"Path di Repo","Source Repository":"Repository Sumber",
+  "Looks like this page got trashed.":"Sepertinya halaman ini sudah dibuang.","The good stuff is still in the directory.":"Yang bagus masih ada di direktori.","Back to the good stuff":"Kembali ke yang bagus",
+  "Searching the junkyard…":"Mencari di tempat rongsokan…","Arrow keys to choose · Enter to open · Escape to close":"Tombol panah untuk memilih · Enter untuk membuka · Escape untuk menutup",
+  "Install guide and compatible agents":"Panduan install dan agent yang kompatibel","Works with agents":"Kompatibel dengan agent",
+  "Verified SKILL.md entries installed with npx skills add or git clone.":"Entri SKILL.md terverifikasi, diinstall dengan npx skills add atau git clone.",
+  "Standalone command-line tools installed with their native command, such as pip.":"Tool command-line mandiri, diinstall dengan perintah aslinya, misalnya pip.",
+  "Bundles containing many SKILL.md files, opened as a collection.":"Bundel berisi banyak file SKILL.md, dibuka sebagai koleksi.",
+  "Runnable workflow repos cloned and run directly, not installed as skills.":"Repo workflow yang di-clone dan dijalankan langsung, bukan diinstall sebagai skill.",
+  "Explore all 92 entries by work domain. Click a topic card to open the leaderboard with that filter already applied.":"Jelajahi semua 92 entri berdasarkan bidang kerja. Klik kartu topik untuk membuka leaderboard dengan filter itu.",
+  "A transparent summary of the license and source-repo reputation for every skill on TrashSkill.":"Ringkasan transparan lisensi dan reputasi repo sumber untuk setiap skill di TrashSkill.",
+  "One clean shelf instead of":"Satu rak bersih, bukan","open GitHub tabs.":"tab GitHub terbuka.",
+  "Search, filter by topic and type, and copy verified install commands for":"Cari, filter berdasarkan topik dan tipe, lalu salin perintah install terverifikasi untuk",
+  "curated entries across":"entri pilihan dari","repositories. Only verified SKILL.md entries use npx skills add.":"repository. Hanya entri SKILL.md terverifikasi yang memakai npx skills add.",
+  "The":"Ke-","source GitHub repositories included in the TrashSkill curation, sorted by repo stars.":"repository GitHub sumber dalam kurasi TrashSkill, diurutkan berdasarkan bintang repo.",
+  "Built by":"Dibuat oleh",". No garbage. Just good tools. All skills remain the property of their respective repo owners.":". Tanpa sampah. Hanya tool bagus. Semua skill tetap milik pemilik repo masing-masing.",
+  "All skills":"Semua skill","Popular repos":"Repo populer","This site's repo":"Repo situs ini","Try it now":"Coba sekarang","GitHub Repo ↗":"Repo GitHub ↗",
+  "Browse 92 entries →":"Jelajahi 92 entri →","Copy":"Salin","Save":"Simpan","Remove":"Hapus","Close":"Tutup","Switch theme":"Ganti tema","Quick action":"Aksi cepat","Favorites":"Favorit","Browse packs":"Jelajahi paket","Reset filters":"Reset filter"
+};
+const I18N_PLACEHOLDERS_ID = {
+  "Search skills, repos, or keywords…":"Cari skill, repo, atau kata kunci…",
+  "Search skills, tools, repositories":"Cari skill, tool, repository",
+  "Search skills, tools, repositories...":"Cari skill, tool, repository...",
+  "Search skills and packs":"Cari skill dan paket","Search skills, tools, repositories…":"Cari skill, tool, repository…"
+};
+let currentLang = localStorage.getItem("trashskill_lang") === "id" ? "id" : "en";
+let applyingI18n = false;
+function translateNode(root) {
+  if (applyingI18n) return;
+  applyingI18n = true;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    if (node.parentElement?.closest("code, pre, .skill-card-cmd, .cli-bar")) return;
+    const raw = node.nodeValue;
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+    if (!node._en) node._en = trimmed;
+    const translated = currentLang === "id" ? (I18N_ID[node._en] || node._en) : node._en;
+    const next = raw.replace(trimmed, translated);
+    if (next !== raw) node.nodeValue = next;
+  });
+  root.querySelectorAll?.("[placeholder]").forEach(el => {
+    if (!el._enPlaceholder) el._enPlaceholder = el.getAttribute("placeholder");
+    el.setAttribute("placeholder", currentLang === "id" ? (I18N_PLACEHOLDERS_ID[el._enPlaceholder] || el._enPlaceholder) : el._enPlaceholder);
+  });
+  applyingI18n = false;
+}
+function applyLanguage(lang) {
+  currentLang = lang === "id" ? "id" : "en";
+  localStorage.setItem("trashskill_lang", currentLang);
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll("[data-lang]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang)));
+  translateNode(document.body);
+}
+document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));
+new MutationObserver(mutations => {
+  if (applyingI18n || currentLang !== "id") return;
+  mutations.forEach(m => m.addedNodes.forEach(node => {
+    if (node.nodeType === 1) translateNode(node);
+    else if (node.nodeType === 3 && node.parentElement) translateNode(node.parentElement);
+  }));
+}).observe(document.body, { childList: true, subtree: true });
+applyLanguage(currentLang);
