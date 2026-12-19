@@ -2082,7 +2082,6 @@ button:active { transform:scale(.97); }
 }
 
 /* Redesign P2: palette, states, light theme, mobile order */
-.theme-toggle { border:1px solid var(--border); border-radius:999px; padding:8px 12px; min-height:44px; color:var(--text-soft); }
 .palette-backdrop { position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.72); display:grid; place-items:start center; padding:12vh 16px 16px; }
 .palette-backdrop[hidden] { display:none; }
 .command-palette { width:min(640px,100%); background:var(--bg-elev); border:1px solid var(--border-strong); border-radius:14px; box-shadow:8px 8px 0 rgba(69,225,153,.18); overflow:hidden; }
@@ -2111,7 +2110,6 @@ button:active { transform:scale(.97); }
   #view-skills #skills-container { order:5; }
   #view-skills #skills-empty { order:6; }
   #view-skills .install-guide { order:7; }
-  .theme-toggle { padding:8px 10px; }
 }
 @media (min-width:1024px) { #view-skills .install-guide { grid-row:8; } }
 

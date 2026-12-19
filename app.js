@@ -235,6 +235,17 @@ function repoTier(stars) {
 let toastTimer;
 function showToast(msg) {
   const el = document.getElementById("toast");
+  if (window.currentLang === "id") {
+    msg = msg
+      .replace("Good stuff secured.", "Barang bagus berhasil diamankan.")
+      .replace("Couldn't copy. Command selected instead.", "Gagal menyalin. Perintah dipilih sebagai gantinya.")
+      .replace("No installable skill commands in this pack. CLI tools are excluded.", "Tidak ada perintah skill yang bisa diinstall di paket ini. Tool CLI dikecualikan.")
+      .replace(/ removed from favorites$/, " dihapus dari favorit")
+      .replace(/ saved to favorites$/, " disimpan ke favorit")
+      .replace(/^Skills from "(.+)" added to Favorites$/, 'Skill dari "$1" ditambahkan ke Favorit')
+      .replace(/^(\d+) skill commands copied, (\d+) CLI tools excluded$/, "$1 perintah skill disalin, $2 tool CLI dikecualikan")
+      .replace(/^(\d+) skill commands copied$/, "$1 perintah skill disalin");
+  }
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
@@ -1426,9 +1437,40 @@ function translateNode(root) {
     const trimmed = raw.trim();
     if (!trimmed) return;
     if (!node._en) node._en = trimmed;
-    const translated = currentLang === "id" ? (I18N_ID[node._en] || node._en) : node._en;
+    let translated = node._en;
+    if (currentLang === "id") {
+      translated = (I18N_ID[node._en] || node._en)
+        .replace(/^(\d+) of (\d+) entries/, "$1 dari $2 entri")
+        .replace(/^Showing (\d+) skills from (\d+) unique repos\./, "Menampilkan $1 skill dari $2 repo unik.")
+        .replace(/^From ≥1k★ repos · (\d+) skills · (\d+) repos$/, "Dari repo ≥1k★ · $1 skill · $2 repo")
+        .replace(/^Browse (\d+) entries( →)?$/, "Jelajahi $1 entri$2")
+        .replace(/(\d+) skills · (\d+) repos/g, "$1 skill · $2 repo").replace(/^(\d+) skills$/, "$1 skill").replace(/^(\d+) skill$/, "$1 skill")
+        .replace(/^All · (\d+)$/, "Semua · $1")
+        .replace(/^Favorites (\d+)$/, "Favorit $1")
+        .replace(/^Filters (\d+)$/, "Filter $1");
+    }
     const next = raw.replace(trimmed, translated);
     if (next !== raw) node.nodeValue = next;
+  });
+  const ATTR_ID = {
+    "Switch to light theme":"Ganti ke tema terang","Switch to dark theme":"Ganti ke tema gelap",
+    "Save to favorites":"Simpan ke favorit","Remove from favorites":"Hapus dari favorit",
+    "Copy install command":"Salin perintah install","Close":"Tutup","Close modal":"Tutup modal",
+    "Open filters":"Buka filter","Clear search":"Bersihkan pencarian","Language":"Bahasa",
+    "Main navigation":"Navigasi utama","Mobile navigation":"Navigasi mobile","Sort skills":"Urutkan skill","View mode":"Mode tampilan"
+  };
+  root.querySelectorAll?.("[aria-label], [title]").forEach(el => {
+    ["aria-label","title"].forEach(attr => {
+      const value = el.getAttribute(attr);
+      if (!value) return;
+      const key = "_en_" + attr.replace("-","");
+      if (!el[key] || Object.values(ATTR_ID).includes(el[key])) el[key] = value;
+      if (currentLang === "id") {
+        let next = ATTR_ID[el[key]] || el[key];
+        next = next.replace(/^Favorite (.+)$/, "Favoritkan $1").replace(/^Copy (.+)$/, "Salin $1");
+        el.setAttribute(attr, next);
+      } else el.setAttribute(attr, el[key]);
+    });
   });
   root.querySelectorAll?.("[placeholder]").forEach(el => {
     if (!el._enPlaceholder) el._enPlaceholder = el.getAttribute("placeholder");
@@ -1438,6 +1480,7 @@ function translateNode(root) {
 }
 function applyLanguage(lang) {
   currentLang = lang === "id" ? "id" : "en";
+  window.currentLang = currentLang;
   localStorage.setItem("trashskill_lang", currentLang);
   document.documentElement.lang = currentLang;
   document.querySelectorAll("[data-lang]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang)));
