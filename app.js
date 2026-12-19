@@ -173,6 +173,7 @@ function buildRepoMap() {
     repoMap[s.repo].count += 1;
   });
   REPOS = Object.values(repoMap).sort((a, b) => b.stars - a.stars);
+  document.querySelectorAll(".repo-count").forEach(el => { el.textContent = REPOS.length; });
 }
 
 // Helpers
@@ -443,7 +444,7 @@ function renderHomePicks() {
   }
   const pickNotes = {
     "grill-me": ["Interrogate the plan before code exists.", "Curator note: featured because planning questions belong before implementation."],
-    "hyperframes": ["Turn HTML into video with real timing control.", "Curator note: chosen by trashgod to replace huashu-motion in Picks."],
+    "hyperframes": ["Turn HTML into video with real timing control.", "Curator note: strong pick when you want code-driven video timing without a heavy timeline editor."],
     "find-skills": ["Find the next useful skill without digging blindly.", "Curator note: featured as the discovery entry point for this catalog."]
   };
   const pickIcons = {
@@ -1286,6 +1287,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
   localStorage.setItem("trashskill-theme", theme);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#fafafa" : "#09090b");
   const btn = document.getElementById("theme-toggle");
   if (btn) btn.textContent = theme === "light" ? "Dark" : "Light";
 }
