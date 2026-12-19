@@ -74,14 +74,14 @@
         <button type="button" data-home-query="Design">Design</button>
       </div>
       <div class="ed-cta-row">
-        <button type="button" class="btn-primary ed-btn" data-go-skills="true">Browse 92 entries →</button>
+        <button type="button" class="btn-primary ed-btn" data-go-skills="true">Browse <span id="home-cta-count">92</span> entries →</button>
         <button type="button" class="btn-ghost ed-btn" id="home-about-btn">About the creator</button>
       </div>
-      <p class="home-stat-line"><strong>92</strong> entries <span>/</span> <strong>22</strong> repos <span>/</span> <strong>8</strong> categories</p>
+      <p class="home-stat-line"><strong id="home-line-entries">92</strong> entries <span>/</span> <strong id="home-line-repos">22</strong> repos <span>/</span> <strong id="home-line-categories">8</strong> categories</p>
       </div>
       <div class="mascot-panel" aria-hidden="true">
         <svg class="pixel-mascot" viewBox="0 0 160 160" shape-rendering="crispEdges" role="img" aria-label="">
-          <rect x="104" y="86" width="16" height="16" fill="#45e199"/><rect x="120" y="78" width="16" height="16" fill="#fafafa"/><rect x="128" y="62" width="16" height="16" fill="#45e199"/><rect x="120" y="46" width="16" height="16" fill="#fafafa"/>
+          <rect x="8" y="96" width="16" height="16" fill="#a1a1aa"/><rect x="16" y="80" width="16" height="16" fill="#09090b"/><rect x="24" y="64" width="16" height="16" fill="#a1a1aa"/><rect x="32" y="48" width="16" height="16" fill="#09090b"/><rect x="104" y="86" width="16" height="16" fill="#45e199"/><rect x="120" y="78" width="16" height="16" fill="#fafafa"/><rect x="128" y="62" width="16" height="16" fill="#45e199"/><rect x="120" y="46" width="16" height="16" fill="#fafafa"/>
           <rect x="40" y="24" width="16" height="16" fill="#27272f"/><rect x="88" y="24" width="16" height="16" fill="#27272f"/>
           <rect x="32" y="40" width="80" height="16" fill="#a1a1aa"/><rect x="32" y="56" width="80" height="24" fill="#fafafa"/>
           <rect x="40" y="56" width="64" height="16" fill="#09090b"/><rect x="48" y="60" width="8" height="8" fill="#45e199"/><rect x="88" y="60" width="8" height="8" fill="#45e199"/>
@@ -206,6 +206,13 @@
       <strong>Filters</strong>
       <button type="button" class="btn-ghost" id="filter-sheet-reset">Reset</button>
       <button type="button" class="btn-primary" id="filter-sheet-apply">Apply</button>
+    </div>
+    <div class="sidebar-install-mode" aria-label="Install command mode">
+      <span class="type-filter-label">Install mode</span>
+      <div class="seg-switch" role="group" aria-label="Install command mode">
+        <button type="button" class="seg-btn active" data-cli-mode="npx">npx skills</button>
+        <button type="button" class="seg-btn" data-cli-mode="git">git clone</button>
+      </div>
     </div>
     <div class="tabs-row">
       <div class="tab-list" role="tablist" aria-label="Leaderboard tab filter">
@@ -379,8 +386,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>TrashSkill is a catalog curated by <strong>trashgod</strong>. All skills remain the property of their respective repo owners.</span>
-      <span style="font-family:var(--font-mono)">92 entries · 22 repos · 8 categories</span>
+      <span>Built by <strong>trashgod</strong>. No garbage. Just good tools. All skills remain the property of their respective repo owners.</span>
+      <span style="font-family:var(--font-mono)"><span id="footer-counts">92 entries · 22 repos · 8 categories</span></span>
     </div>
   </div>
 </footer>

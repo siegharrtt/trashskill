@@ -250,7 +250,16 @@ async function copyText(text, btn, label) {
     ta.select();
     const copied = document.execCommand("copy");
     if (!copied) {
-      showToast("Couldn't copy. Select the command instead.");
+      ta.remove();
+      const code = btn?.closest(".skill-card-cmd, .modal, .cli-bar")?.querySelector("code") || document.getElementById("modal-cmd-code");
+      if (code) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      showToast("Couldn't copy. Command selected instead.");
       return;
     }
     ta.remove();
@@ -400,7 +409,7 @@ function updateHeroCli() {
 document.querySelectorAll("[data-cli-mode]").forEach(btn => {
   btn.addEventListener("click", () => {
     state.cliMode = btn.dataset.cliMode;
-    document.querySelectorAll("[data-cli-mode]").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("[data-cli-mode]").forEach(b => b.classList.toggle("active", b.dataset.cliMode === btn.dataset.cliMode));
     updateHeroCli();
     renderSkills();
   });
@@ -425,9 +434,9 @@ function renderHomePicks() {
     }).slice(0, 3);
   }
   const pickNotes = {
-    "grill-me": ["Interrogate the plan before code exists.", "It forces weak assumptions into the open while changing direction is still cheap."],
-    "hyperframes": ["Turn HTML into video with real timing control.", "It fits a code-first workflow and gives motion work a proper render path."],
-    "find-skills": ["Find the next useful skill without digging blindly.", "It is the entry point for expanding an agent toolkit from verified sources."]
+    "grill-me": ["Interrogate the plan before code exists.", "Curator note: featured because planning questions belong before implementation."],
+    "hyperframes": ["Turn HTML into video with real timing control.", "Curator note: chosen by trashgod to replace huashu-motion in Picks."],
+    "find-skills": ["Find the next useful skill without digging blindly.", "Curator note: featured as the discovery entry point for this catalog."]
   };
   const pickIcons = {
     "grill-me": '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="4" width="24" height="15" rx="3"/><path d="M10 19l-2 7 10-7"/><rect x="24" y="13" width="21" height="13" rx="3"/><path d="M38 26l2 5-9-5"/></svg>',
@@ -708,7 +717,13 @@ function toggleBookmark(key) {
 function setBackgroundInert(inert) {
   document.querySelectorAll("header.navbar, main, footer").forEach(el => { el.inert = inert; });
 }
+function rememberRecentSkill(key) {
+  const recent = JSON.parse(localStorage.getItem("trashskill-recent") || "[]").filter(k => k !== key);
+  recent.unshift(key);
+  localStorage.setItem("trashskill-recent", JSON.stringify(recent.slice(0, 5)));
+}
 function openSkillModal(key) {
+  rememberRecentSkill(key);
   const s = SKILLS.find(x => skillKey(x) === key);
   if (!s) return;
   const modal = document.getElementById("skill-modal");
@@ -1154,6 +1169,11 @@ fetch("data/skills.json")
     const hs = document.getElementById("home-stat-skills"); if (hs) hs.textContent = SKILLS.length;
     document.getElementById("stat-repos").textContent = countUniqueRepos(SKILLS);
     const hr = document.getElementById("home-stat-repos"); if (hr) hr.textContent = countUniqueRepos(SKILLS);
+    const categoryCount = new Set(SKILLS.map(s => s.category)).size;
+    ["home-cta-count", "home-line-entries"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = SKILLS.length; });
+    const lineRepos = document.getElementById("home-line-repos"); if (lineRepos) lineRepos.textContent = countUniqueRepos(SKILLS);
+    const lineCats = document.getElementById("home-line-categories"); if (lineCats) lineCats.textContent = categoryCount;
+    const footerCounts = document.getElementById("footer-counts"); if (footerCounts) footerCounts.textContent = `${SKILLS.length} entries · ${countUniqueRepos(SKILLS)} repos · ${categoryCount} categories`;
     Object.keys(TYPE_LABELS).forEach(type => {
       const el = document.getElementById(`home-type-${type}`);
       if (el) el.textContent = SKILLS.filter(s => s.type === type).length;
@@ -1223,7 +1243,7 @@ function applyTheme(theme) {
   const btn = document.getElementById("theme-toggle");
   if (btn) btn.textContent = theme === "light" ? "Dark" : "Light";
 }
-applyTheme(localStorage.getItem("trashskill-theme") || "dark");
+applyTheme(localStorage.getItem("trashskill-theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
 document.getElementById("theme-toggle").addEventListener("click", () => {
   applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 });
@@ -1246,7 +1266,10 @@ function renderPalette() {
   const packs = CURATED_PACKS.filter(p => !q || p.name.toLowerCase().includes(q)).slice(0, 3)
     .map(p => ({ label: p.name, hint: "Pack", run: () => setView("packs") }));
   const actions = paletteActions().filter(a => !q || a.label.toLowerCase().includes(q));
-  paletteItems = [...actions, ...skills, ...packs];
+  const recentKeys = q ? [] : JSON.parse(localStorage.getItem("trashskill-recent") || "[]");
+  const recent = recentKeys.map(key => SKILLS.find(s => skillKey(s) === key)).filter(Boolean)
+    .map(s => ({ label: s.name, hint: "Recent", run: () => { setView("skills"); openSkillModal(skillKey(s)); } }));
+  paletteItems = [...recent, ...actions, ...skills, ...packs];
   paletteIndex = Math.min(paletteIndex, Math.max(0, paletteItems.length - 1));
   document.getElementById("palette-results").innerHTML = paletteItems.length
     ? paletteItems.map((item, i) => `<button type="button" role="option" aria-selected="${i === paletteIndex}" class="palette-item${i === paletteIndex ? " active" : ""}" data-palette-index="${i}"><span>${esc(item.label)}</span><small>${esc(item.hint)}</small></button>`).join("")
