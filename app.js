@@ -31,6 +31,9 @@ const TYPE_LABELS = {
   "skill-collection": "Skill Collection"
 };
 function typeLabel(type) { return TYPE_LABELS[type] || "Agent Skill"; }
+function bookmarkIcon(saved) {
+  return `<svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
+}
 function typeBadge(s) {
   const type = TYPE_LABELS[s.type] ? s.type : "agent-skill";
   return `<span class="type-badge type-${type}">${esc(typeLabel(type))}</span>`;
@@ -245,10 +248,14 @@ async function copyText(text, btn, label) {
     ta.value = text;
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand("copy");
+    const copied = document.execCommand("copy");
+    if (!copied) {
+      showToast("Couldn't copy. Select the command instead.");
+      return;
+    }
     ta.remove();
   }
-  showToast(label || "Command copied");
+  showToast(label ? `${label}. Good stuff secured.` : "Command copied. Good stuff secured.");
   if (btn) {
     if (!btn.dataset.copyLabel) btn.dataset.copyLabel = btn.innerHTML;
     btn.classList.add("done");
@@ -262,11 +269,11 @@ async function copyText(text, btn, label) {
 }
 
 // Navigation + hash routing (#skills, #packs, #topics, #creators, #audits, #docs)
-const VIEWS = ["home", "skills", "packs", "topics", "creators", "audits", "docs"];
+const VIEWS = ["home", "skills", "packs", "topics", "creators", "audits", "docs", "notfound"];
 function parseHashState() {
   const raw = window.location.hash.replace(/^#/, "");
   const [viewPart, queryPart = ""] = raw.split("?");
-  const view = !viewPart ? "home" : (VIEWS.includes(viewPart.toLowerCase()) ? viewPart.toLowerCase() : "skills");
+  const view = !viewPart ? "home" : (VIEWS.includes(viewPart.toLowerCase()) && viewPart.toLowerCase() !== "notfound" ? viewPart.toLowerCase() : "notfound");
   return { view, params: new URLSearchParams(queryPart) };
 }
 function viewFromHash() {
@@ -291,6 +298,7 @@ function syncUrlState(mode = "replace") {
   let target;
   if (state.view === "home") target = window.location.pathname + window.location.search;
   else if (state.view === "skills") target = buildSkillsHash();
+  else if (state.view === "notfound") target = window.location.hash || "#notfound";
   else target = `#${state.view}`;
   const current = window.location.pathname + window.location.search + window.location.hash;
   const targetFull = target.startsWith("#") ? window.location.pathname + window.location.search + target : target;
@@ -348,7 +356,7 @@ function restoreFromUrl() {
   }
 }
 function setView(viewName, options = {}) {
-  if (!VIEWS.includes(viewName)) viewName = "skills";
+  if (!VIEWS.includes(viewName)) viewName = "notfound";
   state.view = viewName;
   if (syncHistory && !options.fromHash) syncUrlState(options.replaceHash ? "replace" : "push");
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
@@ -416,21 +424,32 @@ function renderHomePicks() {
       return true;
     }).slice(0, 3);
   }
-  container.innerHTML = picks.map((s, idx) => `
-    <div class="top3-row">
-      <span class="top3-rank">${String(idx + 1).padStart(2, "0")}</span>
-      <div class="top3-main">
-        <button type="button" class="top3-name" data-home-pick="${esc(skillKey(s))}">${esc(s.name)}</button>
-        <div class="top3-meta">${esc(s.repo)} · ${esc(s.license)}</div>
-        <div class="top3-type">${typeBadge(s)}</div>
-      </div>
-      <span class="top3-stars">★ ${fmtStars(s.stars)}</span>
-    </div>`).join("");
+  const pickNotes = {
+    "grill-me": ["Interrogate the plan before code exists.", "It forces weak assumptions into the open while changing direction is still cheap."],
+    "hyperframes": ["Turn HTML into video with real timing control.", "It fits a code-first workflow and gives motion work a proper render path."],
+    "find-skills": ["Find the next useful skill without digging blindly.", "It is the entry point for expanding an agent toolkit from verified sources."]
+  };
+  const pickIcons = {
+    "grill-me": '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="4" width="24" height="15" rx="3"/><path d="M10 19l-2 7 10-7"/><rect x="24" y="13" width="21" height="13" rx="3"/><path d="M38 26l2 5-9-5"/></svg>',
+    "hyperframes": '<svg viewBox="0 0 48 32" aria-hidden="true"><rect x="3" y="5" width="42" height="22" rx="3"/><path d="M12 5v22M24 5v22M36 5v22M3 12h42M3 20h42"/></svg>',
+    "find-skills": '<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M4 8h16l4 5h20v15H4z"/><circle cx="32" cy="19" r="6"/><path d="M37 24l6 6"/></svg>'
+  };
+  container.innerHTML = picks.map((s, idx) => {
+    const note = pickNotes[s.name] || [s.desc, "Selected for the curated directory."];
+    return `
+    <article class="pick-card">
+      <div class="pick-art">${pickIcons[s.name] || pickIcons["find-skills"]}<span>${String(idx + 1).padStart(2, "0")}</span></div>
+      <button type="button" class="top3-name" data-home-pick="${esc(skillKey(s))}">${esc(s.name)}</button>
+      <p class="pick-benefit">${esc(note[0])}</p>
+      <p class="pick-reason">${esc(note[1])}</p>
+      <div class="top3-meta">${esc(s.repo)} · ${esc(s.license)} · ★ ${fmtStars(s.stars)}</div>
+      <div class="top3-type">${typeBadge(s)}</div>
+    </article>`;
+  }).join("");
   container.querySelectorAll("[data-home-pick]").forEach(b => {
     b.addEventListener("click", () => openSkillModal(b.dataset.homePick));
   });
 }
-
 function renderMarquee() {
   const doubled = [...AGENTS, ...AGENTS];
   document.getElementById("agent-marquee").innerHTML = doubled.map(name =>
@@ -543,6 +562,24 @@ function renderSkills() {
   if (resetAllBtn) {
     resetAllBtn.hidden = !(state.query.trim() || state.category !== "All" || state.tab !== "all" || state.type !== "All");
   }
+  const activeFilters = [];
+  if (state.query.trim()) activeFilters.push({ key: "query", label: `"${state.query.trim()}"` });
+  if (state.category !== "All") activeFilters.push({ key: "category", label: catLabel(state.category) });
+  if (state.type !== "All") activeFilters.push({ key: "type", label: typeLabel(state.type) });
+  if (state.tab !== "all") activeFilters.push({ key: "tab", label: state.tab === "popular" ? "From ≥1k★ repos" : "Favorites" });
+  const activeChips = document.getElementById("active-filter-chips");
+  if (activeChips) {
+    activeChips.innerHTML = activeFilters.map(f => `<button type="button" class="active-filter-chip" data-remove-filter="${f.key}">${esc(f.label)} ×</button>`).join("");
+    activeChips.querySelectorAll("[data-remove-filter]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.removeFilter === "query") { state.query = ""; document.getElementById("search-input").value = ""; syncSearchChrome(); }
+      if (b.dataset.removeFilter === "category") state.category = "All";
+      if (b.dataset.removeFilter === "type") state.type = "All";
+      if (b.dataset.removeFilter === "tab") state.tab = "all";
+      renderCategories(); renderSkills();
+    }));
+  }
+  const filterCount = document.getElementById("filters-active-count");
+  if (filterCount) filterCount.textContent = activeFilters.length;
   if (state.view === "skills") syncUrlState("replace");
 
   const container = document.getElementById("skills-container");
@@ -590,7 +627,7 @@ function renderSkills() {
                   <td class="num"><span class="mono-val">★ ${fmtStars(s.stars)}</span></td>
                   <td class="actions-cell">
                     <button type="button" class="icon-btn" title="${copyInstallLabel(s, state.cliMode)} command" aria-label="${copyInstallLabel(s, state.cliMode)} command for ${esc(s.name)}" data-copy-key="${esc(key)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-                    <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" title="${saved ? "Remove from favorites" : "Save to favorites"}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${saved ? "★" : "☆"}</button>
+                    <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" title="${saved ? "Remove from favorites" : "Save to favorites"}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${bookmarkIcon(saved)}</button>
                   </td>
                 </tr>`;
             }).join("")}
@@ -608,12 +645,15 @@ function renderSkills() {
           return `
             <article class="skill-card" style="--cat:${color}">
               <div class="skill-card-top">
-                <div>
-                  <span style="font-family:var(--font-mono);font-size:11px;color:${idx < 3 ? "var(--amber)" : "var(--muted)"}">#${idx + 1}</span>
+                <div class="skill-card-identity">
+                  <span class="repo-monogram" aria-hidden="true">${esc(s.owner.slice(0, 2).toUpperCase())}</span>
+                  <div>
+                  <span style="font-family:var(--font-mono);font-size:12px;color:${idx < 3 ? "var(--amber)" : "var(--muted)"}">#${idx + 1}</span>
                   <h3><button type="button" class="skill-title-btn" data-open-key="${esc(key)}">${esc(s.name)}</button></h3>
                   <div class="skill-card-repo">${esc(s.repo)}</div>
+                  </div>
                 </div>
-                <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${saved ? "★" : "☆"}</button>
+                <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${bookmarkIcon(saved)}</button>
               </div>
               <p>${esc(s.desc)}</p>
               <div class="skill-card-meta">
@@ -1049,6 +1089,15 @@ document.querySelectorAll("[data-type]").forEach(b => {
 });
 document.getElementById("reset-filters-btn").addEventListener("click", () => resetFilters());
 document.getElementById("reset-all-filters-btn").addEventListener("click", () => resetFilters());
+function setFilterSheet(open) {
+  document.body.classList.toggle("filters-open", open);
+  document.getElementById("filter-sheet-backdrop").hidden = !open;
+  document.getElementById("filter-sheet-bar").hidden = !open;
+}
+document.getElementById("filters-open-btn").addEventListener("click", () => setFilterSheet(true));
+document.getElementById("filter-sheet-apply").addEventListener("click", () => setFilterSheet(false));
+document.getElementById("filter-sheet-backdrop").addEventListener("click", () => setFilterSheet(false));
+document.getElementById("filter-sheet-reset").addEventListener("click", () => resetFilters());
 
 // Keyboard shortcuts (/ for search, Esc to close modal)
 document.addEventListener("keydown", e => {
@@ -1140,6 +1189,21 @@ if (homePicksLeaderboardBtn) {
     setView("skills");
   });
 }
+const homeSearchForm = document.getElementById("home-search-form");
+if (homeSearchForm) {
+  homeSearchForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = document.getElementById("home-search-input").value.trim();
+    resetFilters({ query: q });
+    setView("skills");
+  });
+}
+document.querySelectorAll("[data-home-query]").forEach(b => {
+  b.addEventListener("click", () => {
+    resetFilters({ query: b.dataset.homeQuery });
+    setView("skills");
+  });
+});
 const homeAboutBtn = document.getElementById("home-about-btn");
 if (homeAboutBtn) {
   homeAboutBtn.addEventListener("click", () => {
@@ -1148,8 +1212,78 @@ if (homeAboutBtn) {
   });
 }
 const homeCliCopy = document.getElementById("home-cli-copy");
-if (homeCliCopy) {
-  homeCliCopy.addEventListener("click", () => {
-    copyText("npx skills add anthropics/skills", homeCliCopy, "CLI command copied");
-  });
+if (homeCliCopy) homeCliCopy.addEventListener("click", () => copyText("npx skills add anthropics/skills", homeCliCopy, "CLI command copied"));
+
+
+// Redesign P2: theme and command palette
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  localStorage.setItem("trashskill-theme", theme);
+  const btn = document.getElementById("theme-toggle");
+  if (btn) btn.textContent = theme === "light" ? "Dark" : "Light";
 }
+applyTheme(localStorage.getItem("trashskill-theme") || "dark");
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+});
+
+let paletteReturnFocus = null;
+let paletteIndex = 0;
+let paletteItems = [];
+function paletteActions() {
+  return [
+    { label: "Favorites", hint: "Quick action", run: () => { resetFilters({ tab: "saved" }); setView("skills"); } },
+    { label: "Browse packs", hint: "Quick action", run: () => setView("packs") },
+    { label: "Reset filters", hint: "Quick action", run: () => { resetFilters(); setView("skills"); } },
+    { label: "Switch theme", hint: "Quick action", run: () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light") }
+  ];
+}
+function renderPalette() {
+  const q = document.getElementById("palette-input").value.trim().toLowerCase();
+  const skills = SKILLS.filter(s => !q || `${s.name} ${s.repo} ${s.desc}`.toLowerCase().includes(q)).slice(0, 8)
+    .map(s => ({ label: s.name, hint: s.repo, run: () => { setView("skills"); openSkillModal(skillKey(s)); } }));
+  const packs = CURATED_PACKS.filter(p => !q || p.name.toLowerCase().includes(q)).slice(0, 3)
+    .map(p => ({ label: p.name, hint: "Pack", run: () => setView("packs") }));
+  const actions = paletteActions().filter(a => !q || a.label.toLowerCase().includes(q));
+  paletteItems = [...actions, ...skills, ...packs];
+  paletteIndex = Math.min(paletteIndex, Math.max(0, paletteItems.length - 1));
+  document.getElementById("palette-results").innerHTML = paletteItems.length
+    ? paletteItems.map((item, i) => `<button type="button" role="option" aria-selected="${i === paletteIndex}" class="palette-item${i === paletteIndex ? " active" : ""}" data-palette-index="${i}"><span>${esc(item.label)}</span><small>${esc(item.hint)}</small></button>`).join("")
+    : '<p class="palette-empty">Nothing but trash here.</p>';
+  document.querySelectorAll("[data-palette-index]").forEach(b => b.addEventListener("click", () => runPaletteItem(Number(b.dataset.paletteIndex))));
+}
+function openPalette() {
+  paletteReturnFocus = document.activeElement;
+  paletteIndex = 0;
+  document.getElementById("command-palette").hidden = false;
+  document.getElementById("palette-input").value = "";
+  renderPalette();
+  document.getElementById("palette-input").focus();
+}
+function closePalette() {
+  document.getElementById("command-palette").hidden = true;
+  if (paletteReturnFocus && document.contains(paletteReturnFocus)) paletteReturnFocus.focus();
+}
+function runPaletteItem(index) {
+  const item = paletteItems[index];
+  if (!item) return;
+  closePalette();
+  item.run();
+}
+document.getElementById("palette-input").addEventListener("input", () => { paletteIndex = 0; renderPalette(); });
+document.getElementById("palette-input").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { e.preventDefault(); paletteIndex = Math.min(paletteIndex + 1, paletteItems.length - 1); renderPalette(); }
+  if (e.key === "ArrowUp") { e.preventDefault(); paletteIndex = Math.max(paletteIndex - 1, 0); renderPalette(); }
+  if (e.key === "Enter") { e.preventDefault(); runPaletteItem(paletteIndex); }
+  if (e.key === "Escape") { e.preventDefault(); closePalette(); }
+});
+document.getElementById("command-palette").addEventListener("click", e => {
+  if (e.target.id === "command-palette") closePalette();
+});
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    document.getElementById("command-palette").hidden ? openPalette() : closePalette();
+  }
+});

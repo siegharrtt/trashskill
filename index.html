@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%233ddc97'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%2304110b'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,6 +39,7 @@
       <button type="button" class="nav-btn" data-nav="audits">Audits</button>
       <button type="button" class="nav-btn" data-nav="docs">Docs</button>
     </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme">Theme</button>
     <button type="button" class="nav-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
@@ -56,25 +57,39 @@
   <section id="view-home" class="view active" aria-label="Home">
     <header class="ed-hero">
       <div class="ed-hero-main">
-      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>curated by trashgod</div>
-      <h1 class="ed-h1">Curated skills, workflows &amp; tools for <em>AI Agents</em> &amp; <em>Builders</em>.</h1>
-      <p class="ed-lead">I'm <strong>trashgod</strong>. TrashSkill is my personal directory of agent skills, CLI tools, workflows, and skill collections pulled from real GitHub repositories I've actually tested, with clear licenses, source transparency, and copy-ready commands.</p>
-      <div class="scope-row">
-        <span class="scope-pill">Video &amp; Shorts</span>
-        <span class="scope-pill">3D &amp; Blender</span>
-        <span class="scope-pill">Design &amp; UI</span>
-        <span class="scope-pill">AI Agents</span>
-        <span class="scope-pill">Security</span>
-        <span class="scope-pill highlight">Open Source · Free</span>
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Handpicked by trashgod</div>
+      <h1 class="ed-h1">Find the good stuff.<br><em>Skip the trash.</em></h1>
+      <p class="ed-lead">Handpicked AI skills and CLI tools, with source links and install instructions.</p>
+      <form class="home-search" id="home-search-form" role="search">
+        <label class="sr-only" for="home-search-input">Search skills, tools, repositories</label>
+        <input id="home-search-input" type="search" placeholder="Search skills, tools, repositories…" autocomplete="off">
+        <kbd>⌘K</kbd>
+        <button type="submit">Search</button>
+      </form>
+      <div class="home-try-row" aria-label="Example searches">
+        <span>Try:</span>
+        <button type="button" data-home-query="HyperFrames">HyperFrames</button>
+        <button type="button" data-home-query="Blender">Blender</button>
+        <button type="button" data-home-query="React">React</button>
+        <button type="button" data-home-query="Design">Design</button>
       </div>
       <div class="ed-cta-row">
-        <button type="button" class="btn-primary ed-btn" data-go-skills="true">Explore 92 skills →</button>
+        <button type="button" class="btn-primary ed-btn" data-go-skills="true">Browse 92 entries →</button>
         <button type="button" class="btn-ghost ed-btn" id="home-about-btn">About the creator</button>
       </div>
-      <div class="ed-cli-mini">
-        <code><span class="cli-prompt">$</span>npx skills add anthropics/skills</code>
-        <button type="button" class="copy-pill" id="home-cli-copy">Copy</button>
+      <p class="home-stat-line"><strong>92</strong> entries <span>/</span> <strong>22</strong> repos <span>/</span> <strong>8</strong> categories</p>
       </div>
+      <div class="mascot-panel" aria-hidden="true">
+        <svg class="pixel-mascot" viewBox="0 0 160 160" shape-rendering="crispEdges" role="img" aria-label="">
+          <rect x="104" y="86" width="16" height="16" fill="#45e199"/><rect x="120" y="78" width="16" height="16" fill="#fafafa"/><rect x="128" y="62" width="16" height="16" fill="#45e199"/><rect x="120" y="46" width="16" height="16" fill="#fafafa"/>
+          <rect x="40" y="24" width="16" height="16" fill="#27272f"/><rect x="88" y="24" width="16" height="16" fill="#27272f"/>
+          <rect x="32" y="40" width="80" height="16" fill="#a1a1aa"/><rect x="32" y="56" width="80" height="24" fill="#fafafa"/>
+          <rect x="40" y="56" width="64" height="16" fill="#09090b"/><rect x="48" y="60" width="8" height="8" fill="#45e199"/><rect x="88" y="60" width="8" height="8" fill="#45e199"/>
+          <rect x="64" y="72" width="16" height="8" fill="#09090b"/><rect x="56" y="80" width="32" height="16" fill="#a1a1aa"/>
+          <rect x="88" y="88" width="32" height="40" fill="#fafafa"/><rect x="96" y="96" width="16" height="4" fill="#09090b"/><rect x="96" y="106" width="16" height="4" fill="#45e199"/><rect x="96" y="116" width="10" height="4" fill="#09090b"/>
+          <rect x="24" y="104" width="72" height="12" fill="#45e199"/><rect x="32" y="116" width="56" height="36" fill="#17171c"/><rect x="44" y="124" width="8" height="20" fill="#27272f"/><rect x="60" y="124" width="8" height="20" fill="#27272f"/><rect x="76" y="124" width="8" height="20" fill="#27272f"/>
+        </svg>
+        <div class="mascot-caption">SKILL.md rescued</div>
       </div>
       <aside class="top3-card" aria-label="Trashgod's Picks">
         <h2>Trashgod's Picks</h2>
@@ -128,6 +143,8 @@
       <p>Search, filter by topic and type, and copy verified install commands for <strong id="stat-skills">92</strong> curated entries across <strong id="stat-repos">22</strong> repositories. Only verified SKILL.md entries use npx skills add.</p>
     </div>
 
+    <details class="install-guide">
+      <summary>Install guide and compatible agents</summary>
     <div class="ecosystem-strip">
       <div class="panel-box">
         <div class="panel-head">
@@ -154,6 +171,7 @@
         <p class="agent-note">Copy the <code>SKILL.md</code> or clone the repo into your agent's skill folder.</p>
       </div>
     </div>
+    </details>
 
     <div class="section-head">
       <h2 class="section-title">Skill Leaderboard</h2>
@@ -175,12 +193,20 @@
         <option value="name">Name A–Z</option>
         <option value="category">Category</option>
       </select>
+      <button type="button" class="btn-ghost filters-open-btn" id="filters-open-btn">Filters <span id="filters-active-count">0</span></button>
       <div class="view-toggle" role="group" aria-label="View mode">
         <button type="button" class="view-btn active" data-layout="table">Table</button>
         <button type="button" class="view-btn" data-layout="card">Cards</button>
       </div>
     </div>
 
+    <div class="active-filter-chips" id="active-filter-chips" aria-label="Active filters"></div>
+    <div class="filter-sheet-backdrop" id="filter-sheet-backdrop" hidden></div>
+    <div class="filter-sheet-bar" id="filter-sheet-bar" hidden>
+      <strong>Filters</strong>
+      <button type="button" class="btn-ghost" id="filter-sheet-reset">Reset</button>
+      <button type="button" class="btn-primary" id="filter-sheet-apply">Apply</button>
+    </div>
     <div class="tabs-row">
       <div class="tab-list" role="tablist" aria-label="Leaderboard tab filter">
         <button type="button" class="tab-btn active" data-tab="all" role="tab">All <span class="tab-count" id="tab-all-count">92</span></button>
@@ -202,11 +228,11 @@
       </div>
     </div>
 
-    <div id="skills-container"></div>
+    <div id="skills-container"><p class="loading-state" role="status">Searching the junkyard…</p></div>
     <div id="skills-empty" class="empty-state" hidden>
-      <p><strong>No entries found.</strong></p>
+      <p><strong>Nothing but trash here.</strong></p>
       <p>Try a different search keyword, or reset the category, type, and tab filters.</p>
-      <button type="button" class="btn-primary" id="reset-filters-btn">Show all skills</button>
+      <button type="button" class="btn-primary" id="reset-filters-btn">Reset filters</button>
     </div>
   </section>
 
@@ -296,6 +322,13 @@
         <button type="button" class="docs-nav-btn" data-doc="faq">FAQ</button>
       </aside>
       <div class="docs-content" id="docs-content"></div>
+    </div>
+  </section>
+  <section id="view-notfound" class="view" aria-label="Page not found">
+    <div class="empty-state notfound-state">
+      <p><strong>Looks like this page got trashed.</strong></p>
+      <p>The good stuff is still in the directory.</p>
+      <button type="button" class="btn-primary" data-go-skills="true">Back to the good stuff</button>
     </div>
   </section>
 </main>
@@ -407,6 +440,13 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="palette-backdrop" id="command-palette" hidden>
+  <div class="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="palette-input" type="search" placeholder="Search skills, packs, and actions…" autocomplete="off" aria-label="Command palette search">
+    <div id="palette-results" role="listbox" aria-label="Command palette results"></div>
+    <p class="palette-hint">Arrow keys to choose · Enter to open · Escape to close</p>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
