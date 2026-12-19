@@ -314,6 +314,15 @@ function syncUrlState(mode = "replace") {
   if (current !== targetFull) history[mode === "push" ? "pushState" : "replaceState"](null, "", target);
   lastHandledHash = window.location.hash;
 }
+const SORT_LABELS = { stars: "★ Most repo stars", name: "Name A-Z", category: "Category" };
+function syncSortControl() {
+  const label = document.getElementById("sort-button-label");
+  if (label) label.textContent = SORT_LABELS[state.sort] || SORT_LABELS.stars;
+  document.querySelectorAll("[data-sort-value]").forEach(option => {
+    option.setAttribute("aria-selected", String(option.dataset.sortValue === state.sort));
+    option.classList.toggle("selected", option.dataset.sortValue === state.sort);
+  });
+}
 function applySkillsParams(params) {
   state.query = params.get("q") || "";
   const category = params.get("category") || "All";
@@ -327,8 +336,7 @@ function applySkillsParams(params) {
   state.sort = ["stars", "name", "category"].includes(sort) ? sort : "stars";
   const searchInput = document.getElementById("search-input");
   if (searchInput) searchInput.value = state.query;
-  const sortSelect = document.getElementById("sort-select");
-  if (sortSelect) sortSelect.value = state.sort;
+syncSortControl();
   syncSearchChrome();
 }
 function restoreFromUrl() {
@@ -1078,10 +1086,48 @@ if (searchClearBtn) {
     inp.focus();
   });
 }
-document.getElementById("sort-select").addEventListener("change", e => {
-  state.sort = e.target.value;
+const sortButton = document.getElementById("sort-button");
+const sortMenu = document.getElementById("sort-menu");
+const sortBackdrop = document.getElementById("sort-backdrop");
+function setSortMenu(open, focusSelected = false) {
+  sortMenu.hidden = !open;
+  sortBackdrop.hidden = !open;
+  sortButton.setAttribute("aria-expanded", String(open));
+  if (open && focusSelected) {
+    const selected = sortMenu.querySelector('[aria-selected="true"]') || sortMenu.querySelector("[data-sort-value]");
+    selected?.focus();
+  }
+}
+function chooseSort(value) {
+  state.sort = value;
+  syncSortControl();
+  setSortMenu(false);
   renderSkills();
+  sortButton.focus();
+}
+sortButton.addEventListener("click", () => setSortMenu(sortMenu.hidden, true));
+sortButton.addEventListener("keydown", e => {
+  if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+    e.preventDefault();
+    setSortMenu(true, true);
+  }
 });
+sortBackdrop.addEventListener("click", () => { setSortMenu(false); sortButton.focus(); });
+sortMenu.querySelectorAll("[data-sort-value]").forEach(option => {
+  option.addEventListener("click", () => chooseSort(option.dataset.sortValue));
+  option.addEventListener("keydown", e => {
+    const options = [...sortMenu.querySelectorAll("[data-sort-value]")];
+    const index = options.indexOf(option);
+    if (e.key === "ArrowDown") { e.preventDefault(); options[(index + 1) % options.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); options[(index - 1 + options.length) % options.length].focus(); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); chooseSort(option.dataset.sortValue); }
+    if (e.key === "Escape") { e.preventDefault(); setSortMenu(false); sortButton.focus(); }
+  });
+});
+document.addEventListener("click", e => {
+  if (!sortMenu.hidden && !e.target.closest(".sort-control")) setSortMenu(false);
+});
+syncSortControl();
 document.querySelectorAll(".tab-btn").forEach(b => {
   b.addEventListener("click", () => {
     state.tab = b.dataset.tab;
@@ -1204,7 +1250,7 @@ const homePicksLeaderboardBtn = document.getElementById("home-picks-leaderboard"
 if (homePicksLeaderboardBtn) {
   homePicksLeaderboardBtn.addEventListener("click", () => {
     state.sort = "stars";
-    document.getElementById("sort-select").value = "stars";
+    syncSortControl();
     resetFilters();
     setView("skills");
   });
