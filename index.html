@@ -29,12 +29,12 @@
 
 <header class="navbar">
   <div class="wrap nav-inner">
-    <button type="button" class="brand" data-nav="home" aria-label="TrashSkill Home">
+    <button type="button" class="brand" data-nav="home" aria-label="TrashSkill Home" data-i18n-aria="brandHome">
       <span class="brand-mark">T</span>
       <span class="brand-slash">/</span>
       <span>TrashSkill</span>
     </button>
-    <nav class="nav-links" aria-label="Main navigation">
+    <nav class="nav-links" aria-label="Main navigation" data-i18n-aria="mainNav">
       <button type="button" class="nav-btn" data-nav="skills" data-i18n="navSkills">Skills</button>
       <button type="button" class="nav-btn" data-nav="packs" data-i18n="navPacks">Packs</button>
       <button type="button" class="nav-btn" data-nav="topics" data-i18n="navTopics">Topics</button>
@@ -43,15 +43,15 @@
       <button type="button" class="nav-btn" data-nav="docs" data-i18n="navDocs">Docs</button>
     </nav>
     <div class="nav-utils">
-      <div class="lang-toggle" role="group" aria-label="Language">
+      <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria="language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="id" aria-pressed="false">ID</button>
       </div>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme"></button>
-      <button type="button" class="nav-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      <button type="button" class="nav-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav" data-i18n="menu">Menu</button>
     </div>
   </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-i18n-aria="mobileNav">
     <button type="button" class="nav-btn" data-nav="skills" data-i18n="navSkills">Skills</button>
     <button type="button" class="nav-btn" data-nav="packs" data-i18n="navPacks">Packs</button>
     <button type="button" class="nav-btn" data-nav="topics" data-i18n="navTopics">Topics</button>
@@ -63,30 +63,30 @@
 
 <main class="wrap">
   <!-- VIEW 0: HOME (Clean URL "/", Stealth Terminal Editorial Intro) -->
-  <section id="view-home" class="view active" aria-label="Home">
+  <section id="view-home" class="view active" aria-label="Home" data-i18n-aria="home">
     <header class="ed-hero">
       <div class="ed-hero-main">
-      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Handpicked by trashgod</div>
-      <h1 class="ed-h1">Find the good stuff.<br><em>Skip the trash.</em></h1>
-      <p class="ed-lead">Handpicked AI skills and CLI tools, with source links and install instructions.</p>
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span><span data-i18n="handpicked">Handpicked by trashgod</span></div>
+      <h1 class="ed-h1" data-i18n-html="heroTitle">Find the good stuff.<br><em>Skip the trash.</em></h1>
+      <p class="ed-lead" data-i18n="heroLead">Handpicked AI skills and CLI tools, with source links and install instructions.</p>
       <form class="home-search" id="home-search-form" role="search">
-        <label class="sr-only" for="home-search-input">Search skills, tools, repositories</label>
+        <label class="sr-only" for="home-search-input" data-i18n="homeSearchLabel">Search skills, tools, repositories</label>
         <input id="home-search-input" type="search" placeholder="Search skills, tools, repositories…" autocomplete="off">
         <kbd>⌘K</kbd>
-        <button type="submit">Search</button>
+        <button type="submit" data-i18n="search">Search</button>
       </form>
-      <div class="home-try-row" aria-label="Example searches">
-        <span>Try:</span>
+      <div class="home-try-row" aria-label="Example searches" data-i18n-aria="exampleSearches">
+        <span data-i18n="try">Try:</span>
         <button type="button" data-home-query="HyperFrames">HyperFrames</button>
         <button type="button" data-home-query="Blender">Blender</button>
         <button type="button" data-home-query="React">React</button>
         <button type="button" data-home-query="Design">Design</button>
       </div>
       <div class="ed-cta-row">
-        <button type="button" class="btn-primary ed-btn" data-go-skills="true">Browse <span id="home-cta-count">92</span> entries →</button>
-        <button type="button" class="btn-ghost ed-btn" id="home-about-btn">About the creator</button>
+        <button type="button" class="btn-primary ed-btn" data-go-skills="true" id="home-browse-btn">Browse 92 entries →</button>
+        <button type="button" class="btn-ghost ed-btn" id="home-about-btn" data-i18n="aboutCreator">About the creator</button>
       </div>
-      <p class="home-stat-line"><strong id="home-line-entries">92</strong> entries <span>/</span> <strong id="home-line-repos">22</strong> repos <span>/</span> <strong id="home-line-categories">8</strong> categories</p>
+      <p class="home-stat-line" id="home-stat-line"></p>
       </div>
       <div class="mascot-panel" aria-hidden="true">
         <svg class="pixel-mascot" viewBox="0 0 160 160" shape-rendering="crispEdges" role="img" aria-label="">
@@ -98,47 +98,47 @@
           <rect x="88" y="88" width="32" height="40" fill="#fafafa"/><rect x="96" y="96" width="16" height="4" fill="#09090b"/><rect x="96" y="106" width="16" height="4" fill="#45e199"/><rect x="96" y="116" width="10" height="4" fill="#09090b"/>
           <rect x="24" y="104" width="72" height="12" fill="#45e199"/><rect x="32" y="116" width="56" height="36" fill="#17171c"/><rect x="44" y="124" width="8" height="20" fill="#27272f"/><rect x="60" y="124" width="8" height="20" fill="#27272f"/><rect x="76" y="124" width="8" height="20" fill="#27272f"/>
         </svg>
-        <div class="mascot-caption">SKILL.md rescued</div>
+        <div class="mascot-caption" data-i18n="mascotCaption">SKILL.md rescued</div>
       </div>
-      <aside class="top3-card" aria-label="Trashgod's Picks">
-        <h2>Trashgod's Picks</h2>
+      <aside class="top3-card" aria-label="Trashgod's Picks" data-i18n-aria="picks">
+        <h2 data-i18n="picks">Trashgod's Picks</h2>
         <div id="home-picks-list"></div>
-        <div class="top3-foot"><button type="button" id="home-picks-leaderboard">View full star leaderboard →</button></div>
+        <div class="top3-foot"><button type="button" id="home-picks-leaderboard" data-i18n="fullLeaderboard">View full star leaderboard →</button></div>
       </aside>
     </header>
 
-    <section class="ed-stats-grid" aria-label="TrashSkill numbers">
-      <div class="ed-stat-cell"><small>Curated Entries</small><strong id="home-stat-skills">92</strong></div>
-      <div class="ed-stat-cell"><small>Source Repos</small><strong id="home-stat-repos">22</strong></div>
-      <div class="ed-stat-cell"><small>Clear Licenses</small><strong>100%</strong></div>
-      <div class="ed-stat-cell"><small>Categories</small><strong>8</strong></div>
+    <section class="ed-stats-grid" aria-label="TrashSkill numbers" data-i18n-aria="siteNumbers">
+      <div class="ed-stat-cell"><small data-i18n="curatedEntries">Curated Entries</small><strong id="home-stat-skills">92</strong></div>
+      <div class="ed-stat-cell"><small data-i18n="sourceRepos">Source Repos</small><strong id="home-stat-repos">22</strong></div>
+      <div class="ed-stat-cell"><small data-i18n="clearLicenses">Clear Licenses</small><strong>100%</strong></div>
+      <div class="ed-stat-cell"><small data-i18n="categories">Categories</small><strong>8</strong></div>
     </section>
 
-    <section class="type-legend" aria-label="Catalog entry types">
-      <div class="type-legend-item"><span class="type-badge type-agent-skill">Agent Skill</span><strong id="home-type-agent-skill">89</strong><p>Verified SKILL.md entries installed with npx skills add or git clone.</p></div>
-      <div class="type-legend-item"><span class="type-badge type-cli-tool">CLI Tool</span><strong id="home-type-cli-tool">2</strong><p>Standalone command-line tools installed with their native command, such as pip.</p></div>
-      <div class="type-legend-item"><span class="type-badge type-workflow">Workflow</span><strong id="home-type-workflow">0</strong><p>Runnable workflow repos cloned and run directly, not installed as skills.</p></div>
-      <div class="type-legend-item"><span class="type-badge type-skill-collection">Skill Collection</span><strong id="home-type-skill-collection">1</strong><p>Bundles containing many SKILL.md files, opened as a collection.</p></div>
+    <section class="type-legend" aria-label="Catalog entry types" data-i18n-aria="entryTypes">
+      <div class="type-legend-item"><span class="type-badge type-agent-skill" data-i18n="typeAgentSkill">Agent Skill</span><strong id="home-type-agent-skill">89</strong><p data-i18n="typeAgentDesc">Verified SKILL.md entries installed with npx skills add or git clone.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-cli-tool" data-i18n="typeCliTool">CLI Tool</span><strong id="home-type-cli-tool">2</strong><p data-i18n="typeCliDesc">Standalone command-line tools installed with their native command, such as pip.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-workflow" data-i18n="typeWorkflow">Workflow</span><strong id="home-type-workflow">0</strong><p data-i18n="typeWorkflowDesc">Runnable workflow repos cloned and run directly, not installed as skills.</p></div>
+      <div class="type-legend-item"><span class="type-badge type-skill-collection" data-i18n="typeSkillCollection">Skill Collection</span><strong id="home-type-skill-collection">1</strong><p data-i18n="typeCollectionDesc">Bundles containing many SKILL.md files, opened as a collection.</p></div>
     </section>
 
     <section class="ed-info-grid" id="home-about-section">
       <article class="ed-info-card">
         <span class="ed-kicker" data-i18n="whatSite">What is this site?</span>
-        <h2>One clean shelf instead of <span class="repo-count">22</span> open GitHub tabs.</h2>
-        <p>Finding reliable <code>SKILL.md</code> files takes too much digging. TrashSkill organizes tested skills by topic, verifies repository licenses honestly, and lets you bundle favorites into a single copy-ready pack for Claude Code, Cursor, Codex, or Gemini CLI.</p>
+        <h2 data-i18n-html="aboutShelf">One clean shelf instead of <span class="repo-count">22</span> open GitHub tabs.</h2>
+        <p data-i18n-html="aboutWhat">Finding reliable <code>SKILL.md</code> files takes too much digging. TrashSkill organizes tested skills by topic, verifies repository licenses honestly, and lets you bundle favorites into a single copy-ready pack for Claude Code, Cursor, Codex, or Gemini CLI.</p>
       </article>
       <article class="ed-info-card">
-        <span class="ed-kicker">Built &amp; curated by</span>
+        <span class="ed-kicker" data-i18n="builtCurated">Built &amp; curated by</span>
         <div class="ed-creator-head">
           <div class="ed-avatar">TG</div>
           <div>
             <h2>trashgod</h2>
-            <div class="ed-creator-role">Builder · Curator · Web3 &amp; AI</div>
+            <div class="ed-creator-role" data-i18n="builderRole">Builder · Curator · Web3 &amp; AI</div>
           </div>
         </div>
-        <p>Collecting the exact agent workflows, motion-graphics tools, and security checklists I use across my own projects, shared publicly with credit to every original repo owner.</p>
+        <p data-i18n-html="aboutCreatorText">Collecting the exact agent workflows, motion-graphics tools, and security checklists I use across my own projects, shared publicly with credit to every original repo owner.</p>
         <div class="ed-creator-links">
-          <a class="ext-link" href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a class="ext-link" href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener" data-i18n="githubRepo">GitHub Repo ↗</a>
           <a class="ext-link" href="https://x.com/trashgodddd" target="_blank" rel="noopener">@trashgodddd ↗</a>
         </div>
       </article>
@@ -146,47 +146,47 @@
   </section>
 
   <!-- VIEW 1: SKILLS LEADERBOARD -->
-  <section id="view-skills" class="view" aria-label="Skills directory">
+  <section id="view-skills" class="view" aria-label="Skills directory" data-i18n-aria="skillsDirectory">
     <div class="page-header dir-compact-head">
-      <h2>Skills Directory</h2>
-      <p>Search, filter by topic and type, and copy verified install commands for <strong id="stat-skills">92</strong> curated entries across <strong id="stat-repos">22</strong> repositories. Only verified SKILL.md entries use npx skills add.</p>
+      <h2 data-i18n="skillsDirectory">Skills Directory</h2>
+      <p data-i18n-html="skillsIntro">Search, filter by topic and type, and copy verified install commands for <strong>92</strong> curated entries across <strong>22</strong> repositories. Only verified SKILL.md entries use npx skills add.</p>
     </div>
 
     <details class="install-guide">
-      <summary>Install guide and compatible agents</summary>
+      <summary data-i18n="installGuide">Install guide and compatible agents</summary>
     <div class="ecosystem-strip">
       <div class="panel-box">
         <div class="panel-head">
-          <span class="panel-label">Try it now</span>
-          <div class="seg-switch" role="group" aria-label="Install command mode">
+          <span class="panel-label" data-i18n="tryNow">Try it now</span>
+          <div class="seg-switch" role="group" aria-label="Install command mode" data-i18n-aria="installModeAria">
             <button type="button" class="seg-btn active" data-cli-mode="npx">npx skills</button>
             <button type="button" class="seg-btn" data-cli-mode="git">git clone</button>
           </div>
         </div>
         <div class="cli-bar">
           <code class="cli-code" id="hero-cli-code"><span class="cli-prompt">$</span>npx skills add anthropics/skills</code>
-          <button type="button" class="copy-pill" id="hero-cli-copy">Copy</button>
+          <button type="button" class="copy-pill" id="hero-cli-copy" data-i18n="copy">Copy</button>
         </div>
       </div>
 
       <div class="panel-box">
         <div class="panel-head">
-          <span class="panel-label">Works with agents</span>
+          <span class="panel-label" data-i18n="worksAgents">Works with agents</span>
           <span class="panel-label" id="agent-count-label">15 agents</span>
         </div>
-        <div class="marquee-wrap" aria-label="Compatible AI agents">
+        <div class="marquee-wrap" aria-label="Compatible AI agents" data-i18n-aria="compatibleAgents">
           <div class="marquee-track" id="agent-marquee"></div>
         </div>
-        <p class="agent-note">Copy the <code>SKILL.md</code> or clone the repo into your agent's skill folder.</p>
+        <p class="agent-note" data-i18n-html="agentNote">Copy the <code>SKILL.md</code> or clone the repo into your agent's skill folder.</p>
       </div>
     </div>
     </details>
 
     <div class="section-head">
-      <h2 class="section-title">Skill Leaderboard</h2>
+      <h2 class="section-title" data-i18n="leaderboard">Skill Leaderboard</h2>
       <div class="result-summary">
         <p class="result-meta" id="result-meta" role="status"></p>
-        <button type="button" class="reset-all-btn" id="reset-all-filters-btn" hidden>Reset all filters</button>
+        <button type="button" class="reset-all-btn" id="reset-all-filters-btn" hidden data-i18n="resetAll">Reset all filters</button>
       </div>
     </div>
 
@@ -194,7 +194,7 @@
       <label class="search-box">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="color:var(--muted);flex-shrink:0"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         <input id="search-input" type="search" placeholder="Search skills, repos, or keywords…" autocomplete="off">
-        <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search" data-i18n-aria="clearSearch" hidden><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <span class="kbd" id="search-kbd">/</span>
       </label>
       <div class="sort-control">
@@ -203,97 +203,97 @@
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="sort-backdrop" id="sort-backdrop" hidden></div>
-        <div class="sort-menu" id="sort-menu" role="listbox" aria-label="Sort skills" hidden>
-          <button type="button" role="option" aria-selected="true" data-sort-value="stars"><span>★ Most repo stars</span><span class="sort-check" aria-hidden="true">✓</span></button>
-          <button type="button" role="option" aria-selected="false" data-sort-value="name"><span>Name A-Z</span><span class="sort-check" aria-hidden="true">✓</span></button>
-          <button type="button" role="option" aria-selected="false" data-sort-value="category"><span>Category</span><span class="sort-check" aria-hidden="true">✓</span></button>
+        <div class="sort-menu" id="sort-menu" role="listbox" aria-label="Sort skills" data-i18n-aria="sortSkills" hidden>
+          <button type="button" role="option" aria-selected="true" data-sort-value="stars"><span data-i18n="sortStars">★ Most repo stars</span><span class="sort-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="option" aria-selected="false" data-sort-value="name"><span data-i18n="sortName">Name A-Z</span><span class="sort-check" aria-hidden="true">✓</span></button>
+          <button type="button" role="option" aria-selected="false" data-sort-value="category"><span data-i18n="category">Category</span><span class="sort-check" aria-hidden="true">✓</span></button>
         </div>
       </div>
-      <button type="button" class="btn-ghost filters-open-btn" id="filters-open-btn">Filters <span id="filters-active-count">0</span></button>
-      <div class="view-toggle" role="group" aria-label="View mode">
-        <button type="button" class="view-btn active" data-layout="table">Table</button>
-        <button type="button" class="view-btn" data-layout="card">Cards</button>
+      <button type="button" class="btn-ghost filters-open-btn" id="filters-open-btn"><span data-i18n="filters">Filters</span> <span id="filters-active-count">0</span></button>
+      <div class="view-toggle" role="group" aria-label="View mode" data-i18n-aria="viewMode">
+        <button type="button" class="view-btn active" data-layout="table" data-i18n="table">Table</button>
+        <button type="button" class="view-btn" data-layout="card" data-i18n="cards">Cards</button>
       </div>
     </div>
 
-    <div class="active-filter-chips" id="active-filter-chips" aria-label="Active filters"></div>
+    <div class="active-filter-chips" id="active-filter-chips" aria-label="Active filters" data-i18n-aria="activeFilters"></div>
     <div class="filter-sheet-backdrop" id="filter-sheet-backdrop" hidden></div>
     <div class="filter-sheet-bar" id="filter-sheet-bar" hidden>
-      <strong>Filters</strong>
-      <button type="button" class="btn-ghost" id="filter-sheet-reset">Reset</button>
-      <button type="button" class="btn-primary" id="filter-sheet-apply">Apply</button>
+      <strong data-i18n="filters">Filters</strong>
+      <button type="button" class="btn-ghost" id="filter-sheet-reset" data-i18n="reset">Reset</button>
+      <button type="button" class="btn-primary" id="filter-sheet-apply" data-i18n="apply">Apply</button>
     </div>
-    <div class="filter-drawer" id="filter-drawer" aria-label="Directory filters">
-    <div class="sidebar-install-mode" aria-label="Install command mode">
-      <span class="type-filter-label">Install mode</span>
-      <div class="seg-switch" role="group" aria-label="Install command mode">
+    <div class="filter-drawer" id="filter-drawer" aria-label="Directory filters" data-i18n-aria="directoryFilters">
+    <div class="sidebar-install-mode" aria-label="Install command mode" data-i18n-aria="installModeAria">
+      <span class="type-filter-label" data-i18n="installMode">Install mode</span>
+      <div class="seg-switch" role="group" aria-label="Install command mode" data-i18n-aria="installModeAria">
         <button type="button" class="seg-btn active" data-cli-mode="npx">npx skills</button>
         <button type="button" class="seg-btn" data-cli-mode="git">git clone</button>
       </div>
     </div>
     <div class="tabs-row">
-      <div class="tab-list" role="tablist" aria-label="Leaderboard tab filter">
-        <button type="button" class="tab-btn active" data-tab="all" role="tab">All <span class="tab-count" id="tab-all-count">92</span></button>
-        <button type="button" class="tab-btn" data-tab="popular" role="tab">From ≥1k★ repos · <span class="tab-count" id="tab-pop-count">0 skills · 0 repos</span></button>
-        <button type="button" class="tab-btn" data-tab="saved" role="tab">Favorites <span class="tab-count" id="tab-saved-count">0</span></button>
+      <div class="tab-list" role="tablist" aria-label="Leaderboard tab filter" data-i18n-aria="tabFilter">
+        <button type="button" class="tab-btn active" data-tab="all" role="tab"><span data-i18n="all">All</span> <span class="tab-count" id="tab-all-count">92</span></button>
+        <button type="button" class="tab-btn" data-tab="popular" role="tab"><span id="tab-pop-label">From ≥1k★ repos</span> · <span class="tab-count" id="tab-pop-count">0 skills · 0 repos</span></button>
+        <button type="button" class="tab-btn" data-tab="saved" role="tab"><span data-i18n="favorites">Favorites</span> <span class="tab-count" id="tab-saved-count">0</span></button>
       </div>
     </div>
 
-    <div class="chips-row" id="category-chips" aria-label="Category filter"></div>
+    <div class="chips-row" id="category-chips" aria-label="Category filter" data-i18n-aria="categoryFilter"></div>
 
     <div class="type-filter-row">
-      <span class="type-filter-label">Type</span>
-      <div class="chips-row type-chips" id="type-chips" aria-label="Type filter">
-        <button type="button" class="chip active" data-type="All">All types · <span data-type-count="All">92</span></button>
-        <button type="button" class="chip" data-type="agent-skill">Agent Skill · <span data-type-count="agent-skill">89</span></button>
-        <button type="button" class="chip" data-type="cli-tool">CLI Tool · <span data-type-count="cli-tool">2</span></button>
-        <button type="button" class="chip" data-type="workflow">Workflow · <span data-type-count="workflow">0</span></button>
-        <button type="button" class="chip" data-type="skill-collection">Skill Collection · <span data-type-count="skill-collection">1</span></button>
+      <span class="type-filter-label" data-i18n="type">Type</span>
+      <div class="chips-row type-chips" id="type-chips" aria-label="Type filter" data-i18n-aria="typeFilter">
+        <button type="button" class="chip active" data-type="All"><span data-type-label="All">All types</span> · <span data-type-count="All">92</span></button>
+        <button type="button" class="chip" data-type="agent-skill"><span data-type-label="agent-skill">Agent Skill</span> · <span data-type-count="agent-skill">89</span></button>
+        <button type="button" class="chip" data-type="cli-tool"><span data-type-label="cli-tool">CLI Tool</span> · <span data-type-count="cli-tool">2</span></button>
+        <button type="button" class="chip" data-type="workflow"><span data-type-label="workflow">Workflow</span> · <span data-type-count="workflow">0</span></button>
+        <button type="button" class="chip" data-type="skill-collection"><span data-type-label="skill-collection">Skill Collection</span> · <span data-type-count="skill-collection">1</span></button>
       </div>
     </div>
 
     </div>
-    <div id="skills-container"><p class="loading-state" role="status">Searching the junkyard…</p></div>
+    <div id="skills-container"><p class="loading-state" role="status" data-i18n="loading">Searching the junkyard…</p></div>
     <div id="skills-empty" class="empty-state" hidden>
-      <p><strong>Nothing but trash here.</strong></p>
-      <p>Try a different search keyword, or reset the category, type, and tab filters.</p>
-      <button type="button" class="btn-primary" id="reset-filters-btn">Reset filters</button>
+      <p><strong data-i18n="emptyTitle">Nothing but trash here.</strong></p>
+      <p data-i18n="emptyText">Try a different search keyword, or reset the category, type, and tab filters.</p>
+      <button type="button" class="btn-primary" id="reset-filters-btn" data-i18n="resetFilters">Reset filters</button>
     </div>
   </section>
 
   <!-- VIEW 2: PACKS -->
-  <section id="view-packs" class="view" aria-label="Curated Packs">
+  <section id="view-packs" class="view" aria-label="Curated Packs" data-i18n-aria="packsTitle">
     <div class="page-header">
-      <h2>Curated Packs</h2>
-      <p>Bundles of hand-picked skills per workflow, so you can copy a whole set of install commands at once, including a dynamic pack built from the skills you mark as favorites.</p>
+      <h2 data-i18n="packsTitle">Curated Packs</h2>
+      <p data-i18n="packsIntro">Bundles of hand-picked skills per workflow, so you can copy a whole set of install commands at once, including a dynamic pack built from the skills you mark as favorites.</p>
     </div>
     <div class="packs-grid" id="packs-grid"></div>
   </section>
 
   <!-- VIEW 3: TOPICS -->
-  <section id="view-topics" class="view" aria-label="Topic Categories">
+  <section id="view-topics" class="view" aria-label="Topic Categories" data-i18n-aria="topicCategories">
     <div class="page-header">
       <h2 data-i18n="navTopics">Topics</h2>
-      <p>Explore all 92 entries by work domain. Click a topic card to open the leaderboard with that filter already applied.</p>
+      <p data-i18n-html="topicsIntro">Explore all 92 entries by work domain. Click a topic card to open the leaderboard with that filter already applied.</p>
     </div>
     <div class="topics-grid" id="topics-grid"></div>
   </section>
 
   <!-- VIEW 4: CREATORS -->
-  <section id="view-creators" class="view" aria-label="Source Repo Creators">
+  <section id="view-creators" class="view" aria-label="Source Repo Creators" data-i18n-aria="creatorsTitle">
     <div class="page-header">
-      <h2>Creators & Source Repos</h2>
-      <p>The <span class="repo-count">22</span> source GitHub repositories included in the TrashSkill curation, sorted by repo stars.</p>
+      <h2 data-i18n="creatorsTitle">Creators & Source Repos</h2>
+      <p data-i18n-html="creatorsIntro">The <span class="repo-count">22</span> source GitHub repositories included in the TrashSkill curation, sorted by repo stars.</p>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>#</th>
-            <th>Source Repository</th>
-            <th class="num">SKILLS</th>
-            <th>License</th>
-            <th class="num">GitHub Stars</th>
+            <th data-i18n="sourceRepository">Source Repository</th>
+            <th class="num" data-i18n="skillsHeader">SKILLS</th>
+            <th data-i18n="license">License</th>
+            <th class="num" data-i18n="githubStars">GitHub Stars</th>
             <th class="num" data-i18n="action">Action</th>
           </tr>
         </thead>
@@ -303,14 +303,14 @@
   </section>
 
   <!-- VIEW 5: AUDITS -->
-  <section id="view-audits" class="view" aria-label="Security and License Audits">
+  <section id="view-audits" class="view" aria-label="Security and License Audits" data-i18n-aria="auditsAria">
     <div class="page-header">
-      <h2>Audits & Licenses</h2>
-      <p>A transparent summary of the license and source-repo reputation for every skill on TrashSkill.</p>
+      <h2 data-i18n="auditsTitle">Audits & Licenses</h2>
+      <p data-i18n="auditsIntro">A transparent summary of the license and source-repo reputation for every skill on TrashSkill.</p>
     </div>
     <div class="audit-notice">
       <span class="audit-warn-icon" style="font-size:16px;line-height:1.2" aria-hidden="true">⚠</span>
-      <div>
+      <div data-i18n-html="honestNote">
         <strong>Honest note:</strong> Unlike third-party automated scanners (such as Gen/Socket/Snyk), TrashSkill currently verifies <strong>license clarity</strong>, <strong>source-repo star reputation</strong>, and <strong>authentic source links</strong>. Always review the <code>SKILL.md</code> and any scripts in the repo before installing.
       </div>
     </div>
@@ -322,8 +322,8 @@
           <tr>
             <th>#</th>
             <th data-i18n="skillRepo">Skill & Repo</th>
-            <th>License</th>
-            <th>Repo Reputation</th>
+            <th data-i18n="license">License</th>
+            <th data-i18n="repoReputation">Repo Reputation</th>
             <th data-i18n="source">Source</th>
           </tr>
         </thead>
@@ -333,27 +333,27 @@
   </section>
 
   <!-- VIEW 6: DOCS -->
-  <section id="view-docs" class="view" aria-label="TrashSkill Documentation">
+  <section id="view-docs" class="view" aria-label="TrashSkill Documentation" data-i18n-aria="docsAria">
     <div class="page-header">
-      <h2>Documentation</h2>
-      <p>A short guide to how the TrashSkill catalog works, how the install methods differ, and how to pick safe skills for your AI agent.</p>
+      <h2 data-i18n="documentation">Documentation</h2>
+      <p data-i18n="docsIntro">A short guide to how the TrashSkill catalog works, how the install methods differ, and how to pick safe skills for your AI agent.</p>
     </div>
     <div class="docs-layout">
-      <aside class="docs-sidebar" aria-label="Documentation menu">
-        <button type="button" class="docs-nav-btn active" data-doc="overview">Overview</button>
-        <button type="button" class="docs-nav-btn" data-doc="install">How to Install</button>
-        <button type="button" class="docs-nav-btn" data-doc="packs">About Packs</button>
-        <button type="button" class="docs-nav-btn" data-doc="ranking">Ranking & Audits</button>
-        <button type="button" class="docs-nav-btn" data-doc="faq">FAQ</button>
+      <aside class="docs-sidebar" aria-label="Documentation menu" data-i18n-aria="docsMenu">
+        <button type="button" class="docs-nav-btn active" data-doc="overview" data-i18n="overview">Overview</button>
+        <button type="button" class="docs-nav-btn" data-doc="install" data-i18n="howInstall">How to Install</button>
+        <button type="button" class="docs-nav-btn" data-doc="packs" data-i18n="aboutPacks">About Packs</button>
+        <button type="button" class="docs-nav-btn" data-doc="ranking" data-i18n="rankingAudits">Ranking & Audits</button>
+        <button type="button" class="docs-nav-btn" data-doc="faq" data-i18n="faq">FAQ</button>
       </aside>
       <div class="docs-content" id="docs-content"></div>
     </div>
   </section>
-  <section id="view-notfound" class="view" aria-label="Page not found">
+  <section id="view-notfound" class="view" aria-label="Page not found" data-i18n-aria="notFoundAria">
     <div class="empty-state notfound-state">
-      <p><strong>Looks like this page got trashed.</strong></p>
-      <p>The good stuff is still in the directory.</p>
-      <button type="button" class="btn-primary" data-go-skills="true">Back to the good stuff</button>
+      <p><strong data-i18n="notFoundTitle">Looks like this page got trashed.</strong></p>
+      <p data-i18n="notFoundText">The good stuff is still in the directory.</p>
+      <button type="button" class="btn-primary" data-go-skills="true" data-i18n="backGood">Back to the good stuff</button>
     </div>
   </section>
 </main>
@@ -364,11 +364,11 @@
       <div class="footer-col">
         <h4 data-i18n="footerBrowse">Browse</h4>
         <ul>
-          <li><button type="button" id="footer-all-skills">All skills</button></li>
-          <li><button type="button" data-footer-tab="popular">Popular repos</button></li>
-          <li><button type="button" data-nav="packs">Curated packs</button></li>
+          <li><button type="button" id="footer-all-skills" data-i18n="allSkills">All skills</button></li>
+          <li><button type="button" data-footer-tab="popular" data-i18n="popularRepos">Popular repos</button></li>
+          <li><button type="button" data-nav="packs" data-i18n="packsLower">Curated packs</button></li>
           <li><button type="button" data-nav="creators" data-i18n="navCreators">Creators</button></li>
-          <li><button type="button" data-nav="audits">Audits & licenses</button></li>
+          <li><button type="button" data-nav="audits" data-i18n="auditsLower">Audits & licenses</button></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -386,25 +386,25 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Documentation</h4>
+        <h4 data-i18n="documentation">Documentation</h4>
         <ul>
-          <li><button type="button" data-doc-jump="overview">Overview</button></li>
-          <li><button type="button" data-doc-jump="install">How to install</button></li>
-          <li><button type="button" data-doc-jump="packs">About packs</button></li>
-          <li><button type="button" data-doc-jump="ranking">Ranking & audits</button></li>
-          <li><button type="button" data-doc-jump="faq">FAQ</button></li>
+          <li><button type="button" data-doc-jump="overview" data-i18n="overview">Overview</button></li>
+          <li><button type="button" data-doc-jump="install" data-i18n="howInstallLower">How to install</button></li>
+          <li><button type="button" data-doc-jump="packs" data-i18n="aboutPacksLower">About packs</button></li>
+          <li><button type="button" data-doc-jump="ranking" data-i18n="rankingLower">Ranking & audits</button></li>
+          <li><button type="button" data-doc-jump="faq" data-i18n="faq">FAQ</button></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footerProject">Project</h4>
         <ul>
-          <li><a href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener">This site's repo</a></li>
+          <li><a href="https://github.com/siegharrtt/trashskill" target="_blank" rel="noopener" data-i18n="siteRepo">This site's repo</a></li>
           <li><a href="https://trashskill.vercel.app" target="_blank" rel="noopener">trashskill.vercel.app</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>Built by <strong>trashgod</strong>. No garbage. Just good tools. All skills remain the property of their respective repo owners.</span>
+      <span data-i18n-html="footerBuilt">Built by <strong>trashgod</strong>. No garbage. Just good tools. All skills remain the property of their respective repo owners.</span>
       <span style="font-family:var(--font-mono)"><span id="footer-counts">92 entries · 22 repos · 8 categories</span></span>
     </div>
   </div>
@@ -418,31 +418,31 @@
         <div id="modal-cat-badge" style="margin-bottom:8px"></div>
         <h2 class="modal-title" id="modal-skill-title"></h2>
       </div>
-      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close details"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close details" data-i18n-aria="closeDetails"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <p class="modal-desc" id="modal-skill-desc"></p>
     <div class="modal-meta-grid">
       <div class="meta-box">
-        <small>Source Repo</small>
+        <small data-i18n="footerSource">Source Repo</small>
         <strong id="modal-repo"></strong>
       </div>
       <div class="meta-box">
-        <small>GitHub Stars</small>
+        <small data-i18n="githubStars">GitHub Stars</small>
         <strong id="modal-stars"></strong>
       </div>
       <div class="meta-box">
-        <small>License</small>
+        <small data-i18n="license">License</small>
         <strong id="modal-license"></strong>
       </div>
     </div>
     <div class="meta-box" style="margin-bottom:14px">
-      <small>Path in Repo</small>
+      <small data-i18n="pathRepo">Path in Repo</small>
       <strong id="modal-path"></strong>
     </div>
     <div class="modal-install-box">
       <div class="panel-head" style="margin-bottom:8px">
         <span class="panel-label" id="modal-install-label">Install Command</span>
-        <div class="seg-switch" id="modal-mode-switch" role="group" aria-label="Choose install mode">
+        <div class="seg-switch" id="modal-mode-switch" role="group" aria-label="Choose install mode" data-i18n-aria="chooseInstallMode">
           <button type="button" class="seg-btn active" data-modal-mode="npx">npx skills</button>
           <button type="button" class="seg-btn" data-modal-mode="git">git clone</button>
         </div>
@@ -455,8 +455,8 @@
     <div class="modal-footer">
       <button type="button" class="btn-ghost" id="modal-bookmark-btn">Save to Favorites</button>
       <div class="modal-actions">
-        <a class="btn-ghost modal-action-link" id="modal-skill-md-link" href="#" target="_blank" rel="noopener noreferrer">View SKILL.md</a>
-        <a class="btn-ghost modal-action-link" id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer">Open Repository</a>
+        <a class="btn-ghost modal-action-link" id="modal-skill-md-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="viewSkillMd">View SKILL.md</a>
+        <a class="btn-ghost modal-action-link" id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openRepo">Open Repository</a>
         <button type="button" class="btn-primary" id="modal-copy-btn">Copy Install Command</button>
       </div>
     </div>
@@ -466,10 +466,10 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="palette-backdrop" id="command-palette" hidden>
-  <div class="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
-    <input id="palette-input" type="search" placeholder="Search skills, packs, and actions…" autocomplete="off" aria-label="Command palette search">
-    <div id="palette-results" role="listbox" aria-label="Command palette results"></div>
-    <p class="palette-hint">Arrow keys to choose · Enter to open · Escape to close</p>
+  <div class="command-palette" role="dialog" aria-modal="true" aria-label="Command palette" data-i18n-aria="commandPalette">
+    <input id="palette-input" type="search" placeholder="Search skills, packs, and actions…" autocomplete="off" aria-label="Command palette search" data-i18n-aria="paletteSearch">
+    <div id="palette-results" role="listbox" aria-label="Command palette results" data-i18n-aria="paletteResults"></div>
+    <p class="palette-hint" data-i18n="paletteHint">Arrow keys to choose · Enter to open · Escape to close</p>
   </div>
 </div>
 <script src="app.js"></script>

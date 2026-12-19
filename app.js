@@ -22,7 +22,8 @@ const CAT_LABELS = {
   "Data": "Data",
   "Lainnya": "Other"
 };
-function catLabel(c) { return CAT_LABELS[c] || c; }
+const CAT_LABELS_ID = { "Video":"Video", "Desain":"Desain", "Agent":"Agent", "3D":"3D", "Keamanan":"Keamanan", "Dokumen":"Dokumen", "Data":"Data", "Lainnya":"Lainnya", "All":"Semua" };
+function catLabel(c) { return (typeof currentLang !== "undefined" && currentLang === "id" ? CAT_LABELS_ID[c] : CAT_LABELS[c]) || c; }
 
 const TYPE_LABELS = {
   "agent-skill": "Agent Skill",
@@ -30,7 +31,8 @@ const TYPE_LABELS = {
   "workflow": "Workflow",
   "skill-collection": "Skill Collection"
 };
-function typeLabel(type) { return TYPE_LABELS[type] || "Agent Skill"; }
+const TYPE_LABELS_ID = { "agent-skill":"Skill Agent", "cli-tool":"Tool CLI", "workflow":"Workflow", "skill-collection":"Koleksi Skill" };
+function typeLabel(type) { return (typeof currentLang !== "undefined" && currentLang === "id" ? TYPE_LABELS_ID[type] : TYPE_LABELS[type]) || typeLabel("agent-skill"); }
 function bookmarkIcon(saved) {
   return `<svg viewBox="0 0 24 24" width="16" height="16" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
 }
@@ -50,6 +52,17 @@ const TOPIC_DESCS = {
   "Lainnya": "General supporting skills such as frontend testing, analytics, GitHub pro, and writing."
 };
 
+const TOPIC_DESCS_ID = {
+  "Video": "Pipeline video AI, Shorts vertikal, motion graphics, subtitle, dan pemrosesan audio/ffmpeg.",
+  "Desain": "UI/UX frontend, desain canvas, visualisasi data, panduan brand, dan aksesibilitas.",
+  "Agent": "Arsitektur agent AI, pembuatan MCP, manajemen memori, workflow, dan evaluasi agent.",
+  "3D": "Otomatisasi Blender, geometry nodes, lighting lookdev, animasi, dan optimasi aset game.",
+  "Keamanan": "Audit keamanan OWASP, bug bounty, OSINT, pentesting, dan pertahanan prompt injection.",
+  "Dokumen": "Membuat dan mengedit dokumen PDF, DOCX, PPTX, dan XLSX, plus komunikasi internal.",
+  "Data": "Penyiapan, kueri, dan manajemen ontologi data berbasis repository NVIDIA.",
+  "Lainnya": "Skill pendukung umum seperti pengujian frontend, analitik, GitHub pro, dan penulisan."
+};
+
 const AGENTS = [
   "Claude Code", "Cursor", "Codex", "GitHub Copilot", "Windsurf",
   "Gemini CLI", "Cline", "OpenCode", "Antigravity", "VS Code",
@@ -58,25 +71,25 @@ const AGENTS = [
 
 const CURATED_PACKS = [
   {
-    id: "video-shorts",
+    id: "video-shorts", titleId: "Studio Video & Shorts", descId: "Paket produksi video pendek: motion graphics, presenter AI, dan audio/ffmpeg.",
     title: "Video & Shorts Studio",
     desc: "A short-video production pack: motion graphics, AI presenters, and audio/ffmpeg.",
     skills: ["huashu-motion", "bang-motion", "captions", "ffmpeg-pro", "hotclip", "ai-presenter-video"]
   },
   {
-    id: "frontend-ui",
+    id: "frontend-ui", titleId: "Desain Frontend & UI", descId: "Skill desain antarmuka, visualisasi data, dan audit aksesibilitas untuk web modern.",
     title: "Frontend & UI Design",
     desc: "Interface design, data visualization, and accessibility audit skills for the modern web.",
     skills: ["frontend-design", "canvas-design", "accessibility-design-checker", "chartjs-dashboards", "d3-visualizations", "brand-guidelines"]
   },
   {
-    id: "agent-mcp",
+    id: "agent-mcp", titleId: "Pembuat Agent & MCP", descId: "Bangun agent AI, kelola memorinya, evaluasi, dan sambungkan workflow-nya.",
     title: "Agent Builder & MCP",
     desc: "Build AI agents, manage their memory, evaluate them, and wire up their workflows.",
     skills: ["ai-agents-architect", "mcp-builder", "agent-workflows", "agent-memory-architectures", "agent-evaluation", "claude-api"]
   },
   {
-    id: "docs-sec",
+    id: "docs-sec", titleId: "Dokumen & Keamanan", descId: "Otomatisasi dokumen kerja dipadukan dengan review keamanan OWASP dan skill prompt injection.",
     title: "Documents & Security",
     desc: "Work-document automation combined with OWASP security review and prompt injection skills.",
     skills: ["pdf", "docx", "pptx", "xlsx", "owasp-security", "prompt-injection-defense"]
@@ -124,6 +137,223 @@ const DOCS_SECTIONS = {
       <p>Agent Skill is one verified SKILL.md skill. CLI Tool is a standalone command-line program. Workflow is a runnable repo or pipeline. Skill Collection is a bundle containing many SKILL.md files.</p>
     </div>
   `
+};
+
+const DOCS_SECTIONS_ID = {
+  overview: `
+    <h3>Ringkasan TrashSkill</h3>
+    <p>TrashSkill adalah direktori kurasi personal berisi <strong>92 entri</strong> dari <strong>22 repository GitHub</strong> pilihan trashgod. Antarmukanya memakai struktur navigasi cepat (Leaderboard padat, Paket, Topik, Kreator, Audit, dan Dokumen) dengan karakter stealth terminal khas TrashSkill.</p>
+    <p>Entri diberi label berdasarkan tipe: <strong>Skill Agent</strong> untuk skill SKILL.md terverifikasi, <strong>Tool CLI</strong> untuk tool command-line mandiri, <strong>Workflow</strong> untuk repo workflow yang bisa dijalankan, dan <strong>Koleksi Skill</strong> untuk bundel berisi banyak file SKILL.md. Setiap entri terhubung langsung ke repository aslinya, dengan lisensi dan jumlah bintang GitHub ditampilkan jelas.</p>
+  `,
+  install: `
+    <h3>Cara Install Entri</h3>
+    <p>Hanya entri <strong>Skill Agent</strong> dan <strong>Koleksi Skill</strong> terverifikasi yang memakai <code>npx skills add</code>. Perintah pastinya disimpan per entri setelah nama frontmatter SKILL.md aslinya diperiksa.</p>
+    <div class="docs-code">$ npx skills add &lt;owner/repo&gt; --skill &lt;verified-skill-name&gt;</div>
+    <p>Entri <strong>Tool CLI</strong> tidak pernah diberi perintah npx palsu. Entri itu memakai perintah asli terverifikasinya, misalnya <code>pip install yt-dlp</code> atau <code>pip install rembg</code>. Entri Workflow di masa depan juga akan memakai perintah asli terverifikasinya.</p>
+    <p>Toggle mode global mengubah entri skill terverifikasi antara npx dan git clone. Toggle itu tidak mengubah tool CLI atau workflow. Setelah meng-clone repo skill, baca file <code>SKILL.md</code> pada path yang ditampilkan di detail, lalu salin folder itu ke direktori skill agent kamu.</p>
+  `,
+  packs: `
+    <h3>Tentang Paket</h3>
+    <p><strong>Paket</strong> membundel skill yang saling melengkapi supaya kamu tidak perlu menyalinnya satu per satu. Selain 4 paket kurasi bawaan (<em>Studio Video & Shorts</em>, <em>Desain Frontend & UI</em>, <em>Pembuat Agent & MCP</em>, dan <em>Dokumen & Keamanan</em>), TrashSkill otomatis membuat <strong>Paket Favoritmu</strong> dari setiap skill yang kamu simpan dengan ikon bintang.</p>
+  `,
+  ranking: `
+    <h3>Peringkat & Audit</h3>
+    <p>Berbeda dengan direktori besar yang memberi peringkat berdasarkan telemetri install CLI, peringkat default TrashSkill diurutkan berdasarkan <strong>bintang GitHub repo sumber</strong>. Karena itu beberapa skill dari repo yang sama (misalnya <code>anthropics/skills</code>) menampilkan jumlah bintang yang sama.</p>
+    <p>Halaman <strong>Audit</strong> menampilkan status verifikasi secara transparan: kejelasan lisensi (MIT, Apache-2.0, AGPL-3.0, Unlicense), tingkat reputasi repo sumber berdasarkan bintang repo, dan tautan sumber asli. Jumlah filter menampilkan entri skill dan repo unik secara terpisah, karena beberapa skill bisa berasal dari satu repo. TrashSkill tidak menampilkan skor keamanan karangan. Selalu review script dan instruksi di repo sebelum install.</p>
+  `,
+  faq: `
+    <h3>Pertanyaan yang Sering Diajukan (FAQ)</h3>
+    <div class="faq-item">
+      <strong>Apakah semua skill di TrashSkill gratis?</strong>
+      <p>Semua repo sumber bersifat publik di GitHub dengan lisensi yang ditampilkan di setiap baris (MIT, Apache-2.0, AGPL-3.0, atau Unlicense). Pastikan mengikuti ketentuan lisensi setiap repo.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Di mana data Favorit disimpan?</strong>
+      <p>Daftar favoritmu disimpan secara lokal di browser memakai <code>localStorage</code>, jadi tidak perlu login atau akun tambahan.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Kenapa beberapa entri tidak memakai <code>npx skills add</code>?</strong>
+      <p>Karena tidak semua repo kurasi adalah satu skill agent. Entri Skill Agent memiliki satu file SKILL.md terverifikasi, entri Koleksi Skill membundel banyak file SKILL.md, dan entri Tool CLI seperti yt-dlp dan rembg diinstall dengan pip.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Apa arti empat badge tipe?</strong>
+      <p>Skill Agent adalah satu skill SKILL.md terverifikasi. Tool CLI adalah program command-line mandiri. Workflow adalah repo atau pipeline yang bisa dijalankan. Koleksi Skill adalah bundel berisi banyak file SKILL.md.</p>
+    </div>
+  `
+};
+
+// Bilingual UI chrome. Technical identifiers and install commands stay untouched.
+let applyingI18n = false;
+let applyingLanguage = false;
+let currentLang = localStorage.getItem("trashskill_lang") === "id" ? "id" : "en";
+const I18N_KEYS = {
+  en: {
+    title:"TrashSkill | AI Skill Directory Curated by trashgod", brandHome:"TrashSkill Home", mainNav:"Main navigation", mobileNav:"Mobile navigation", language:"Language", menu:"Menu", home:"Home",
+    handpicked:"Handpicked by trashgod", heroTitle:"Find the good stuff.<br><em>Skip the trash.</em>", heroLead:"Handpicked AI skills and CLI tools, with source links and install instructions.",
+    homeSearchLabel:"Search skills, tools, repositories", search:"Search", try:"Try:", exampleSearches:"Example searches", aboutCreator:"About the creator", mascotCaption:"SKILL.md rescued",
+    picks:"Trashgod's Picks", fullLeaderboard:"View full star leaderboard →", siteNumbers:"TrashSkill numbers", curatedEntries:"Curated Entries", sourceRepos:"Source Repos", clearLicenses:"Clear Licenses", categories:"Categories",
+    entryTypes:"Catalog entry types", typeAgentSkill:"Agent Skill", typeCliTool:"CLI Tool", typeWorkflow:"Workflow", typeSkillCollection:"Skill Collection",
+    typeAgentDesc:"Verified SKILL.md entries installed with npx skills add or git clone.", typeCliDesc:"Standalone command-line tools installed with their native command, such as pip.",
+    typeWorkflowDesc:"Runnable workflow repos cloned and run directly, not installed as skills.", typeCollectionDesc:"Bundles containing many SKILL.md files, opened as a collection.",
+    whatSite:"What is this site?", aboutShelf:"One clean shelf instead of {repos} open GitHub tabs.",
+    aboutWhat:"Finding reliable <code>SKILL.md</code> files takes too much digging. TrashSkill organizes tested skills by topic, verifies repository licenses honestly, and lets you bundle favorites into a single copy-ready pack for Claude Code, Cursor, Codex, or Gemini CLI.",
+    builtCurated:"Built & curated by", builderRole:"Builder · Curator · Web3 & AI",
+    aboutCreatorText:"Collecting the exact agent workflows, motion-graphics tools, and security checklists I use across my own projects, shared publicly with credit to every original repo owner.",
+    githubRepo:"GitHub Repo ↗", skillsDirectory:"Skills Directory",
+    skillsIntro:"Search, filter by topic and type, and copy verified install commands for <strong>{entries}</strong> curated entries across <strong>{repos}</strong> repositories. Only verified SKILL.md entries use npx skills add.",
+    installGuide:"Install guide and compatible agents", tryNow:"Try it now", copy:"Copy", worksAgents:"Works with agents", compatibleAgents:"Compatible AI agents",
+    agentNote:"Copy the <code>SKILL.md</code> or clone the repo into your agent's skill folder.", leaderboard:"Skill Leaderboard", resetAll:"Reset all filters",
+    clearSearch:"Clear search", sortSkills:"Sort skills", sortStars:"★ Most repo stars", sortName:"Name A-Z", category:"Category", filters:"Filters", viewMode:"View mode", table:"Table", cards:"Cards",
+    activeFilters:"Active filters", reset:"Reset", apply:"Apply", directoryFilters:"Directory filters", installMode:"Install mode", installModeAria:"Install command mode", tabFilter:"Leaderboard tab filter",
+    categoryFilter:"Category filter", typeFilter:"Type filter", type:"Type", loading:"Searching the junkyard…", emptyTitle:"Nothing but trash here.",
+    emptyText:"Try a different search keyword, or reset the category, type, and tab filters.", resetFilters:"Reset filters",
+    packsTitle:"Curated Packs", packsIntro:"Bundles of hand-picked skills per workflow, so you can copy a whole set of install commands at once, including a dynamic pack built from the skills you mark as favorites.",
+    topicCategories:"Topic Categories", topicsIntro:"Explore all {entries} entries by work domain. Click a topic card to open the leaderboard with that filter already applied.",
+    creatorsTitle:"Creators & Source Repos", creatorsIntro:"The {repos} source GitHub repositories included in the TrashSkill curation, sorted by repo stars.",
+    sourceRepository:"Source Repository", skillsHeader:"SKILLS", license:"License", githubStars:"GitHub Stars", action:"Action",
+    auditsAria:"Security and License Audits", auditsTitle:"Audits & Licenses", auditsIntro:"A transparent summary of the license and source-repo reputation for every skill on TrashSkill.",
+    honestNote:"<strong>Honest note:</strong> Unlike third-party automated scanners (such as Gen/Socket/Snyk), TrashSkill currently verifies <strong>license clarity</strong>, <strong>source-repo star reputation</strong>, and <strong>authentic source links</strong>. Always review the <code>SKILL.md</code> and any scripts in the repo before installing.",
+    skillRepo:"Skill & Repo", repoReputation:"Repo Reputation", source:"Source", docsAria:"TrashSkill Documentation", documentation:"Documentation",
+    docsIntro:"A short guide to how the TrashSkill catalog works, how the install methods differ, and how to pick safe skills for your AI agent.", docsMenu:"Documentation menu",
+    overview:"Overview", howInstall:"How to Install", aboutPacks:"About Packs", rankingAudits:"Ranking & Audits", faq:"FAQ",
+    notFoundAria:"Page not found", notFoundTitle:"Looks like this page got trashed.", notFoundText:"The good stuff is still in the directory.", backGood:"Back to the good stuff",
+    navSkills:"Skills", navPacks:"Packs", navTopics:"Topics", navCreators:"Creators", navAudits:"Audits", navDocs:"Docs", footerBrowse:"Browse", footerAgents:"AI Agents", footerProject:"Project",
+    allSkills:"All skills", popularRepos:"Popular repos", packsLower:"Curated packs", auditsLower:"Audits & licenses", howInstallLower:"How to install", aboutPacksLower:"About packs", rankingLower:"Ranking & audits",
+    siteRepo:"This site's repo", footerBuilt:"Built by <strong>trashgod</strong>. No garbage. Just good tools. All skills remain the property of their respective repo owners.",
+    closeDetails:"Close details", footerSource:"Source Repo", pathRepo:"Path in Repo", chooseInstallMode:"Choose install mode", viewSkillMd:"View SKILL.md", openRepo:"Open Repository",
+    commandPalette:"Command palette", paletteSearch:"Command palette search", paletteResults:"Command palette results", paletteHint:"Arrow keys to choose · Enter to open · Escape to close",
+    browseEntries:"Browse {n} entries →", agents:"{n} agents", footerCounts:"{entries} entries · {repos} repos · {categories} categories",
+    homeStatLine:"<strong>{entries}</strong> entries <span>/</span> <strong>{repos}</strong> repos <span>/</span> <strong>{categories}</strong> categories",
+    all:"All", favorites:"Favorites", popularTab:"From ≥1k★ repos", allTypes:"All types", skill:"skill", skills:"skills", repo:"repo", repos:"repos",
+    entriesOf:"{shown} of {total} entries", topicMeta:"topic {value}", typeMeta:"type {value}", modeMeta:"{mode} mode", moreInRepo:"+{n} more in this repo",
+    copyCommandFor:"Copy {method} command for {name}", copyCommandTitle:"Copy {method} command", saveFavorites:"Save to Favorites", removeFavorites:"Remove from Favorites",
+    saveFavorite:"Save to favorites", removeFavorite:"Remove from favorites", favoriteName:"Favorite {name}", copied:"Copied ✓",
+    installCommand:"Install Command", nativeNote:"This is a standalone {type} repo, not an installable SKILL.md entry. Use its native {method} command.",
+    pathCli:"N/A (CLI tool)", pathCollection:"Skill collection (repo root)", pathRoot:"SKILL.md (repo root)",
+    favoritesPack:"Your Favorites Pack", favoritesPackDesc:"An automatic personal bundle of every skill you saved with the star icon. Standalone CLI tools are excluded from pack copy commands.",
+    favoritesEmpty:"Your stash is empty. Save a skill with the bookmark icon to build your own pack.", more:"more", copyPack:"Copy pack", viewLeaderboard:"View on Leaderboard", browseSkills:"Browse skills", saveAllFavorites:"Save all to Favorites",
+    viewSkills:"View skills", auditAll:"All", auditStars:"≥10k stars", auditCountTitle:"Counts show skill entries and unique source repos",
+    auditSummary:"Showing {skills} from {repos} unique {repoWord}. Counts separate skill entries from source repos.", validLink:"Valid link ↗",
+    pickFallback:"Selected for the curated directory.", commandCopied:"{name} command copied", cliCopied:"CLI command copied",
+    toastGood:"Good stuff secured.", toastCopyFail:"Couldn't copy. Command selected instead.", toastNoPack:"No installable skill commands in this pack. CLI tools are excluded.",
+    toastRemoved:"{name} removed from favorites", toastSaved:"{name} saved to favorites", toastPackAdded:"Skills from \"{title}\" added to Favorites",
+    toastPackCopied:"{label} {n} skill commands copied.", toastExcluded:" CLI tools excluded: {n}.", favoritesPackLabel:"Favorites pack:", packLabel:"\"{title}\" pack:",
+    paletteFavorites:"Favorites", palettePacks:"Browse packs", paletteReset:"Reset filters", paletteTheme:"Switch theme", quickAction:"Quick action", pack:"Pack", recent:"Recent",
+    themeLight:"Switch to light theme", themeDark:"Switch to dark theme", loadFail:"<p><strong>Failed to load data/skills.json.</strong></p><p>Make sure the data/skills.json file exists and the site is served over HTTP.</p>"
+  },
+  id: {
+    title:"TrashSkill | Direktori Skill AI Pilihan trashgod", brandHome:"Beranda TrashSkill", mainNav:"Navigasi utama", mobileNav:"Navigasi mobile", language:"Bahasa", menu:"Menu", home:"Beranda",
+    handpicked:"Dipilih langsung oleh trashgod", heroTitle:"Temukan yang bagus.<br><em>Lewati yang sampah.</em>", heroLead:"Skill AI dan tool CLI pilihan, lengkap dengan tautan sumber dan cara install.",
+    homeSearchLabel:"Cari skill, tool, repository", search:"Cari", try:"Coba:", exampleSearches:"Contoh pencarian", aboutCreator:"Tentang kreator", mascotCaption:"SKILL.md diselamatkan",
+    picks:"Pilihan Trashgod", fullLeaderboard:"Lihat leaderboard bintang lengkap →", siteNumbers:"Angka TrashSkill", curatedEntries:"Entri Pilihan", sourceRepos:"Repo Sumber", clearLicenses:"Lisensi Jelas", categories:"Kategori",
+    entryTypes:"Tipe entri katalog", typeAgentSkill:"Skill Agent", typeCliTool:"Tool CLI", typeWorkflow:"Workflow", typeSkillCollection:"Koleksi Skill",
+    typeAgentDesc:"Entri SKILL.md terverifikasi, diinstall dengan npx skills add atau git clone.", typeCliDesc:"Tool command-line mandiri, diinstall dengan perintah aslinya, misalnya pip.",
+    typeWorkflowDesc:"Repo workflow yang di-clone dan dijalankan langsung, bukan diinstall sebagai skill.", typeCollectionDesc:"Bundel berisi banyak file SKILL.md, dibuka sebagai koleksi.",
+    whatSite:"Apa situs ini?", aboutShelf:"Satu rak bersih, bukan {repos} tab GitHub terbuka.",
+    aboutWhat:"Mencari file <code>SKILL.md</code> yang andal butuh terlalu banyak menggali. TrashSkill mengorganisasi skill teruji berdasarkan topik, memverifikasi lisensi repository secara jujur, dan memungkinkanmu membundel favorit menjadi satu paket siap salin untuk Claude Code, Cursor, Codex, atau Gemini CLI.",
+    builtCurated:"Dibuat & dikurasi oleh", builderRole:"Builder · Kurator · Web3 & AI",
+    aboutCreatorText:"Mengumpulkan workflow agent, tool motion graphics, dan checklist keamanan yang persis saya pakai di proyek saya sendiri, dibagikan secara publik dengan kredit kepada setiap pemilik repo asli.",
+    githubRepo:"Repo GitHub ↗", skillsDirectory:"Direktori Skill",
+    skillsIntro:"Cari, filter berdasarkan topik dan tipe, lalu salin perintah install terverifikasi untuk <strong>{entries}</strong> entri pilihan dari <strong>{repos}</strong> repository. Hanya entri SKILL.md terverifikasi yang memakai npx skills add.",
+    installGuide:"Panduan install dan agent yang kompatibel", tryNow:"Coba sekarang", copy:"Salin", worksAgents:"Kompatibel dengan agent", compatibleAgents:"Agent AI yang kompatibel",
+    agentNote:"Salin <code>SKILL.md</code> atau clone repo ke folder skill agent kamu.", leaderboard:"Leaderboard Skill", resetAll:"Reset semua filter",
+    clearSearch:"Bersihkan pencarian", sortSkills:"Urutkan skill", sortStars:"★ Bintang repo terbanyak", sortName:"Nama A-Z", category:"Kategori", filters:"Filter", viewMode:"Mode tampilan", table:"Tabel", cards:"Kartu",
+    activeFilters:"Filter aktif", reset:"Reset", apply:"Terapkan", directoryFilters:"Filter direktori", installMode:"Mode install", installModeAria:"Mode perintah install", tabFilter:"Filter tab leaderboard",
+    categoryFilter:"Filter kategori", typeFilter:"Filter tipe", type:"Tipe", loading:"Mencari di tempat rongsokan…", emptyTitle:"Tidak ada yang cocok di sini.",
+    emptyText:"Coba kata kunci lain, atau reset filter kategori, tipe, dan tab.", resetFilters:"Reset filter",
+    packsTitle:"Paket Pilihan", packsIntro:"Bundel skill pilihan per workflow, supaya kamu bisa menyalin satu set perintah install sekaligus, termasuk paket dinamis yang dibuat dari skill yang kamu tandai sebagai favorit.",
+    topicCategories:"Kategori Topik", topicsIntro:"Jelajahi semua {entries} entri berdasarkan bidang kerja. Klik kartu topik untuk membuka leaderboard dengan filter itu sudah diterapkan.",
+    creatorsTitle:"Kreator & Repo Sumber", creatorsIntro:"Ke-{repos} repository GitHub sumber yang masuk kurasi TrashSkill, diurutkan berdasarkan bintang repo.",
+    sourceRepository:"Repository Sumber", skillsHeader:"SKILL", license:"Lisensi", githubStars:"Bintang GitHub", action:"Aksi",
+    auditsAria:"Audit Keamanan dan Lisensi", auditsTitle:"Audit & Lisensi", auditsIntro:"Ringkasan transparan lisensi dan reputasi repo sumber untuk setiap skill di TrashSkill.",
+    honestNote:"<strong>Catatan jujur:</strong> Berbeda dengan scanner otomatis pihak ketiga (seperti Gen/Socket/Snyk), TrashSkill saat ini memverifikasi <strong>kejelasan lisensi</strong>, <strong>reputasi bintang repo sumber</strong>, dan <strong>tautan sumber asli</strong>. Selalu review <code>SKILL.md</code> dan script apa pun di repo sebelum install.",
+    skillRepo:"Skill & Repo", repoReputation:"Reputasi Repo", source:"Sumber", docsAria:"Dokumentasi TrashSkill", documentation:"Dokumentasi",
+    docsIntro:"Panduan singkat tentang cara katalog TrashSkill bekerja, perbedaan metode install, dan cara memilih skill yang aman untuk agent AI kamu.", docsMenu:"Menu dokumentasi",
+    overview:"Ringkasan", howInstall:"Cara Install", aboutPacks:"Tentang Paket", rankingAudits:"Peringkat & Audit", faq:"FAQ",
+    notFoundAria:"Halaman tidak ditemukan", notFoundTitle:"Sepertinya halaman ini sudah dibuang.", notFoundText:"Yang bagus masih ada di direktori.", backGood:"Kembali ke yang bagus",
+    navSkills:"Skill", navPacks:"Paket", navTopics:"Topik", navCreators:"Kreator", navAudits:"Audit", navDocs:"Dokumen", footerBrowse:"Jelajahi", footerAgents:"Agent AI", footerProject:"Proyek",
+    allSkills:"Semua skill", popularRepos:"Repo populer", packsLower:"Paket pilihan", auditsLower:"Audit & lisensi", howInstallLower:"Cara install", aboutPacksLower:"Tentang paket", rankingLower:"Peringkat & audit",
+    siteRepo:"Repo situs ini", footerBuilt:"Dibuat oleh <strong>trashgod</strong>. Tanpa sampah. Hanya tool bagus. Semua skill tetap milik pemilik repo masing-masing.",
+    closeDetails:"Tutup detail", footerSource:"Repo Sumber", pathRepo:"Path di Repo", chooseInstallMode:"Pilih mode install", viewSkillMd:"Lihat SKILL.md", openRepo:"Buka Repository",
+    commandPalette:"Palet perintah", paletteSearch:"Pencarian palet perintah", paletteResults:"Hasil palet perintah", paletteHint:"Tombol panah untuk memilih · Enter untuk membuka · Escape untuk menutup",
+    browseEntries:"Jelajahi {n} entri →", agents:"{n} agent", footerCounts:"{entries} entri · {repos} repo · {categories} kategori",
+    homeStatLine:"<strong>{entries}</strong> entri <span>/</span> <strong>{repos}</strong> repo <span>/</span> <strong>{categories}</strong> kategori",
+    all:"Semua", favorites:"Favorit", popularTab:"Dari repo ≥1k★", allTypes:"Semua tipe", skill:"skill", skills:"skill", repo:"repo", repos:"repo",
+    entriesOf:"{shown} dari {total} entri", topicMeta:"topik {value}", typeMeta:"tipe {value}", modeMeta:"mode {mode}", moreInRepo:"+{n} lagi di repo ini",
+    copyCommandFor:"Salin perintah {method} untuk {name}", copyCommandTitle:"Salin perintah {method}", saveFavorites:"Simpan ke Favorit", removeFavorites:"Hapus dari Favorit",
+    saveFavorite:"Simpan ke favorit", removeFavorite:"Hapus dari favorit", favoriteName:"Favoritkan {name}", copied:"Tersalin ✓",
+    installCommand:"Perintah Install", nativeNote:"Ini repo {type} mandiri, bukan entri SKILL.md yang bisa diinstall. Gunakan perintah asli {method}-nya.",
+    pathCli:"N/A (tool CLI)", pathCollection:"Koleksi skill (root repo)", pathRoot:"SKILL.md (root repo)",
+    favoritesPack:"Paket Favoritmu", favoritesPackDesc:"Bundel personal otomatis dari setiap skill yang kamu simpan dengan ikon bintang. Tool CLI mandiri dikecualikan dari perintah salin paket.",
+    favoritesEmpty:"Simpananmu masih kosong. Simpan skill dengan ikon bookmark untuk membuat paketmu sendiri.", more:"lagi", copyPack:"Salin paket", viewLeaderboard:"Lihat di Leaderboard", browseSkills:"Jelajahi skill", saveAllFavorites:"Simpan semua ke Favorit",
+    viewSkills:"Lihat skill", auditAll:"Semua", auditStars:"≥10k bintang", auditCountTitle:"Jumlah menampilkan entri skill dan repo sumber unik",
+    auditSummary:"Menampilkan {skills} dari {repos} {repoWord} unik. Jumlah memisahkan entri skill dari repo sumber.", validLink:"Tautan valid ↗",
+    pickFallback:"Dipilih untuk direktori kurasi.", commandCopied:"Perintah {name} tersalin", cliCopied:"Perintah CLI tersalin",
+    toastGood:"Barang bagus berhasil diamankan.", toastCopyFail:"Gagal menyalin. Perintah dipilih sebagai gantinya.", toastNoPack:"Tidak ada perintah skill yang bisa diinstall di paket ini. Tool CLI dikecualikan.",
+    toastRemoved:"{name} dihapus dari favorit", toastSaved:"{name} disimpan ke favorit", toastPackAdded:"Skill dari \"{title}\" ditambahkan ke Favorit",
+    toastPackCopied:"{label} {n} perintah skill tersalin.", toastExcluded:" Tool CLI dikecualikan: {n}.", favoritesPackLabel:"Paket favorit:", packLabel:"Paket \"{title}\":",
+    paletteFavorites:"Favorit", palettePacks:"Jelajahi paket", paletteReset:"Reset filter", paletteTheme:"Ganti tema", quickAction:"Aksi cepat", pack:"Paket", recent:"Terakhir dibuka",
+    themeLight:"Ganti ke tema terang", themeDark:"Ganti ke tema gelap", loadFail:"<p><strong>Gagal memuat data/skills.json.</strong></p><p>Pastikan file data/skills.json ada dan situs disajikan lewat HTTP.</p>"
+  }
+};
+function t(key, vars = {}) {
+  let text = I18N_KEYS[currentLang]?.[key] || I18N_KEYS.en[key] || key;
+  Object.entries(vars).forEach(([name, value]) => { text = text.replaceAll(`{${name}}`, value); });
+  return text;
+}
+function i18nVars() {
+  const entries = SKILLS.length || 92;
+  const repos = SKILLS.length ? countUniqueRepos(SKILLS) : 22;
+  const categories = SKILLS.length ? new Set(SKILLS.map(s => s.category)).size : 8;
+  return { n: entries, entries, repos, categories };
+}
+
+// Bilingual UI chrome. Technical identifiers and install commands stay untouched.
+const I18N_ID = {
+  "Skills":"Skill","Packs":"Paket","Topics":"Topik","Creators":"Kreator","Audits":"Audit","Docs":"Dokumen","Menu":"Menu",
+  "Handpicked by trashgod":"Dipilih langsung oleh trashgod","Find the good stuff.":"Temukan yang bagus.","Skip the trash.":"Lewati yang sampah.",
+  "Handpicked AI skills and CLI tools, with source links and install instructions.":"Skill AI dan tool CLI pilihan, lengkap dengan tautan sumber dan cara install.",
+  "Search":"Cari","Try:":"Coba:","About the creator":"Tentang kreator","entries":"entri","repos":"repo","categories":"kategori",
+  "Trashgod's Picks":"Pilihan Trashgod","View full star leaderboard →":"Lihat leaderboard bintang lengkap →",
+  "Interrogate the plan before code exists.":"Interogasi rencananya sebelum kode dibuat.",
+  "Curator note: featured because planning questions belong before implementation.":"Catatan kurator: pertanyaan perencanaan memang harus datang sebelum implementasi.",
+  "Turn HTML into video with real timing control.":"Ubah HTML jadi video dengan kontrol timing nyata.",
+  "Curator note: strong pick when you want code-driven video timing without a heavy timeline editor.":"Catatan kurator: pilihan kuat saat kamu ingin timing video berbasis kode tanpa editor timeline yang berat.",
+  "Find the next useful skill without digging blindly.":"Temukan skill berguna berikutnya tanpa menggali membabi buta.",
+  "Curator note: featured as the discovery entry point for this catalog.":"Catatan kurator: titik awal penemuan untuk katalog ini.",
+  "Skills Directory":"Direktori Skill","Skill Leaderboard":"Leaderboard Skill","Reset all filters":"Reset semua filter","Filters":"Filter","Reset":"Reset","Apply":"Terapkan",
+  "★ Most repo stars":"★ Bintang repo terbanyak","Name A-Z":"Nama A-Z","Category":"Kategori","Table":"Tabel","Cards":"Kartu",
+  "All":"Semua","Favorites":"Favorit","Install mode":"Mode install","Type":"Tipe","All types":"Semua tipe",
+  "Nothing but trash here.":"Tidak ada yang cocok di sini.","Try a different search keyword, or reset the category, type, and tab filters.":"Coba kata kunci lain, atau reset filter kategori, tipe, dan tab.",
+  "Your stash is empty.":"Simpananmu masih kosong.","Browse skills":"Jelajahi skill","Copy pack":"Salin paket","View on Leaderboard":"Lihat di Leaderboard",
+  "Curated Packs":"Paket Pilihan","Curated packs":"Paket pilihan","About Packs":"Tentang Paket","About packs":"Tentang paket",
+  "Creators & Source Repos":"Kreator & Repo Sumber","Source Repos":"Repo Sumber","GitHub Stars":"Bintang GitHub",
+  "Audits & Licenses":"Audit & Lisensi","Audits & licenses":"Audit & lisensi","License":"Lisensi","Repo Reputation":"Reputasi Repo","Clear Licenses":"Lisensi Jelas",
+  "Documentation":"Dokumentasi","Overview":"Ringkasan","How to Install":"Cara Install","How to install":"Cara install","Ranking & Audits":"Peringkat & Audit","Ranking & audits":"Peringkat & audit","FAQ":"FAQ",
+  "View SKILL.md":"Lihat SKILL.md","Open Repository":"Buka Repository","Save to Favorites":"Simpan ke Favorit","Copy Install Command":"Salin Perintah Install",
+  "Install Command":"Perintah Install","Path in Repo":"Path di Repo","Source Repository":"Repository Sumber",
+  "Looks like this page got trashed.":"Sepertinya halaman ini sudah dibuang.","The good stuff is still in the directory.":"Yang bagus masih ada di direktori.","Back to the good stuff":"Kembali ke yang bagus",
+  "Searching the junkyard…":"Mencari di tempat rongsokan…","Arrow keys to choose · Enter to open · Escape to close":"Tombol panah untuk memilih · Enter untuk membuka · Escape untuk menutup",
+  "Install guide and compatible agents":"Panduan install dan agent yang kompatibel","Works with agents":"Kompatibel dengan agent",
+  "Verified SKILL.md entries installed with npx skills add or git clone.":"Entri SKILL.md terverifikasi, diinstall dengan npx skills add atau git clone.",
+  "Standalone command-line tools installed with their native command, such as pip.":"Tool command-line mandiri, diinstall dengan perintah aslinya, misalnya pip.",
+  "Bundles containing many SKILL.md files, opened as a collection.":"Bundel berisi banyak file SKILL.md, dibuka sebagai koleksi.",
+  "Runnable workflow repos cloned and run directly, not installed as skills.":"Repo workflow yang di-clone dan dijalankan langsung, bukan diinstall sebagai skill.",
+  "Explore all 92 entries by work domain. Click a topic card to open the leaderboard with that filter already applied.":"Jelajahi semua 92 entri berdasarkan bidang kerja. Klik kartu topik untuk membuka leaderboard dengan filter itu.",
+  "A transparent summary of the license and source-repo reputation for every skill on TrashSkill.":"Ringkasan transparan lisensi dan reputasi repo sumber untuk setiap skill di TrashSkill.",
+  "One clean shelf instead of":"Satu rak bersih, bukan","open GitHub tabs.":"tab GitHub terbuka.",
+  "Search, filter by topic and type, and copy verified install commands for":"Cari, filter berdasarkan topik dan tipe, lalu salin perintah install terverifikasi untuk",
+  "curated entries across":"entri pilihan dari","repositories. Only verified SKILL.md entries use npx skills add.":"repository. Hanya entri SKILL.md terverifikasi yang memakai npx skills add.",
+  "The":"Ke-","source GitHub repositories included in the TrashSkill curation, sorted by repo stars.":"repository GitHub sumber dalam kurasi TrashSkill, diurutkan berdasarkan bintang repo.",
+  "Built by":"Dibuat oleh",". No garbage. Just good tools. All skills remain the property of their respective repo owners.":". Tanpa sampah. Hanya tool bagus. Semua skill tetap milik pemilik repo masing-masing.",
+  "All skills":"Semua skill","Popular repos":"Repo populer","This site's repo":"Repo situs ini","Try it now":"Coba sekarang","GitHub Repo ↗":"Repo GitHub ↗",
+  "Browse 92 entries →":"Jelajahi 92 entri →","Copy":"Salin","Save":"Simpan","Remove":"Hapus","Close":"Tutup","Switch theme":"Ganti tema","Quick action":"Aksi cepat","Favorites":"Favorit","Browse packs":"Jelajahi paket","Reset filters":"Reset filter"
+};
+const I18N_PLACEHOLDERS_ID = {
+  "Search skills, repos, or keywords…":"Cari skill, repo, atau kata kunci…",
+  "Search skills, tools, repositories":"Cari skill, tool, repository",
+  "Search skills, tools, repositories...":"Cari skill, tool, repository...",
+  "Search skills and packs":"Cari skill dan paket","Search skills, packs, and actions…":"Cari skill, paket, dan aksi…","Search skills, tools, repositories…":"Cari skill, tool, repository…"
 };
 
 // State
@@ -188,21 +418,21 @@ function fmtStars(n) {
   return String(n);
 }
 function skillKey(s) { return `${s.repo}::${s.name}`; }
-function skillCountLabel(n) { return `${n} ${n === 1 ? "skill" : "skills"}`; }
+function skillCountLabel(n) { return `${n} ${t(n === 1 ? "skill" : "skills")}`; }
 function countUniqueRepos(list) {
   return new Set(list.map(s => s.repo)).size;
 }
 function skillRepoCountLabel(list) {
   const repos = countUniqueRepos(list);
-  return `${skillCountLabel(list.length)} · ${repos} ${repos === 1 ? "repo" : "repos"}`;
+  return `${skillCountLabel(list.length)} · ${repos} ${t(repos === 1 ? "repo" : "repos")}`;
 }
 function skillMdUrl(s) {
   return s.skill_md_url || null;
 }
 function modalPathLabel(s) {
-  if (s.type === "cli-tool") return "N/A (CLI tool)";
-  if (s.type === "skill-collection") return "Skill collection (repo root)";
-  if (!s.path || s.path === ".") return "SKILL.md (repo root)";
+  if (s.type === "cli-tool") return t("pathCli");
+  if (s.type === "skill-collection") return t("pathCollection");
+  if (!s.path || s.path === ".") return t("pathRoot");
   return `${s.path.replace(/\/+$/, "")}/SKILL.md`;
 }
 function skillGithubUrl(s) {
@@ -224,7 +454,7 @@ function installMethodLabel(s, mode) {
   return "command";
 }
 function copyInstallLabel(s, mode) {
-  return `Copy ${installMethodLabel(s, mode)}`;
+  return `${t("copy")} ${installMethodLabel(s, mode)}`;
 }
 function repoTier(stars) {
   if (stars >= 10000) return { label: "Repo ≥10k★", cls: "status-ok" };
@@ -271,16 +501,16 @@ async function copyText(text, btn, label) {
         selection.removeAllRanges();
         selection.addRange(range);
       }
-      showToast("Couldn't copy. Command selected instead.");
+      showToast(t("toastCopyFail"));
       return;
     }
     ta.remove();
   }
-  showToast(label ? `${label}. Good stuff secured.` : "Command copied. Good stuff secured.");
+  showToast(label ? `${label}. ${t("toastGood")}` : `${t("commandCopied", {name:""}).trim()}. ${t("toastGood")}`);
   if (btn) {
     if (!btn.dataset.copyLabel) btn.dataset.copyLabel = btn.innerHTML;
     btn.classList.add("done");
-    if (btn.textContent.trim().length > 1) btn.textContent = "Copied ✓";
+    if (btn.textContent.trim().length > 1) btn.textContent = t("copied");
     clearTimeout(btn._copyTimer);
     btn._copyTimer = setTimeout(() => {
       btn.classList.remove("done");
@@ -326,10 +556,10 @@ function syncUrlState(mode = "replace") {
   if (current !== targetFull) history[mode === "push" ? "pushState" : "replaceState"](null, "", target);
   lastHandledHash = window.location.hash;
 }
-const SORT_LABELS = { stars: "★ Most repo stars", name: "Name A-Z", category: "Category" };
+const SORT_LABELS = { stars: "sortStars", name: "sortName", category: "category" };
 function syncSortControl() {
   const label = document.getElementById("sort-button-label");
-  if (label) label.textContent = SORT_LABELS[state.sort] || SORT_LABELS.stars;
+  if (label) label.textContent = t(SORT_LABELS[state.sort] || SORT_LABELS.stars);
   document.querySelectorAll("[data-sort-value]").forEach(option => {
     option.setAttribute("aria-selected", String(option.dataset.sortValue === state.sort));
     option.classList.toggle("selected", option.dataset.sortValue === state.sort);
@@ -399,8 +629,11 @@ function setView(viewName, options = {}) {
   document.getElementById("mobile-menu-btn").setAttribute("aria-expanded", "false");
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (viewName === "packs") renderPacks();
+  if (viewName === "creators") renderCreators();
+  if (viewName === "topics") renderTopics();
   if (viewName === "audits") renderAudits();
   if (viewName === "docs") renderDocs();
+  if (typeof applyLanguage === "function") applyLanguage(currentLang);
 }
 
 document.querySelectorAll("[data-nav]").forEach(btn => {
@@ -438,7 +671,7 @@ document.getElementById("hero-cli-copy").addEventListener("click", e => {
   const cmd = state.cliMode === "npx"
     ? "npx skills add anthropics/skills"
     : "git clone https://github.com/anthropics/skills.git";
-  copyText(cmd, e.currentTarget, "CLI command copied");
+  copyText(cmd, e.currentTarget, t("cliCopied"));
 });
 
 function renderHomePicks() {
@@ -453,6 +686,11 @@ function renderHomePicks() {
       return true;
     }).slice(0, 3);
   }
+  const pickNotesId = {
+    "grill-me": ["Interogasi rencananya sebelum kode dibuat.", "Catatan kurator: pertanyaan perencanaan memang harus datang sebelum implementasi."],
+    "hyperframes": ["Ubah HTML jadi video dengan kontrol timing nyata.", "Catatan kurator: pilihan kuat saat kamu ingin timing video berbasis kode tanpa editor timeline yang berat."],
+    "find-skills": ["Temukan skill berguna berikutnya tanpa menggali membabi buta.", "Catatan kurator: titik awal penemuan untuk katalog ini."]
+  };
   const pickNotes = {
     "grill-me": ["Interrogate the plan before code exists.", "Curator note: featured because planning questions belong before implementation."],
     "hyperframes": ["Turn HTML into video with real timing control.", "Curator note: strong pick when you want code-driven video timing without a heavy timeline editor."],
@@ -464,7 +702,7 @@ function renderHomePicks() {
     "find-skills": '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>'
   };
   container.innerHTML = picks.map((s, idx) => {
-    const note = pickNotes[s.name] || [s.desc, "Selected for the curated directory."];
+    const note = (currentLang === "id" ? pickNotesId[s.name] : pickNotes[s.name]) || [s.desc, t("pickFallback")];
     return `
     <article class="pick-card">
       <div class="pick-art"><span class="pick-icon-badge">${pickIcons[s.name] || pickIcons["find-skills"]}</span><span>${String(idx + 1).padStart(2, "0")}</span></div>
@@ -516,7 +754,7 @@ function renderCategories() {
     const active = state.category === c ? " active" : "";
     const dot = c === "All" ? "" : `<span class="cat-dot" style="background:${color}"></span>`;
     const count = c === "All" ? scoped.length : (counts[c] || 0);
-    return `<button type="button" class="chip${active}" data-cat="${esc(c)}">${dot}${esc(catLabel(c))} · ${count}</button>`;
+    return `<button type="button" class="chip${active}" data-cat="${esc(c)}">${dot}${esc(c === "All" ? t("all") : catLabel(c))} · ${count}</button>`;
   }).join("");
 
   document.querySelectorAll("#category-chips .chip").forEach(b => {
@@ -542,6 +780,7 @@ function renderCategories() {
 function updateTabButtons() {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === state.tab));
   document.getElementById("tab-all-count").textContent = SKILLS.length;
+  document.getElementById("tab-pop-label").textContent = t("popularTab");
   document.getElementById("tab-pop-count").textContent = skillRepoCountLabel(SKILLS.filter(s => s.stars >= 1000));
   document.getElementById("tab-saved-count").textContent = state.bookmarks.size;
 }
@@ -565,6 +804,9 @@ function getFilteredSkills(options = {}) {
 }
 
 function renderTypeFilters() {
+  document.querySelectorAll("[data-type-label]").forEach(el => {
+    el.textContent = el.dataset.typeLabel === "All" ? t("allTypes") : typeLabel(el.dataset.typeLabel);
+  });
   const scoped = getFilteredSkills({ ignoreType: true });
   document.querySelectorAll("[data-type-count]").forEach(el => {
     const type = el.dataset.typeCount;
@@ -581,11 +823,11 @@ function renderSkills() {
   updateTabButtons();
   renderTypeFilters();
   const list = getFilteredSkills();
-  const metaParts = [`${list.length} of ${SKILLS.length} entries`];
-  if (state.category !== "All") metaParts.push(`topic ${catLabel(state.category)}`);
-  if (state.type !== "All") metaParts.push(`type ${typeLabel(state.type)}`);
+  const metaParts = [t("entriesOf", {shown:list.length,total:SKILLS.length})];
+  if (state.category !== "All") metaParts.push(t("topicMeta", {value:catLabel(state.category)}));
+  if (state.type !== "All") metaParts.push(t("typeMeta", {value:typeLabel(state.type)}));
   if (state.query.trim()) metaParts.push(`"${state.query.trim()}"`);
-  metaParts.push(`${state.cliMode} mode`);
+  metaParts.push(t("modeMeta", {mode:state.cliMode}));
   document.getElementById("result-meta").textContent = metaParts.join(" · ");
   const resetAllBtn = document.getElementById("reset-all-filters-btn");
   if (resetAllBtn) {
@@ -595,7 +837,7 @@ function renderSkills() {
   if (state.query.trim()) activeFilters.push({ key: "query", label: `"${state.query.trim()}"` });
   if (state.category !== "All") activeFilters.push({ key: "category", label: catLabel(state.category) });
   if (state.type !== "All") activeFilters.push({ key: "type", label: typeLabel(state.type) });
-  if (state.tab !== "all") activeFilters.push({ key: "tab", label: state.tab === "popular" ? "From ≥1k★ repos" : "Favorites" });
+  if (state.tab !== "all") activeFilters.push({ key: "tab", label: state.tab === "popular" ? t("popularTab") : t("favorites") });
   const activeChips = document.getElementById("active-filter-chips");
   if (activeChips) {
     activeChips.innerHTML = activeFilters.map(f => `<button type="button" class="active-filter-chip" data-remove-filter="${f.key}">${esc(f.label)} ×</button>`).join("");
@@ -626,11 +868,11 @@ function renderSkills() {
           <thead>
             <tr>
               <th>#</th>
-              <th>Skill</th>
-              <th>Category</th>
-              <th>License</th>
-              <th class="num">Repo Stars</th>
-              <th class="num">Action</th>
+              <th>${t("navSkills")}</th>
+              <th>${t("category")}</th>
+              <th>${t("license")}</th>
+              <th class="num">${t("githubStars")}</th>
+              <th class="num">${t("action")}</th>
             </tr>
           </thead>
           <tbody>
@@ -646,7 +888,7 @@ function renderSkills() {
                     <button type="button" class="skill-title-btn" data-open-key="${esc(key)}">${esc(s.name)}</button>
                     <div class="skill-sub">
                       <span class="repo-mono">${esc(s.repo)}</span>
-                      ${repoMap[s.repo].count > 1 ? `<span>+${repoMap[s.repo].count - 1} more in this repo</span>` : ""}
+                      ${repoMap[s.repo].count > 1 ? `<span>${t("moreInRepo", {n:repoMap[s.repo].count - 1})}</span>` : ""}
                       ${typeBadge(s)}
                     </div>
                     <div class="skill-desc-line" title="${esc(s.desc)}">${esc(s.desc)}</div>
@@ -655,8 +897,8 @@ function renderSkills() {
                   <td><span class="license-pill${copyleft}">${esc(s.license)}</span></td>
                   <td class="num"><span class="mono-val">★ ${fmtStars(s.stars)}</span></td>
                   <td class="actions-cell">
-                    <button type="button" class="icon-btn" title="${copyInstallLabel(s, state.cliMode)} command" aria-label="${copyInstallLabel(s, state.cliMode)} command for ${esc(s.name)}" data-copy-key="${esc(key)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-                    <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" title="${saved ? "Remove from favorites" : "Save to favorites"}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${bookmarkIcon(saved)}</button>
+                    <button type="button" class="icon-btn" title="${esc(t("copyCommandTitle", {method:installMethodLabel(s, state.cliMode)}))}" aria-label="${esc(t("copyCommandFor", {method:installMethodLabel(s, state.cliMode), name:s.name}))}" data-copy-key="${esc(key)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                    <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" title="${saved ? t("removeFavorite") : t("saveFavorite")}" aria-label="${esc(t("favoriteName", {name:s.name}))}" data-bookmark-key="${esc(key)}">${bookmarkIcon(saved)}</button>
                   </td>
                 </tr>`;
             }).join("")}
@@ -682,7 +924,7 @@ function renderSkills() {
                   <div class="skill-card-repo">${esc(s.repo)}</div>
                   </div>
                 </div>
-                <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" aria-label="Favorite ${esc(s.name)}" data-bookmark-key="${esc(key)}">${bookmarkIcon(saved)}</button>
+                <button type="button" class="icon-btn${saved ? " bookmarked" : ""}" aria-label="${esc(t("favoriteName", {name:s.name}))}" data-bookmark-key="${esc(key)}">${bookmarkIcon(saved)}</button>
               </div>
               <p>${esc(s.desc)}</p>
               <div class="skill-card-meta">
@@ -707,7 +949,7 @@ function renderSkills() {
   container.querySelectorAll("[data-copy-key]").forEach(b => {
     b.addEventListener("click", () => {
       const s = SKILLS.find(x => skillKey(x) === b.dataset.copyKey);
-      if (s) copyText(getInstallCmd(s, state.cliMode), b, `${s.name} command copied`);
+      if (s) copyText(getInstallCmd(s, state.cliMode), b, t("commandCopied", {name:s.name}));
     });
   });
   container.querySelectorAll("[data-bookmark-key]").forEach(b => {
@@ -719,17 +961,17 @@ function toggleBookmark(key) {
   const s = SKILLS.find(x => skillKey(x) === key);
   if (state.bookmarks.has(key)) {
     state.bookmarks.delete(key);
-    showToast(`${s ? s.name : "Skill"} removed from favorites`);
+    showToast(t("toastRemoved", {name:s ? s.name : t("navSkills")}));
   } else {
     state.bookmarks.add(key);
-    showToast(`${s ? s.name : "Skill"} saved to favorites`);
+    showToast(t("toastSaved", {name:s ? s.name : t("navSkills")}));
   }
   saveBookmarks();
   renderCategories();
   renderSkills();
   if (state.view === "packs") renderPacks();
   if (state.selectedSkill && skillKey(state.selectedSkill) === key) {
-    document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(key) ? "Remove from Favorites" : "Save to Favorites";
+    document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(key) ? t("removeFavorites") : t("saveFavorites");
   }
 }
 
@@ -765,12 +1007,16 @@ function openSkillModal(key) {
   skillMdLink.hidden = !mdUrl;
   if (mdUrl) skillMdLink.href = mdUrl;
   document.getElementById("modal-github-link").href = `https://github.com/${s.repo}`;
-  document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(key) ? "Remove from Favorites" : "Save to Favorites";
+  document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(key) ? t("removeFavorites") : t("saveFavorites");
   const copyBtn = document.getElementById("modal-copy-btn");
   clearTimeout(copyBtn._copyTimer);
   copyBtn.classList.remove("done");
   copyBtn.textContent = copyInstallLabel(s, state.modalMode);
   copyBtn.dataset.copyLabel = copyBtn.textContent;
+  updateModalMode();
+  if (typeof applyLanguage === "function") applyLanguage(currentLang);
+  document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(key) ? t("removeFavorites") : t("saveFavorites");
+  document.getElementById("modal-path").textContent = modalPathLabel(s);
   updateModalMode();
   modal.classList.add("open");
   setBackgroundInert(true);
@@ -793,12 +1039,12 @@ function updateModalMode() {
   if (noteEl) {
     noteEl.hidden = !nativeOnly;
     noteEl.textContent = nativeOnly
-      ? `This is a standalone ${typeLabel(s.type).toLowerCase()} repo, not an installable SKILL.md entry. Use its native ${installMethodLabel(s, state.modalMode)} command.`
+      ? t("nativeNote", {type:typeLabel(s.type).toLowerCase(), method:installMethodLabel(s, state.modalMode)})
       : "";
   }
   document.querySelectorAll("[data-modal-mode]").forEach(b => b.classList.toggle("active", b.dataset.modalMode === state.modalMode));
   const cmd = getInstallCmd(s, state.modalMode);
-  document.getElementById("modal-install-label").textContent = `Install Command · ${typeLabel(s.type)} · ${installMethodLabel(s, state.modalMode)}`;
+  document.getElementById("modal-install-label").textContent = `${t("installCommand")} · ${typeLabel(s.type)} · ${installMethodLabel(s, state.modalMode)}`;
   document.getElementById("modal-cmd-code").innerHTML = `<span class="cli-prompt">$</span>${esc(cmd)}`;
   const copyBtn = document.getElementById("modal-copy-btn");
   copyBtn.textContent = copyInstallLabel(s, state.modalMode);
@@ -825,7 +1071,7 @@ document.querySelectorAll("[data-modal-mode]").forEach(b => {
 });
 document.getElementById("modal-copy-btn").addEventListener("click", e => {
   if (!state.selectedSkill) return;
-  copyText(getInstallCmd(state.selectedSkill, state.modalMode), e.currentTarget, `${state.selectedSkill.name} command copied`);
+  copyText(getInstallCmd(state.selectedSkill, state.modalMode), e.currentTarget, t("commandCopied", {name:state.selectedSkill.name}));
 });
 document.getElementById("modal-bookmark-btn").addEventListener("click", () => {
   if (!state.selectedSkill) return;
@@ -845,11 +1091,11 @@ function packCopyPayload(items) {
 function copyPackItems(items, btn, label) {
   const payload = packCopyPayload(items);
   if (!payload.cmds.length) {
-    showToast("No installable skill commands in this pack. CLI tools are excluded.");
+    showToast(t("toastNoPack"));
     return;
   }
-  const suffix = payload.excluded ? ` CLI tools excluded: ${payload.excluded}.` : "";
-  copyText(payload.cmds.join("\n"), btn, `${label} ${payload.cmds.length} skill commands copied.${suffix}`);
+  const suffix = payload.excluded ? t("toastExcluded", {n:payload.excluded}) : "";
+  copyText(payload.cmds.join("\n"), btn, `${t("toastPackCopied", {label, n:payload.cmds.length})}${suffix}`);
 }
 
 // Packs View
@@ -861,19 +1107,19 @@ function renderPacks() {
   const customCard = `
     <article class="pack-card favorites-pack" style="--pack-accent:var(--accent)">
       <div class="pack-top">
-        <h3><span class="pack-dot"></span>Your Favorites Pack</h3>
+        <h3><span class="pack-dot"></span>${t("favoritesPack")}</h3>
         <span class="license-pill">${skillCountLabel(savedSkills.length)}</span>
       </div>
-      <p class="pack-desc">${savedSkills.length ? "An automatic personal bundle of every skill you saved with the star icon. Standalone CLI tools are excluded from pack copy commands." : "Your stash is empty. Save a skill with the bookmark icon to build your own pack."}</p>
+      <p class="pack-desc">${savedSkills.length ? t("favoritesPackDesc") : t("favoritesEmpty")}</p>
       <div class="tag-list">
         ${savedSkills.slice(0, 8).map(s => `<span class="mini-tag">${esc(s.name)}</span>`).join("")}
-        ${savedSkills.length > 8 ? `<span class="mini-tag">+${savedSkills.length - 8} more</span>` : ""}
+        ${savedSkills.length > 8 ? `<span class="mini-tag">+${savedSkills.length - 8} ${t("more")}</span>` : ""}
       </div>
       <div class="pack-actions">
         ${savedSkills.length
-          ? `<button type="button" class="btn-primary" id="copy-saved-pack">Copy pack</button>
-             <button type="button" class="btn-ghost" id="view-saved-tab">View on Leaderboard</button>`
-          : `<button type="button" class="btn-ghost" data-nav-inline="skills">Browse skills</button>`}
+          ? `<button type="button" class="btn-primary" id="copy-saved-pack">${t("copyPack")}</button>
+             <button type="button" class="btn-ghost" id="view-saved-tab">${t("viewLeaderboard")}</button>`
+          : `<button type="button" class="btn-ghost" data-nav-inline="skills">${t("browseSkills")}</button>`}
       </div>
     </article>`;
 
@@ -884,16 +1130,16 @@ function renderPacks() {
     return `
       <article class="pack-card" style="--pack-accent:${accent}">
         <div class="pack-top">
-          <h3><span class="pack-dot"></span>${esc(p.title)}</h3>
+          <h3><span class="pack-dot"></span>${esc(currentLang === "id" ? p.titleId : p.title)}</h3>
           <span class="license-pill">${skillCountLabel(items.length)}</span>
         </div>
-        <p class="pack-desc">${esc(p.desc)}</p>
+        <p class="pack-desc">${esc(currentLang === "id" ? p.descId : p.desc)}</p>
         <div class="tag-list">
           ${items.map(s => `<span class="mini-tag">${esc(s.name)}</span>`).join("")}
         </div>
         <div class="pack-actions">
-          <button type="button" class="${pi === 0 ? "btn-primary" : "btn-ghost"}" data-copy-pack="${esc(p.id)}">Copy pack</button>
-          <button type="button" class="btn-ghost" data-bookmark-pack="${esc(p.id)}">Save all to Favorites</button>
+          <button type="button" class="${pi === 0 ? "btn-primary" : "btn-ghost"}" data-copy-pack="${esc(p.id)}">${t("copyPack")}</button>
+          <button type="button" class="btn-ghost" data-bookmark-pack="${esc(p.id)}">${t("saveAllFavorites")}</button>
         </div>
       </article>`;
   }).join("");
@@ -903,7 +1149,7 @@ function renderPacks() {
   const copySavedBtn = document.getElementById("copy-saved-pack");
   if (copySavedBtn) {
     copySavedBtn.addEventListener("click", () => {
-      copyPackItems(savedSkills, copySavedBtn, "Favorites pack:");
+      copyPackItems(savedSkills, copySavedBtn, t("favoritesPackLabel"));
     });
   }
   const viewSavedBtn = document.getElementById("view-saved-tab");
@@ -921,7 +1167,7 @@ function renderPacks() {
     b.addEventListener("click", () => {
       const p = CURATED_PACKS.find(x => x.id === b.dataset.copyPack);
       const items = p.skills.map(n => SKILLS.find(s => s.name === n)).filter(Boolean);
-      copyPackItems(items, b, `"${p.title}" pack:`);
+      copyPackItems(items, b, t("packLabel", {title:currentLang === "id" ? p.titleId : p.title}));
     });
   });
   grid.querySelectorAll("[data-bookmark-pack]").forEach(b => {
@@ -935,7 +1181,7 @@ function renderPacks() {
       updateTabButtons();
       renderCategories();
       renderPacks();
-      showToast(`Skills from "${p.title}" added to Favorites`);
+      showToast(t("toastPackAdded", {title:currentLang === "id" ? p.titleId : p.title}));
     });
   });
 }
@@ -956,9 +1202,9 @@ function renderTopics() {
       <button type="button" class="topic-card" data-open-topic="${esc(cat)}">
         <div class="topic-top">
           <h3 style="display:flex;align-items:center;gap:8px"><span class="cat-dot" style="background:${color};width:9px;height:9px"></span>${esc(catLabel(cat))}</h3>
-          <span class="license-pill">${counts[cat]} skills</span>
+          <span class="license-pill">${skillCountLabel(counts[cat])}</span>
         </div>
-        <p class="topic-desc">${esc(TOPIC_DESCS[cat] || "")}</p>
+        <p class="topic-desc">${esc((currentLang === "id" ? TOPIC_DESCS_ID[cat] : TOPIC_DESCS[cat]) || "")}</p>
         <div class="tag-list">
           ${samples[cat].map(n => `<span class="mini-tag">${esc(n)}</span>`).join("")}
         </div>
@@ -985,7 +1231,7 @@ function renderCreators() {
       <td><span class="license-pill${r.license === "AGPL-3.0" ? " copyleft" : ""}">${esc(r.license)}</span></td>
       <td class="num"><span class="mono-val">★ ${fmtStars(r.stars)}</span></td>
       <td class="num">
-        <button type="button" class="copy-pill" data-filter-repo="${esc(r.repo)}">View skills</button>
+        <button type="button" class="copy-pill" data-filter-repo="${esc(r.repo)}">${t("viewSkills")}</button>
       </td>
     </tr>`).join("");
   document.querySelectorAll("[data-filter-repo]").forEach(b => {
@@ -999,16 +1245,16 @@ function renderCreators() {
 // Audits View
 function renderAudits() {
   const filters = [
-    { key: "All", label: "All", list: SKILLS },
+    { key: "All", label: t("auditAll"), list: SKILLS },
     { key: "MIT", label: "MIT", list: SKILLS.filter(s => s.license === "MIT") },
     { key: "Apache-2.0", label: "Apache-2.0", list: SKILLS.filter(s => s.license === "Apache-2.0") },
     { key: "AGPL-3.0", label: "AGPL-3.0", list: SKILLS.filter(s => s.license === "AGPL-3.0") },
     { key: "Unlicense", label: "Unlicense", list: SKILLS.filter(s => s.license === "Unlicense") },
-    { key: "stars-10k", label: "≥10k stars", list: SKILLS.filter(s => s.stars >= 10000) }
+    { key: "stars-10k", label: t("auditStars"), list: SKILLS.filter(s => s.stars >= 10000) }
   ];
   if (!filters.some(f => f.key === state.auditFilter)) state.auditFilter = "All";
   document.getElementById("audit-filters").innerHTML = filters.map(f =>
-    `<button type="button" class="chip${state.auditFilter === f.key ? " active" : ""}" data-audit-f="${esc(f.key)}" title="Counts show skill entries and unique source repos">${esc(f.label)} · ${skillRepoCountLabel(f.list)}</button>`
+    `<button type="button" class="chip${state.auditFilter === f.key ? " active" : ""}" data-audit-f="${esc(f.key)}" title="${esc(t("auditCountTitle"))}">${esc(f.label)} · ${skillRepoCountLabel(f.list)}</button>`
   ).join("");
   document.querySelectorAll("[data-audit-f]").forEach(b => {
     b.addEventListener("click", () => {
@@ -1021,7 +1267,7 @@ function renderAudits() {
   const rows = activeFilter.list;
   const sortedRows = sortByStars(rows);
   const summary = document.getElementById("audit-summary");
-  if (summary) summary.textContent = `Showing ${skillCountLabel(rows.length)} from ${countUniqueRepos(rows)} unique ${countUniqueRepos(rows) === 1 ? "repo" : "repos"}. Counts separate skill entries from source repos.`;
+  if (summary) summary.textContent = t("auditSummary", {skills:skillCountLabel(rows.length), repos:countUniqueRepos(rows), repoWord:t(countUniqueRepos(rows) === 1 ? "repo" : "repos")});
 
   document.getElementById("audits-tbody").innerHTML = sortedRows.map((s, i) => {
     const tier = repoTier(s.stars);
@@ -1034,7 +1280,7 @@ function renderAudits() {
         </td>
         <td><span class="license-pill${s.license === "AGPL-3.0" ? " copyleft" : ""}">${esc(s.license)}</span></td>
         <td><span class="status-badge ${tier.cls}">${tier.label}</span></td>
-        <td><a href="${esc(s.url)}" target="_blank" rel="noopener" class="valid-link">Valid link ↗</a></td>
+        <td><a href="${esc(s.url)}" target="_blank" rel="noopener" class="valid-link">${t("validLink")}</a></td>
       </tr>`;
   }).join("");
   document.querySelectorAll("[data-audit-open]").forEach(b => {
@@ -1045,7 +1291,8 @@ function renderAudits() {
 // Docs View
 function renderDocs() {
   document.querySelectorAll("[data-doc]").forEach(b => b.classList.toggle("active", b.dataset.doc === state.docSection));
-  document.getElementById("docs-content").innerHTML = DOCS_SECTIONS[state.docSection] || DOCS_SECTIONS.overview;
+  const docs = currentLang === "id" ? DOCS_SECTIONS_ID : DOCS_SECTIONS;
+  document.getElementById("docs-content").innerHTML = docs[state.docSection] || docs.overview;
 }
 document.querySelectorAll("[data-doc]").forEach(b => {
   b.addEventListener("click", () => {
@@ -1223,15 +1470,15 @@ fetch("data/skills.json")
   .then(data => {
     SKILLS = Array.isArray(data) ? data : [];
     buildRepoMap();
-    document.getElementById("stat-skills").textContent = SKILLS.length;
+
     const hs = document.getElementById("home-stat-skills"); if (hs) hs.textContent = SKILLS.length;
-    document.getElementById("stat-repos").textContent = countUniqueRepos(SKILLS);
+
     const hr = document.getElementById("home-stat-repos"); if (hr) hr.textContent = countUniqueRepos(SKILLS);
     const categoryCount = new Set(SKILLS.map(s => s.category)).size;
     ["home-cta-count", "home-line-entries"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = SKILLS.length; });
     const lineRepos = document.getElementById("home-line-repos"); if (lineRepos) lineRepos.textContent = countUniqueRepos(SKILLS);
     const lineCats = document.getElementById("home-line-categories"); if (lineCats) lineCats.textContent = categoryCount;
-    const footerCounts = document.getElementById("footer-counts"); if (footerCounts) footerCounts.textContent = `${SKILLS.length} entries · ${countUniqueRepos(SKILLS)} repos · ${categoryCount} categories`;
+    const footerCounts = document.getElementById("footer-counts"); if (footerCounts) footerCounts.textContent = t("footerCounts", i18nVars());
     Object.keys(TYPE_LABELS).forEach(type => {
       const el = document.getElementById(`home-type-${type}`);
       if (el) el.textContent = SKILLS.filter(s => s.type === type).length;
@@ -1241,14 +1488,13 @@ fetch("data/skills.json")
     renderTopics();
     renderCreators();
     renderSkills();
+    if (typeof applyLanguage === "function") applyLanguage(currentLang);
     urlRestorePending = false;
     restoreFromUrl();
   })
   .catch(() => {
-    document.getElementById("stat-skills").textContent = "0";
-    document.getElementById("stat-repos").textContent = "0";
     document.getElementById("skills-empty").hidden = false;
-    document.getElementById("skills-empty").innerHTML = "<p><strong>Failed to load data/skills.json.</strong></p><p>Make sure the data/skills.json file exists and the site is served over HTTP.</p>";
+    document.getElementById("skills-empty").innerHTML = t("loadFail");
   });
 
 // Home view controls
@@ -1290,7 +1536,7 @@ if (homeAboutBtn) {
   });
 }
 const homeCliCopy = document.getElementById("home-cli-copy");
-if (homeCliCopy) homeCliCopy.addEventListener("click", () => copyText("npx skills add anthropics/skills", homeCliCopy, "CLI command copied"));
+if (homeCliCopy) homeCliCopy.addEventListener("click", () => copyText("npx skills add anthropics/skills", homeCliCopy, t("cliCopied")));
 
 
 // Redesign P2: theme and command palette
@@ -1304,7 +1550,7 @@ function applyTheme(theme) {
     btn.innerHTML = theme === "light"
       ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
       : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-    btn.setAttribute("aria-label", theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+    btn.setAttribute("aria-label", t(theme === "light" ? "themeDark" : "themeLight"));
   }
 }
 applyTheme(localStorage.getItem("trashskill-theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
@@ -1317,27 +1563,27 @@ let paletteIndex = 0;
 let paletteItems = [];
 function paletteActions() {
   return [
-    { label: "Favorites", hint: "Quick action", run: () => { resetFilters({ tab: "saved" }); setView("skills"); } },
-    { label: "Browse packs", hint: "Quick action", run: () => setView("packs") },
-    { label: "Reset filters", hint: "Quick action", run: () => { resetFilters(); setView("skills"); } },
-    { label: "Switch theme", hint: "Quick action", run: () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light") }
+    { label: t("paletteFavorites"), hint: t("quickAction"), run: () => { resetFilters({ tab: "saved" }); setView("skills"); } },
+    { label: t("palettePacks"), hint: t("quickAction"), run: () => setView("packs") },
+    { label: t("paletteReset"), hint: t("quickAction"), run: () => { resetFilters(); setView("skills"); } },
+    { label: t("paletteTheme"), hint: t("quickAction"), run: () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light") }
   ];
 }
 function renderPalette() {
   const q = document.getElementById("palette-input").value.trim().toLowerCase();
   const skills = SKILLS.filter(s => !q || `${s.name} ${s.repo} ${s.desc}`.toLowerCase().includes(q)).slice(0, 8)
     .map(s => ({ label: s.name, hint: s.repo, run: () => { setView("skills"); openSkillModal(skillKey(s)); } }));
-  const packs = CURATED_PACKS.filter(p => !q || p.name.toLowerCase().includes(q)).slice(0, 3)
-    .map(p => ({ label: p.name, hint: "Pack", run: () => setView("packs") }));
+  const packs = CURATED_PACKS.filter(p => !q || `${p.title} ${p.titleId}`.toLowerCase().includes(q)).slice(0, 3)
+    .map(p => ({ label: currentLang === "id" ? p.titleId : p.title, hint: t("pack"), run: () => setView("packs") }));
   const actions = paletteActions().filter(a => !q || a.label.toLowerCase().includes(q));
   const recentKeys = q ? [] : JSON.parse(localStorage.getItem("trashskill-recent") || "[]");
   const recent = recentKeys.map(key => SKILLS.find(s => skillKey(s) === key)).filter(Boolean)
-    .map(s => ({ label: s.name, hint: "Recent", run: () => { setView("skills"); openSkillModal(skillKey(s)); } }));
+    .map(s => ({ label: s.name, hint: t("recent"), run: () => { setView("skills"); openSkillModal(skillKey(s)); } }));
   paletteItems = [...recent, ...actions, ...skills, ...packs];
   paletteIndex = Math.min(paletteIndex, Math.max(0, paletteItems.length - 1));
   document.getElementById("palette-results").innerHTML = paletteItems.length
     ? paletteItems.map((item, i) => `<button type="button" role="option" aria-selected="${i === paletteIndex}" class="palette-item${i === paletteIndex ? " active" : ""}" data-palette-index="${i}"><span>${esc(item.label)}</span><small>${esc(item.hint)}</small></button>`).join("")
-    : '<p class="palette-empty">Nothing but trash here.</p>';
+    : `<p class="palette-empty">${t("emptyTitle")}</p>`;
   document.querySelectorAll("[data-palette-index]").forEach(b => b.addEventListener("click", () => runPaletteItem(Number(b.dataset.paletteIndex))));
 }
 function openPalette() {
@@ -1376,65 +1622,6 @@ document.addEventListener("keydown", e => {
 });
 
 
-// Bilingual UI chrome. Technical identifiers and install commands stay untouched.
-const I18N_ID = {
-  "Skills":"Skill","Packs":"Paket","Topics":"Topik","Creators":"Kreator","Audits":"Audit","Docs":"Dokumen","Menu":"Menu",
-  "Handpicked by trashgod":"Dipilih langsung oleh trashgod","Find the good stuff.":"Temukan yang bagus.","Skip the trash.":"Lewati yang sampah.",
-  "Handpicked AI skills and CLI tools, with source links and install instructions.":"Skill AI dan tool CLI pilihan, lengkap dengan tautan sumber dan cara install.",
-  "Search":"Cari","Try:":"Coba:","About the creator":"Tentang kreator","entries":"entri","repos":"repo","categories":"kategori",
-  "Trashgod's Picks":"Pilihan Trashgod","View full star leaderboard →":"Lihat leaderboard bintang lengkap →",
-  "Interrogate the plan before code exists.":"Interogasi rencananya sebelum kode dibuat.",
-  "Curator note: featured because planning questions belong before implementation.":"Catatan kurator: pertanyaan perencanaan memang harus datang sebelum implementasi.",
-  "Turn HTML into video with real timing control.":"Ubah HTML jadi video dengan kontrol timing nyata.",
-  "Curator note: strong pick when you want code-driven video timing without a heavy timeline editor.":"Catatan kurator: pilihan kuat saat kamu ingin timing video berbasis kode tanpa editor timeline yang berat.",
-  "Find the next useful skill without digging blindly.":"Temukan skill berguna berikutnya tanpa menggali membabi buta.",
-  "Curator note: featured as the discovery entry point for this catalog.":"Catatan kurator: titik awal penemuan untuk katalog ini.",
-  "Skills Directory":"Direktori Skill","Skill Leaderboard":"Leaderboard Skill","Reset all filters":"Reset semua filter","Filters":"Filter","Reset":"Reset","Apply":"Terapkan",
-  "★ Most repo stars":"★ Bintang repo terbanyak","Name A-Z":"Nama A-Z","Category":"Kategori","Table":"Tabel","Cards":"Kartu",
-  "All":"Semua","Favorites":"Favorit","Install mode":"Mode install","Type":"Tipe","All types":"Semua tipe",
-  "Nothing but trash here.":"Tidak ada yang cocok di sini.","Try a different search keyword, or reset the category, type, and tab filters.":"Coba kata kunci lain, atau reset filter kategori, tipe, dan tab.",
-  "Your stash is empty.":"Simpananmu masih kosong.","Browse skills":"Jelajahi skill","Copy pack":"Salin paket","View on Leaderboard":"Lihat di Leaderboard",
-  "Curated Packs":"Paket Pilihan","Curated packs":"Paket pilihan","About Packs":"Tentang Paket","About packs":"Tentang paket",
-  "Creators & Source Repos":"Kreator & Repo Sumber","Source Repos":"Repo Sumber","GitHub Stars":"Bintang GitHub",
-  "Audits & Licenses":"Audit & Lisensi","Audits & licenses":"Audit & lisensi","License":"Lisensi","Repo Reputation":"Reputasi Repo","Clear Licenses":"Lisensi Jelas",
-  "Documentation":"Dokumentasi","Overview":"Ringkasan","How to Install":"Cara Install","How to install":"Cara install","Ranking & Audits":"Peringkat & Audit","Ranking & audits":"Peringkat & audit","FAQ":"FAQ",
-  "View SKILL.md":"Lihat SKILL.md","Open Repository":"Buka Repository","Save to Favorites":"Simpan ke Favorit","Copy Install Command":"Salin Perintah Install",
-  "Install Command":"Perintah Install","Path in Repo":"Path di Repo","Source Repository":"Repository Sumber",
-  "Looks like this page got trashed.":"Sepertinya halaman ini sudah dibuang.","The good stuff is still in the directory.":"Yang bagus masih ada di direktori.","Back to the good stuff":"Kembali ke yang bagus",
-  "Searching the junkyard…":"Mencari di tempat rongsokan…","Arrow keys to choose · Enter to open · Escape to close":"Tombol panah untuk memilih · Enter untuk membuka · Escape untuk menutup",
-  "Install guide and compatible agents":"Panduan install dan agent yang kompatibel","Works with agents":"Kompatibel dengan agent",
-  "Verified SKILL.md entries installed with npx skills add or git clone.":"Entri SKILL.md terverifikasi, diinstall dengan npx skills add atau git clone.",
-  "Standalone command-line tools installed with their native command, such as pip.":"Tool command-line mandiri, diinstall dengan perintah aslinya, misalnya pip.",
-  "Bundles containing many SKILL.md files, opened as a collection.":"Bundel berisi banyak file SKILL.md, dibuka sebagai koleksi.",
-  "Runnable workflow repos cloned and run directly, not installed as skills.":"Repo workflow yang di-clone dan dijalankan langsung, bukan diinstall sebagai skill.",
-  "Explore all 92 entries by work domain. Click a topic card to open the leaderboard with that filter already applied.":"Jelajahi semua 92 entri berdasarkan bidang kerja. Klik kartu topik untuk membuka leaderboard dengan filter itu.",
-  "A transparent summary of the license and source-repo reputation for every skill on TrashSkill.":"Ringkasan transparan lisensi dan reputasi repo sumber untuk setiap skill di TrashSkill.",
-  "One clean shelf instead of":"Satu rak bersih, bukan","open GitHub tabs.":"tab GitHub terbuka.",
-  "Search, filter by topic and type, and copy verified install commands for":"Cari, filter berdasarkan topik dan tipe, lalu salin perintah install terverifikasi untuk",
-  "curated entries across":"entri pilihan dari","repositories. Only verified SKILL.md entries use npx skills add.":"repository. Hanya entri SKILL.md terverifikasi yang memakai npx skills add.",
-  "The":"Ke-","source GitHub repositories included in the TrashSkill curation, sorted by repo stars.":"repository GitHub sumber dalam kurasi TrashSkill, diurutkan berdasarkan bintang repo.",
-  "Built by":"Dibuat oleh",". No garbage. Just good tools. All skills remain the property of their respective repo owners.":". Tanpa sampah. Hanya tool bagus. Semua skill tetap milik pemilik repo masing-masing.",
-  "All skills":"Semua skill","Popular repos":"Repo populer","This site's repo":"Repo situs ini","Try it now":"Coba sekarang","GitHub Repo ↗":"Repo GitHub ↗",
-  "Browse 92 entries →":"Jelajahi 92 entri →","Copy":"Salin","Save":"Simpan","Remove":"Hapus","Close":"Tutup","Switch theme":"Ganti tema","Quick action":"Aksi cepat","Favorites":"Favorit","Browse packs":"Jelajahi paket","Reset filters":"Reset filter"
-};
-const I18N_PLACEHOLDERS_ID = {
-  "Search skills, repos, or keywords…":"Cari skill, repo, atau kata kunci…",
-  "Search skills, tools, repositories":"Cari skill, tool, repository",
-  "Search skills, tools, repositories...":"Cari skill, tool, repository...",
-  "Search skills and packs":"Cari skill dan paket","Search skills, tools, repositories…":"Cari skill, tool, repository…"
-};
-
-const I18N_KEYS = {
-  en:{curatedEntries:"Curated Entries",categories:"Categories",whatSite:"What is this site?",builtCurated:"Built & curated by",builderRole:"Builder · Curator · Web3 & AI",navSkills:"Skills",navPacks:"Packs",navTopics:"Topics",navCreators:"Creators",navAudits:"Audits",navDocs:"Docs",footerBrowse:"Browse",footerAgents:"AI Agents",footerProject:"Project",footerSource:"Source Repo",action:"Action",source:"Source",skillRepo:"Skill & Repo",browseEntries:"Browse {n} entries →",agents:"{n} agents",showing:"Showing {skills} skills from {repos} unique repos",footerCounts:"{entries} entries · {repos} repos · {categories} categories",title:"TrashSkill | AI Skill Directory Curated by trashgod"},
-  id:{curatedEntries:"Entri Pilihan",categories:"Kategori",whatSite:"Apa situs ini?",builtCurated:"Dibuat & dikurasi oleh",builderRole:"Builder · Kurator · Web3 & AI",navSkills:"Skill",navPacks:"Paket",navTopics:"Topik",navCreators:"Kreator",navAudits:"Audit",navDocs:"Dokumen",footerBrowse:"Jelajahi",footerAgents:"Agent AI",footerProject:"Proyek",footerSource:"Repo Sumber",action:"Aksi",source:"Sumber",skillRepo:"Skill & Repo",browseEntries:"Jelajahi {n} entri →",agents:"{n} agent",showing:"Menampilkan {skills} skill dari {repos} repo unik",footerCounts:"{entries} entri · {repos} repo · {categories} kategori",title:"TrashSkill | Direktori Skill AI Pilihan trashgod"}
-};
-function t(key, vars = {}) {
-  let text = I18N_KEYS[currentLang]?.[key] || I18N_KEYS.en[key] || key;
-  Object.entries(vars).forEach(([name, value]) => { text = text.replaceAll(`{${name}}`, value); });
-  return text;
-}
-let currentLang = localStorage.getItem("trashskill_lang") === "id" ? "id" : "en";
-let applyingI18n = false;
 function translateNode(root) {
   if (applyingI18n) return;
   applyingI18n = true;
@@ -1489,21 +1676,43 @@ function translateNode(root) {
   applyingI18n = false;
 }
 function applyLanguage(lang) {
-  currentLang = lang === "id" ? "id" : "en";
-  window.currentLang = currentLang;
-  localStorage.setItem("trashskill_lang", currentLang);
-  document.documentElement.lang = currentLang;
-  document.querySelectorAll("[data-lang]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang)));
-  document.title = t("title");
-  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll("[data-i18n-html]").forEach(el => {
-    if (!el._enHtml) el._enHtml = el.innerHTML;
-    el.innerHTML = currentLang === "id" ? (el.dataset.i18nHtmlId || el._enHtml) : el._enHtml;
-  });
-  if (typeof SKILLS !== "undefined" && SKILLS.length) {
-    renderHomePicks(); renderSkills(); renderPacks(); renderTopics(); renderCreators(); renderAudits(); renderDocs(); syncSortControl();
+  if (applyingLanguage) return;
+  applyingLanguage = true;
+  try {
+    currentLang = lang === "id" ? "id" : "en";
+    window.currentLang = currentLang;
+    localStorage.setItem("trashskill_lang", currentLang);
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll("[data-lang]").forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang)));
+    document.title = t("title");
+    const vars = i18nVars();
+    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n, vars); });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml, vars); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria, vars)); });
+    const browseBtn = document.getElementById("home-browse-btn");
+    if (browseBtn) browseBtn.textContent = t("browseEntries", {n: vars.entries});
+    const statLine = document.getElementById("home-stat-line");
+    if (statLine) statLine.innerHTML = t("homeStatLine", vars);
+    const agentLabel = document.getElementById("agent-count-label");
+    if (agentLabel) agentLabel.textContent = t("agents", {n: AGENTS.length});
+    const footerCounts = document.getElementById("footer-counts");
+    if (footerCounts) footerCounts.textContent = t("footerCounts", vars);
+    if (SKILLS.length) {
+      renderHomePicks(); renderCategories(); renderSkills(); renderPacks(); renderTopics(); renderCreators(); renderAudits(); renderDocs(); syncSortControl();
+      if (state.selectedSkill) {
+        document.getElementById("modal-path").textContent = modalPathLabel(state.selectedSkill);
+        document.getElementById("modal-bookmark-btn").textContent = state.bookmarks.has(skillKey(state.selectedSkill)) ? t("removeFavorites") : t("saveFavorites");
+        updateModalMode();
+      }
+    } else {
+      renderDocs(); syncSortControl();
+    }
+    translateNode(document.body);
+    const themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) themeBtn.setAttribute("aria-label", t(document.documentElement.dataset.theme === "light" ? "themeDark" : "themeLight"));
+  } finally {
+    applyingLanguage = false;
   }
-  translateNode(document.body);
 }
 document.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));
 new MutationObserver(mutations => {
