@@ -844,7 +844,7 @@ function renderPacks() {
         <h3><span class="pack-dot"></span>Your Favorites Pack</h3>
         <span class="license-pill">${skillCountLabel(savedSkills.length)}</span>
       </div>
-      <p class="pack-desc">${savedSkills.length ? "An automatic personal bundle of every skill you saved with the star icon. Standalone CLI tools are excluded from pack copy commands." : "No favorite skills yet. Click the ☆ icon in the skills table to build your own pack."}</p>
+      <p class="pack-desc">${savedSkills.length ? "An automatic personal bundle of every skill you saved with the star icon. Standalone CLI tools are excluded from pack copy commands." : "Your stash is empty. Save a skill with the bookmark icon to build your own pack."}</p>
       <div class="tag-list">
         ${savedSkills.slice(0, 8).map(s => `<span class="mini-tag">${esc(s.name)}</span>`).join("")}
         ${savedSkills.length > 8 ? `<span class="mini-tag">+${savedSkills.length - 8} more</span>` : ""}
@@ -853,7 +853,7 @@ function renderPacks() {
         ${savedSkills.length
           ? `<button type="button" class="btn-primary" id="copy-saved-pack">Copy pack</button>
              <button type="button" class="btn-ghost" id="view-saved-tab">View on Leaderboard</button>`
-          : `<button type="button" class="btn-ghost" data-nav-inline="skills">Pick skills first</button>`}
+          : `<button type="button" class="btn-ghost" data-nav-inline="skills">Browse skills</button>`}
       </div>
     </article>`;
 

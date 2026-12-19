@@ -2081,9 +2081,6 @@ button:active { transform:scale(.97); }
   body.filters-open #view-skills .type-filter-row {
     position:fixed; left:0; right:0; z-index:70; background:var(--bg-elev); padding:14px 16px; margin:0;
   }
-  body.filters-open #view-skills .tabs-row { bottom:300px; border-top:1px solid var(--border-strong); }
-  body.filters-open #view-skills #category-chips { bottom:170px; max-height:130px; overflow:auto; }
-  body.filters-open #view-skills .type-filter-row { bottom:72px; max-height:98px; overflow:auto; }
   .filter-sheet-backdrop { position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.68); }
   .filter-sheet-bar { position:fixed; left:0; right:0; bottom:0; z-index:80; display:flex; gap:10px; align-items:center; padding:14px 16px; background:var(--bg-elev); border-top:1px solid var(--border-strong); }
   .filter-sheet-bar strong { margin-right:auto; }
@@ -2132,9 +2129,6 @@ button:active { transform:scale(.97); }
   .sidebar-install-mode .seg-switch { display:flex; flex-direction:column; align-items:stretch; }
 }
 @media (max-width:680px) {
-  body.filters-open #view-skills .tabs-row { bottom:430px; }
-  body.filters-open #view-skills #category-chips { bottom:250px; max-height:180px; }
-  body.filters-open #view-skills .type-filter-row { bottom:72px; max-height:178px; }
   body.filters-open #view-skills .tab-list,
   body.filters-open #view-skills #category-chips,
   body.filters-open #view-skills .type-chips { flex-direction:column; align-items:stretch; overflow:visible; }
@@ -2142,13 +2136,12 @@ button:active { transform:scale(.97); }
   body.filters-open #view-skills .chip { justify-content:flex-start; text-align:left; width:100%; }
   body:not(.filters-open) #view-skills .sidebar-install-mode { display:none; }
   body.filters-open #view-skills .sidebar-install-mode {
-    display:flex; position:fixed; left:0; right:0; bottom:500px; z-index:70;
     background:var(--bg-elev); padding:14px 16px; gap:10px; align-items:center;
     border-top:1px solid var(--border-strong);
   }
 }
 :root[data-theme="light"] .table-wrap thead th { background:#f4f4f5; color:#09090b; }
-@media (max-width:1023px) {
+@media (min-width:681px) and (max-width:1023px) {
   #view-skills.active { display:flex; flex-direction:column; }
   #view-skills .page-header { order:1; }
   #view-skills .section-head { order:2; }
@@ -2161,4 +2154,26 @@ button:active { transform:scale(.97); }
   #view-skills #skills-container { order:9; }
   #view-skills #skills-empty { order:10; }
   #view-skills .install-guide { order:11; }
+}
+
+
+:root[data-theme="light"] .ed-hero { background-image:radial-gradient(circle, rgba(9, 9, 11, 0.12) 1px, transparent 1px); }
+.filter-drawer { display:contents; }
+@media (max-width:680px) {
+  body.filters-open #view-skills .filter-drawer {
+    display:flex; flex-direction:column; gap:4px;
+    position:fixed; left:0; right:0; bottom:72px; z-index:70;
+    max-height:78vh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    background:var(--bg-elev); border-top:1px solid var(--border-strong);
+    padding:8px 0 16px;
+  }
+  body.filters-open #view-skills .filter-drawer .sidebar-install-mode,
+  body.filters-open #view-skills .filter-drawer .tabs-row,
+  body.filters-open #view-skills .filter-drawer #category-chips,
+  body.filters-open #view-skills .filter-drawer .type-filter-row {
+    display:flex; position:static; max-height:none; overflow:visible;
+    background:transparent; padding:12px 16px; margin:0; border:0;
+  }
+  body.filters-open #view-skills .filter-drawer .sidebar-install-mode { align-items:center; gap:12px; }
+  body.filters-open #view-skills .filter-drawer #category-chips { flex-direction:column; align-items:stretch; }
 }
